@@ -1,0 +1,23 @@
+# Local Parquet test data & outputs
+aar_entities/data/
+*.parquet
+
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Spark / Hive local test artifacts
+metastore_db/
+derby.log
+spark-warehouse/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,85 @@
+{
+    "type":  "hive",
+    "neverRecomputeExistingPartitions":  false,
+    "params":  {
+                   "inheritConf":  "default",
+                   "hiveconf":  [
+
+                                ],
+                   "executionEngine":  "HIVESERVER2",
+                   "addDkuUdf":  false,
+                   "skipPrerunValidate":  false
+               },
+    "customMeta":  {
+                       "kv":  {
+
+                              }
+                   },
+    "redispatchPartitioning":  false,
+    "maxRunningActivities":  0,
+    "hashPropagationBehavior":  "INHERIT",
+    "variables":  {
+
+                  },
+    "dkuProperties":  [
+
+                      ],
+    "inputs":  {
+                   "main":  {
+                                "items":  [
+                                              {
+                                                  "ref":  "CDDC_FINANCIAL_COMPANY",
+                                                  "deps":  [
+
+                                                           ]
+                                              },
+                                              {
+                                                  "ref":  "CDDC_INFO_COMPANY",
+                                                  "deps":  [
+
+                                                           ]
+                                              },
+                                              {
+                                                  "ref":  "CDDC_OFFICER_COMPANY",
+                                                  "deps":  [
+
+                                                           ]
+                                              },
+                                              {
+                                                  "ref":  "CDDC_SHAREHOLDER_COMPANY",
+                                                  "deps":  [
+
+                                                           ]
+                                              },
+                                              {
+                                                  "ref":  "CDDC_BRANCH_BUSINESS",
+                                                  "deps":  [
+
+                                                           ]
+                                              },
+                                              {
+                                                  "ref":  "CDDC_INFO_BUSINESS",
+                                                  "deps":  [
+
+                                                           ]
+                                              },
+                                              {
+                                                  "ref":  "CDDC_OWNER_BUSINESS",
+                                                  "deps":  [
+
+                                                           ]
+                                              }
+                                          ]
+                            }
+               },
+    "outputs":  {
+                    "main":  {
+                                 "items":  [
+                                               {
+                                                   "ref":  "experian_info",
+                                                   "appendMode":  false
+                                               }
+                                           ]
+                             }
+                }
+}

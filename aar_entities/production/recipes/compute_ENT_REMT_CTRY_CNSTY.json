@@ -1,0 +1,78 @@
+{
+    "type":  "hive",
+    "neverRecomputeExistingPartitions":  false,
+    "params":  {
+                   "inheritConf":  "default",
+                   "hiveconf":  [
+
+                                ],
+                   "executionEngine":  "HIVESERVER2",
+                   "addDkuUdf":  false,
+                   "skipPrerunValidate":  false
+               },
+    "customMeta":  {
+                       "kv":  {
+
+                              }
+                   },
+    "redispatchPartitioning":  false,
+    "maxRunningActivities":  0,
+    "hashPropagationBehavior":  "INHERIT",
+    "variables":  {
+
+                  },
+    "dkuProperties":  [
+
+                      ],
+    "inputs":  {
+                   "main":  {
+                                "items":  [
+                                              {
+                                                  "ref":  "ENT_REMT_TXN_DTL",
+                                                  "deps":  [
+                                                               {
+                                                                   "out":  "ENT_REMT_CTRY_CNSTY",
+                                                                   "idim":  "year",
+                                                                   "odim":  "year",
+                                                                   "func":  "equals",
+                                                                   "params":  {
+
+                                                                              },
+                                                                   "expandVariables":  false
+                                                               },
+                                                               {
+                                                                   "out":  "ENT_REMT_CTRY_CNSTY",
+                                                                   "idim":  "month",
+                                                                   "odim":  "month",
+                                                                   "func":  "equals",
+                                                                   "params":  {
+
+                                                                              },
+                                                                   "expandVariables":  false
+                                                               },
+                                                               {
+                                                                   "out":  "ENT_REMT_CTRY_CNSTY",
+                                                                   "idim":  "day",
+                                                                   "odim":  "day",
+                                                                   "func":  "equals",
+                                                                   "params":  {
+
+                                                                              },
+                                                                   "expandVariables":  false
+                                                               }
+                                                           ]
+                                              }
+                                          ]
+                            }
+               },
+    "outputs":  {
+                    "main":  {
+                                 "items":  [
+                                               {
+                                                   "ref":  "ENT_REMT_CTRY_CNSTY",
+                                                   "appendMode":  false
+                                               }
+                                           ]
+                             }
+                }
+}

@@ -1,0 +1,51 @@
+SELECT 
+  cal_dt
+  , gcif 
+  , ucif 
+  , wrkf_id  
+  , cust_id 
+  , rview_prd 
+  , acct_num 
+  , COLLECT_LIST(cntpty) AS CNTPTY_LIST
+  , COLLECT_LIST(ROUND(YRLY_CNTPTY_DR_AMT, 0)) AS CNTPTY_DR_AMT_LIST
+  , COLLECT_LIST(ROUND(YRLY_CNTPTY_DR_CNT, 0)) AS CNTPTY_DR_CNT_LIST
+  , COLLECT_LIST(ROUND(YRLY_CNTPTY_CR_AMT, 0)) AS CNTPTY_CR_AMT_LIST
+  , COLLECT_LIST(ROUND(YRLY_CNTPTY_CR_CNT, 0)) AS CNTPTY_CR_CNT_LIST
+  , COLLECT_LIST(CNTPTY_V_FINAL_AL) AS CNTPTY_V_FINAL_AL_LIST
+  , COLLECT_LIST(CNTPTY_MULE_MLEX_INFO_SOURCE) AS CNTPTY_MULE_MLEX_INFO_SOURCE_LIST
+  , COLLECT_LIST(CNTPTY_MULE_MLEX_RESOLUTION) AS CNTPTY_MULE_MLEX_RESOLUTION_LIST
+FROM 
+(
+  SELECT 
+    cal_dt
+    , gcif 
+    , ucif 
+    , wrkf_id  
+    , cust_id 
+    , rview_prd 
+    , acct_num 
+    , cntpty
+    , YRLY_CNTPTY_DR_AMT
+    , YRLY_CNTPTY_DR_CNT
+    , YRLY_CNTPTY_CR_AMT
+    , YRLY_CNTPTY_CR_CNT
+    , CNTPTY_V_FINAL_AL
+    , CNTPTY_MULE_MLEX_INFO_SOURCE
+    , CNTPTY_MULE_MLEX_RESOLUTION
+    , ROW_NUMBER() OVER(PARTITION BY ucif ORDER BY YRLY_CNTPTY_CR_AMT DESC) as rnk
+  FROM dataiku_db.AAR_ENTITIES_ENT_YR_REV_CNTPTY_TXN_SUM txn_cntpty
+  WHERE year = '${pipeline_run_year}'
+    AND month = '${pipeline_run_month}'
+    AND day = '${pipeline_run_day}'
+    AND FL_2_SUSPC_CNTPTY_ACCTLEVEL = 1 
+) sub
+WHERE rnk <=10
+GROUP BY 
+  cal_dt
+  , gcif  
+  , ucif 
+  , wrkf_id  
+  , cust_id 
+  , rview_prd 
+  , acct_num 
+; 

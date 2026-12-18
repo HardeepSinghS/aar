@@ -1,0 +1,19 @@
+{
+    "name": "TEST",
+    "items": [
+        {
+            "objectId": "BUSINESS_DATE_CONTROL_HIVE",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "compute_BUSINESS_DATE_CONTROL_HIVE2",
+            "objectType": "RECIPE"
+        }
+    ],
+    "shared": [
+        {
+            "objectId": "BUSINESS_DATE_CONTROL",
+            "objectType": "DATASET"
+        }
+    ]
+}

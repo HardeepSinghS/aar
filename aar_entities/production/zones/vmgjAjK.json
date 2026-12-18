@@ -1,0 +1,63 @@
+{
+    "name": "TXN Zone",
+    "items": [
+        {
+            "objectId": "ENT_DLY_ACCT_TXN_SUM",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "ENT_MO_REV_ACCT_MTRC",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "ENT_YR_REV_ACCT_MTRC",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "ENT_DLY_CUST_TXN_SUM",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "ENT_YR_REV_CUST_MTRC",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "compute_ENT_DLY_ACCT_TXN_SUM",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_ENT_MO_REV_ACCT_MTRC",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_ENT_YR_REV_ACCT_MTRC",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_ENT_DLY_CUST_TXN_SUM",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_ENT_YR_REV_CUST_MTRC",
+            "objectType": "RECIPE"
+        }
+    ],
+    "shared": [
+        {
+            "objectId": "si115002_remt_fttext",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "si115004_remt_iwttext",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "CUST_ACCT_REL_DLY_SNAP_SAMPLE",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "country_list_hive",
+            "objectType": "DATASET"
+        }
+    ]
+}

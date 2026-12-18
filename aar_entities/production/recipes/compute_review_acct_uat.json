@@ -1,0 +1,78 @@
+{
+    "type":  "hive",
+    "neverRecomputeExistingPartitions":  false,
+    "params":  {
+                   "inheritConf":  "default",
+                   "hiveconf":  [
+
+                                ],
+                   "executionEngine":  "HIVESERVER2",
+                   "addDkuUdf":  false,
+                   "skipPrerunValidate":  false
+               },
+    "customMeta":  {
+                       "kv":  {
+
+                              }
+                   },
+    "redispatchPartitioning":  false,
+    "maxRunningActivities":  0,
+    "hashPropagationBehavior":  "INHERIT",
+    "variables":  {
+
+                  },
+    "dkuProperties":  [
+
+                      ],
+    "inputs":  {
+                   "main":  {
+                                "items":  [
+                                              {
+                                                  "ref":  "CUST_PRFL_DLY_SNAP",
+                                                  "deps":  [
+                                                               {
+                                                                   "idim":  "year",
+                                                                   "func":  "all_available",
+                                                                   "params":  {
+
+                                                                              },
+                                                                   "expandVariables":  false
+                                                               },
+                                                               {
+                                                                   "idim":  "month",
+                                                                   "func":  "all_available",
+                                                                   "params":  {
+
+                                                                              },
+                                                                   "expandVariables":  false
+                                                               },
+                                                               {
+                                                                   "idim":  "day",
+                                                                   "func":  "all_available",
+                                                                   "params":  {
+
+                                                                              },
+                                                                   "expandVariables":  false
+                                                               }
+                                                           ]
+                                              },
+                                              {
+                                                  "ref":  "acct_mo_snap_hive_uat",
+                                                  "deps":  [
+
+                                                           ]
+                                              }
+                                          ]
+                            }
+               },
+    "outputs":  {
+                    "main":  {
+                                 "items":  [
+                                               {
+                                                   "ref":  "review_acct_uat",
+                                                   "appendMode":  false
+                                               }
+                                           ]
+                             }
+                }
+}

@@ -1,0 +1,296 @@
+{
+    "type": "hive",
+    "neverRecomputeExistingPartitions": false,
+    "params": {
+        "inheritConf": "default",
+        "hiveconf": [],
+        "executionEngine": "HIVESERVER2",
+        "addDkuUdf": false,
+        "skipPrerunValidate": false
+    },
+    "customMeta": {
+        "kv": {}
+    },
+    "redispatchPartitioning": false,
+    "maxRunningActivities": 0,
+    "hashPropagationBehavior": "INHERIT",
+    "variables": {},
+    "dkuProperties": [],
+    "inputs": {
+        "main": {
+            "items": [
+                {
+                    "ref": "CUST_ACCT_REL_DLY_SNAP_SAMPLE",
+                    "deps": [
+                        {
+                            "out": "ENT_ACCT_RISK_PRFL",
+                            "idim": "year",
+                            "odim": "year",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        },
+                        {
+                            "out": "ENT_ACCT_RISK_PRFL",
+                            "idim": "month",
+                            "odim": "month",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        },
+                        {
+                            "out": "ENT_ACCT_RISK_PRFL",
+                            "idim": "day",
+                            "odim": "day",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        }
+                    ]
+                },
+                {
+                    "ref": "ENT_YR_REV_ACCT_MTRC",
+                    "deps": [
+                        {
+                            "out": "ENT_ACCT_RISK_PRFL",
+                            "idim": "year",
+                            "odim": "year",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        },
+                        {
+                            "out": "ENT_ACCT_RISK_PRFL",
+                            "idim": "month",
+                            "odim": "month",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        },
+                        {
+                            "out": "ENT_ACCT_RISK_PRFL",
+                            "idim": "day",
+                            "odim": "day",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        }
+                    ]
+                },
+                {
+                    "ref": "cust_prfl_sample",
+                    "deps": [
+                        {
+                            "out": "ENT_ACCT_RISK_PRFL",
+                            "idim": "year",
+                            "odim": "year",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        },
+                        {
+                            "out": "ENT_ACCT_RISK_PRFL",
+                            "idim": "month",
+                            "odim": "month",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        },
+                        {
+                            "out": "ENT_ACCT_RISK_PRFL",
+                            "idim": "day",
+                            "odim": "day",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        }
+                    ]
+                },
+                {
+                    "ref": "ENT_YR_REV_CNTPTY_CR_RNK",
+                    "deps": [
+                        {
+                            "out": "ENT_ACCT_RISK_PRFL",
+                            "idim": "year",
+                            "odim": "year",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        },
+                        {
+                            "out": "ENT_ACCT_RISK_PRFL",
+                            "idim": "month",
+                            "odim": "month",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        },
+                        {
+                            "out": "ENT_ACCT_RISK_PRFL",
+                            "idim": "day",
+                            "odim": "day",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        }
+                    ]
+                },
+                {
+                    "ref": "ENT_DLY_ACCT_TXN_SUM",
+                    "deps": [
+                        {
+                            "out": "ENT_ACCT_RISK_PRFL",
+                            "idim": "year",
+                            "odim": "year",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        },
+                        {
+                            "out": "ENT_ACCT_RISK_PRFL",
+                            "idim": "month",
+                            "odim": "month",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        },
+                        {
+                            "out": "ENT_ACCT_RISK_PRFL",
+                            "idim": "day",
+                            "odim": "day",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        }
+                    ]
+                },
+                {
+                    "ref": "ENT_MO_REV_ACCT_MTRC",
+                    "deps": [
+                        {
+                            "out": "ENT_ACCT_RISK_PRFL",
+                            "idim": "year",
+                            "odim": "year",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        },
+                        {
+                            "out": "ENT_ACCT_RISK_PRFL",
+                            "idim": "month",
+                            "odim": "month",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        },
+                        {
+                            "out": "ENT_ACCT_RISK_PRFL",
+                            "idim": "day",
+                            "odim": "day",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        }
+                    ]
+                },
+                {
+                    "ref": "ENT_MO_SUSPC_LN_HP_ASES",
+                    "deps": [
+                        {
+                            "out": "ENT_ACCT_RISK_PRFL",
+                            "idim": "year",
+                            "odim": "year",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        },
+                        {
+                            "out": "ENT_ACCT_RISK_PRFL",
+                            "idim": "month",
+                            "odim": "month",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        },
+                        {
+                            "out": "ENT_ACCT_RISK_PRFL",
+                            "idim": "day",
+                            "odim": "day",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        }
+                    ]
+                },
+                {
+                    "ref": "ENT_DV_TXN_DTL",
+                    "deps": [
+                        {
+                            "out": "ENT_ACCT_RISK_PRFL",
+                            "idim": "year",
+                            "odim": "year",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        },
+                        {
+                            "out": "ENT_ACCT_RISK_PRFL",
+                            "idim": "month",
+                            "odim": "month",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        },
+                        {
+                            "out": "ENT_ACCT_RISK_PRFL",
+                            "idim": "day",
+                            "odim": "day",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        }
+                    ]
+                },
+                {
+                    "ref": "ENT_MO_SUSPC_CARD_ASES",
+                    "deps": [
+                        {
+                            "out": "ENT_ACCT_RISK_PRFL",
+                            "idim": "year",
+                            "odim": "year",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        },
+                        {
+                            "out": "ENT_ACCT_RISK_PRFL",
+                            "idim": "month",
+                            "odim": "month",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        },
+                        {
+                            "out": "ENT_ACCT_RISK_PRFL",
+                            "idim": "day",
+                            "odim": "day",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "outputs": {
+        "main": {
+            "items": [
+                {
+                    "ref": "ENT_ACCT_RISK_PRFL",
+                    "appendMode": false
+                }
+            ]
+        }
+    }
+}

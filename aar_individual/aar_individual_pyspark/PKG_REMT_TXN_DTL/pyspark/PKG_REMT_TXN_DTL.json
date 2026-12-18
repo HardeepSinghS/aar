@@ -1,0 +1,4 @@
+{
+    "Begin_Mapping_Command": "PKG_REMT_TXN_DTL_Begin_Mapping_Command.sql",
+    "Load_REMT_TXN_DTL": "PKG_REMT_TXN_DTL_Load_REMT_TXN_DTL.sql"
+}

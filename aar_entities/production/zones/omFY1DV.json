@@ -1,0 +1,143 @@
+{
+    "name": "Source Table - REDW",
+    "items": [
+        {
+            "objectId": "si553048_trt_industry",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "si553004_trt_party_corp_profile",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "si553013_trt_party_financials",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "si553017_trt_party_party_relationship",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "cust_mo_snap",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "BUSINESS_DATE_CONTROL",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "si943002_cddc_aar_case_gcif",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "si553016_trt_party_local",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "si553014_trt_party_global",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "acct_mo_snap",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "si640006_d_cpdcrd",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "si640012_d_cpdstmt",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "si109010_loan_ilaext",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "si109012_loan_lnsext",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "prod_mo_snap",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "MO_ACCT_BAL",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "mo_acct_bal_hive",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "si943001_ref_fcc_bank_origin_txn_code_1",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "si943001_ref_fcc_bank_origin_txn_code_2",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "si115004_remt_iwttext",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "si115002_remt_fttext",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "si100001_cbs_medtl",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "MO_ACCT_LMT",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "mo_acct_lmt_hive",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "si553022_trt_party_watchlist_match",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "cdd_mo_acct_bal",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "mo_acct_bal_transit",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "mo_acct_lmt_transit",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "tran_ref_core",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "si106006_svg_safjrn",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "si943004_ref_fcc_sensitive_kw",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "compute_mo_acct_bal_hive",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_mo_acct_lmt_hive",
+            "objectType": "RECIPE"
+        }
+    ],
+    "shared": [
+        {
+            "objectId": "si943001_ref_fcc_bank_origin_txn_code",
+            "objectType": "DATASET"
+        }
+    ]
+}

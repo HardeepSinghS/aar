@@ -1,0 +1,54 @@
+{
+    "name": "Delete Later",
+    "items": [
+        {
+            "objectId": "ENT_YR_DOMESTIC_CASA_TXN_SUM",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "ENT_MO_DOMESTIC_CASA_TXN_SUM",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "ENT_MO_DOMESTIC_CASA_TXN_THRESHOLD_ACCTLEVEL",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "ENT_DOMESTIC_MO_CNSTY_INC_ACCTLEVEL",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "cust_prfl_sample",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "CUST_ACCT_REL_DLY_SNAP_SAMPLE",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "compute_ENT_YR_DOMESTIC_CASA_TXN_SUM",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_ENT_MO_DOMESTIC_CASA_TXN_THRESHOLD_ACCTLEVEL",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_domestic_monthly_consistent_ind_acctlevel",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_ENT_MO_DOMESTIC_CASA_TXN_SUM",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_cust_prfl_sample",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_CUST_ACCT_REL_DLY_SNAP_SAMPLE",
+            "objectType": "RECIPE"
+        }
+    ],
+    "shared": []
+}

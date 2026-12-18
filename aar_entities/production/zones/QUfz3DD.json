@@ -1,0 +1,98 @@
+{
+    "name": "EXPERIAN_INFO",
+    "items": [
+        {
+            "objectId": "CDDC_INFO_COMPANY_20261028",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "CDDC_OFFICER_COMPANY_20261028",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "CDDC_SHAREHOLDER_COMPANY_20261028",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "CDDC_INFO_BUSINESS_20261028",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "CDDC_BRANCH_BUSINESS_20261028",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "CDDC_OWNER_BUSINESS_20261028",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "CDDC_FINANCIAL_COMPANY_20261028",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "CDDC_BRANCH_BUSINESS",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "CDDC_OFFICER_COMPANY",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "CDDC_INFO_COMPANY",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "CDDC_INFO_BUSINESS",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "CDDC_FINANCIAL_COMPANY",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "CDDC_OWNER_BUSINESS",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "CDDC_SHAREHOLDER_COMPANY",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "experian_info",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "compute_CDDC_BRANCH_BUSINESS",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_CDDC_OFFICER_COMPANY",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_CDDC_INFO_COMPANY",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_CDDC_INFO_BUSINESS",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_CDDC_FINANCIAL_COMPANY",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_CDDC_OWNER_BUSINESS",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_CDDC_SHAREHOLDER_COMPANY",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_experian_info",
+            "objectType": "RECIPE"
+        }
+    ],
+    "shared": []
+}

@@ -1,0 +1,92 @@
+{
+    "type": "hive",
+    "neverRecomputeExistingPartitions": false,
+    "params": {
+        "inheritConf": "default",
+        "hiveconf": [],
+        "executionEngine": "HIVESERVER2",
+        "addDkuUdf": false,
+        "skipPrerunValidate": false
+    },
+    "customMeta": {
+        "kv": {}
+    },
+    "redispatchPartitioning": false,
+    "maxRunningActivities": 0,
+    "hashPropagationBehavior": "INHERIT",
+    "variables": {},
+    "dkuProperties": [],
+    "inputs": {
+        "main": {
+            "items": [
+                {
+                    "ref": "CUST_PRFL_DLY_SNAP",
+                    "deps": [
+                        {
+                            "out": "CUST_ACCT_REL_DLY_SNAP",
+                            "idim": "year",
+                            "odim": "year",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        },
+                        {
+                            "out": "CUST_ACCT_REL_DLY_SNAP",
+                            "idim": "month",
+                            "odim": "month",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        },
+                        {
+                            "out": "CUST_ACCT_REL_DLY_SNAP",
+                            "idim": "day",
+                            "odim": "day",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        }
+                    ]
+                },
+                {
+                    "ref": "prod_mo_snap",
+                    "deps": []
+                },
+                {
+                    "ref": "cdd_mo_acct_bal",
+                    "deps": []
+                },
+                {
+                    "ref": "acct_mo_snap",
+                    "deps": []
+                },
+                {
+                    "ref": "prod_mo_snap_hive_uat",
+                    "deps": []
+                },
+                {
+                    "ref": "acct_mo_snap_hive_uat",
+                    "deps": []
+                },
+                {
+                    "ref": "mo_acct_bal_hive",
+                    "deps": []
+                },
+                {
+                    "ref": "annual_adb_uat",
+                    "deps": []
+                }
+            ]
+        }
+    },
+    "outputs": {
+        "main": {
+            "items": [
+                {
+                    "ref": "CUST_ACCT_REL_DLY_SNAP",
+                    "appendMode": false
+                }
+            ]
+        }
+    }
+}

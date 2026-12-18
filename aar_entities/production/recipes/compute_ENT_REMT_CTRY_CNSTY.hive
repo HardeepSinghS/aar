@@ -1,0 +1,187 @@
+-- =====================================================================
+-- NON-DOMESTIC CONSISTENCY RULE 1
+-- 1 = No new country in current 12 months
+-- 0 = New country detected
+-- =====================================================================
+
+SELECT
+    a.CAL_DT
+    , wrkf_id
+    , a.GCIF
+    , a.UCIF
+    , a.ACCT_NUM
+    , a.rview_prd
+    , a.TXN_STRT_DT
+    , a.TXN_END_DT
+    , a.PRIOR_12M_STRT_DT
+    , a.PRIOR_12M_END_DT
+    , a.ACCT_OPND_DT
+    , a.acct_age_days
+    , a.prior_12m_cr_ctry
+    , a.current_12m_cr_ctry
+    , a.prior_12m_dr_ctry
+    , a.current_12m_dr_ctry
+    , COALESCE(cr.credit_country_consistent_ind, 1) AS cr_ctry_cnsty_ind
+    , COALESCE(dr.debit_country_consistent_ind, 1) AS dr_ctry_cnsty_ind
+    , CASE
+        WHEN COALESCE(cr.credit_country_consistent_ind, 1) = 1
+         AND COALESCE(dr.debit_country_consistent_ind, 1) = 1
+        THEN 1
+        ELSE 0
+      END AS WHITELIST_FRGN_CTRY_CNSTY_IND
+-- ROLL UP AT ACCT_RISK_PRFL 1 only if acct_age_days > than 730 days , COALESCE 730 days CASA account with 1 as no foreign txn 
+-- Cannot identify inward country... handle scenario
+
+FROM
+(
+    -- Create prior/current country lists for Credit and Debit
+    SELECT
+        CAL_DT
+        , wrkf_id
+        , GCIF
+        , UCIF
+        , ACCT_NUM
+        , rview_prd
+        , TXN_STRT_DT
+        , TXN_END_DT
+        , PRIOR_12M_STRT_DT
+        , PRIOR_12M_END_DT
+        , ACCT_OPND_DT
+        , acct_age_days
+        , MAX(CASE WHEN period_label = 'prior_12m' AND dr_cr_ind = 'C' THEN country_array END) AS prior_12m_cr_ctry
+        , MAX(CASE WHEN period_label = 'current_12m' AND dr_cr_ind = 'C' THEN country_array END) AS current_12m_cr_ctry
+        , MAX(CASE WHEN period_label = 'prior_12m' AND dr_cr_ind = 'D' THEN country_array END) AS prior_12m_dr_ctry
+        , MAX(CASE WHEN period_label = 'current_12m' AND dr_cr_ind = 'D' THEN country_array END) AS current_12m_dr_ctry
+    FROM
+    (
+        SELECT
+            CAL_DT
+            , wrkf_id
+            , GCIF
+            , UCIF
+            , ACCT_NUM
+            , rview_prd
+            , TXN_STRT_DT
+            , TXN_END_DT
+            , PRIOR_12M_STRT_DT
+            , PRIOR_12M_END_DT
+            , ACCT_OPND_DT
+            , acct_age_days
+            , dr_cr_ind
+            , period_label
+            , COLLECT_SET(ctry_cd) AS country_array
+        FROM dataiku_db.${projectKey}_ent_remt_txn_dtl
+        WHERE year = '${pipeline_run_year}' 
+        AND month = '${pipeline_run_month}' 
+        AND day = '${pipeline_run_day}'
+        GROUP BY 
+             CAL_DT
+            , wrkf_id
+            , GCIF
+            , UCIF
+            , ACCT_NUM
+            , rview_prd
+            , TXN_STRT_DT
+            , TXN_END_DT
+            , PRIOR_12M_STRT_DT
+            , PRIOR_12M_END_DT
+            , ACCT_OPND_DT
+            , acct_age_days
+            , dr_cr_ind
+            , period_label
+    ) x
+    GROUP BY 
+        CAL_DT
+        , wrkf_id
+        , GCIF
+        , UCIF
+        , ACCT_NUM
+        , rview_prd
+        , TXN_STRT_DT
+        , TXN_END_DT
+        , PRIOR_12M_STRT_DT
+        , PRIOR_12M_END_DT
+        , ACCT_OPND_DT
+        , acct_age_days
+) a
+
+
+-- Credit / Inward: check current countries exist in prior countries
+LEFT JOIN
+(
+    SELECT
+        acct_num
+        , CASE
+            WHEN SUM(CASE WHEN array_contains(prior_12m_cr_ctry, current_country) THEN 1 ELSE 0 END)
+                 = SIZE(current_12m_cr_ctry)
+            THEN 1
+            ELSE 0
+          END AS credit_country_consistent_ind
+    FROM
+    (
+        SELECT
+            acct_num
+            , MAX(CASE WHEN period_label = 'p12m' AND dr_cr_ind = 'C' THEN country_array END) AS prior_12m_cr_ctry
+            , MAX(CASE WHEN period_label = 'c12m' AND dr_cr_ind = 'C' THEN country_array END) AS current_12m_cr_ctry
+        FROM
+        (
+            SELECT
+                acct_num
+                , dr_cr_ind
+                , period_label
+                , COLLECT_SET(ctry_cd) AS country_array
+            FROM dataiku_db.${projectKey}_ent_remt_txn_dtl
+            WHERE year = '${pipeline_run_year}'
+            AND month = '${pipeline_run_month}' 
+            AND day = '${pipeline_run_day}'
+            GROUP BY acct_num, dr_cr_ind, period_label
+        ) x
+        GROUP BY acct_num
+    ) b
+
+    LATERAL VIEW EXPLODE(COALESCE(current_12m_cr_ctry, ARRAY())) e AS current_country
+
+    GROUP BY acct_num, prior_12m_cr_ctry, current_12m_cr_ctry
+) cr
+    ON a.acct_num = cr.acct_num
+
+
+-- Debit / Outward: check current countries exist in prior countries
+LEFT JOIN
+(
+    SELECT
+        acct_num
+        , CASE
+            WHEN SUM(CASE WHEN array_contains(prior_12m_dr_ctry, current_country) THEN 1 ELSE 0 END)
+                 = SIZE(current_12m_dr_ctry)
+            THEN 1
+            ELSE 0
+          END AS debit_country_consistent_ind
+    FROM
+    (
+        SELECT
+            acct_num
+            , MAX(CASE WHEN period_label = 'p12m' AND dr_cr_ind = 'D' THEN country_array END) AS prior_12m_dr_ctry
+            , MAX(CASE WHEN period_label = 'c12m' AND dr_cr_ind = 'D' THEN country_array END) AS current_12m_dr_ctry
+        FROM
+        (
+            SELECT
+                acct_num
+                , dr_cr_ind
+                , period_label
+                , COLLECT_SET(ctry_cd) AS country_array
+            FROM dataiku_db.${projectKey}_ent_remt_txn_dtl
+            WHERE year = '${pipeline_run_year}' 
+            AND month = '${pipeline_run_month}' 
+            AND day = '${pipeline_run_day}'
+            GROUP BY acct_num, dr_cr_ind, period_label
+        ) x
+        GROUP BY acct_num
+    ) c
+
+    LATERAL VIEW EXPLODE(COALESCE(current_12m_dr_ctry, ARRAY())) e AS current_country
+
+    GROUP BY acct_num, prior_12m_dr_ctry, current_12m_dr_ctry
+) dr
+    ON a.acct_num = dr.acct_num
+;

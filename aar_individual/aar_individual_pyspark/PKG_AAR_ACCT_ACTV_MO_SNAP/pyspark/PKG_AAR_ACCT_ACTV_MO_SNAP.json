@@ -1,0 +1,4 @@
+{
+    "Begin_Mapping_Command": "PKG_AAR_ACCT_ACTV_MO_SNAP_Begin_Mapping_Command.sql",
+    "Load_AAR_ACCT_ACTV_MO_SNAP": "PKG_AAR_ACCT_ACTV_MO_SNAP_Load_AAR_ACCT_ACTV_MO_SNAP.sql"
+}

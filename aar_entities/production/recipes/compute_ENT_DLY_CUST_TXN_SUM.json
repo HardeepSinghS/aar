@@ -1,0 +1,93 @@
+{
+    "type": "hive",
+    "neverRecomputeExistingPartitions": false,
+    "params": {
+        "inheritConf": "default",
+        "hiveconf": [],
+        "executionEngine": "HIVESERVER2",
+        "addDkuUdf": false,
+        "skipPrerunValidate": false
+    },
+    "customMeta": {
+        "kv": {}
+    },
+    "redispatchPartitioning": false,
+    "maxRunningActivities": 0,
+    "hashPropagationBehavior": "INHERIT",
+    "variables": {},
+    "dkuProperties": [],
+    "inputs": {
+        "main": {
+            "items": [
+                {
+                    "ref": "ENT_DV_TXN_DTL",
+                    "deps": [
+                        {
+                            "out": "ENT_DLY_CUST_TXN_SUM",
+                            "idim": "year",
+                            "odim": "year",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        },
+                        {
+                            "out": "ENT_DLY_CUST_TXN_SUM",
+                            "idim": "month",
+                            "odim": "month",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        },
+                        {
+                            "out": "ENT_DLY_CUST_TXN_SUM",
+                            "idim": "day",
+                            "odim": "day",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        }
+                    ]
+                },
+                {
+                    "ref": "cust_prfl_sample",
+                    "deps": [
+                        {
+                            "out": "ENT_DLY_CUST_TXN_SUM",
+                            "idim": "year",
+                            "odim": "year",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        },
+                        {
+                            "out": "ENT_DLY_CUST_TXN_SUM",
+                            "idim": "month",
+                            "odim": "month",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        },
+                        {
+                            "out": "ENT_DLY_CUST_TXN_SUM",
+                            "idim": "day",
+                            "odim": "day",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "outputs": {
+        "main": {
+            "items": [
+                {
+                    "ref": "ENT_DLY_CUST_TXN_SUM",
+                    "appendMode": false
+                }
+            ]
+        }
+    }
+}

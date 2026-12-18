@@ -1,0 +1,4 @@
+{
+    "Begin_Mapping_Command": "PKG_AAR_CUST_REVIEW_SUMMARY_Begin_Mapping_Command.sql",
+    "Load_AAR_CUST_REVIEW_SUMMARY": "PKG_AAR_CUST_REVIEW_SUMMARY_Load_AAR_CUST_REVIEW_SUMMARY.sql"
+}

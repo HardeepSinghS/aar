@@ -1,0 +1,14 @@
+{
+    "name": "MO_SUSPC_LN_HP_ASES",
+    "items": [
+        {
+            "objectId": "ENT_MO_SUSPC_LN_HP_ASES",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "compute_ENT_MO_SUSPC_LN_HP_ASES",
+            "objectType": "RECIPE"
+        }
+    ],
+    "shared": []
+}

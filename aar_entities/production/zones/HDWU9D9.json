@@ -1,0 +1,14 @@
+{
+    "name": "CUST_ACCT_REL_DLY_SNAP",
+    "items": [
+        {
+            "objectId": "CUST_ACCT_REL_DLY_SNAP",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "compute_CUST_ACCT_REL_DLY_SNAP",
+            "objectType": "RECIPE"
+        }
+    ],
+    "shared": []
+}

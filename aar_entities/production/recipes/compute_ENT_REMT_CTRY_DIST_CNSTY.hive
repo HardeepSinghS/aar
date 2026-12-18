@@ -1,0 +1,199 @@
+SELECT
+    cal_dt
+    , wrkf_id
+    , gcif 
+    , ucif 
+    , acct_num
+    , rview_prd
+    , TXN_STRT_DT
+    , TXN_END_DT
+    , PRIOR_12M_STRT_DT
+    , PRIOR_12M_END_DT
+    , ACCT_OPND_DT
+    , acct_age_days
+    , dr_cr_ind
+    , ctry_cd
+    , PRIOR_12M_CTRY_AMT
+    , PRIOR_12M_TTL_TXN_AMT
+    , PRIOR_12M_CTRY_DIST
+    , CURRENT_12M_CTRY_AMT
+    , CURRENT_12M_TTL_TXN_AMT
+    , CURRENT_12M_CTRY_DIST
+    , `review_dates_list`
+    , `estr_tagging_list`
+    , `estr_raised_ind`
+    , unidentified_ctry_cd_ind
+
+    , CASE 
+        WHEN ABS(ctry_dist_diff_perc) < 25 
+        AND review_dates_list is not null 
+        AND estr_raised_ind = 0
+        AND unidentified_ctry_cd_ind = 0
+            THEN 1 
+        ELSE 0 
+    END AS WHITELIST_FRGN_CTRY_DIST_CNSTY_IND
+FROM
+(
+    SELECT
+        cntry.cal_dt
+        , cntry.wrkf_id
+        , cntry.gcif 
+        , cntry.ucif 
+        , cntry.acct_num
+        , cntry.rview_prd
+        , cntry.TXN_STRT_DT
+        , cntry.TXN_END_DT
+        , cntry.PRIOR_12M_STRT_DT
+        , cntry.PRIOR_12M_END_DT
+        , cntry.ACCT_OPND_DT
+        , cntry.acct_age_days
+        , cntry.dr_cr_ind
+        , cntry.ctry_cd
+        , cntry.PRIOR_12M_CTRY_AMT
+        , cntry.PRIOR_12M_TTL_TXN_AMT
+        , cntry.PRIOR_12M_CTRY_DIST
+        , cntry.CURRENT_12M_CTRY_AMT
+        , cntry.CURRENT_12M_TTL_TXN_AMT
+        , cntry.CURRENT_12M_CTRY_DIST
+
+        , ROUND(((current_12m_ctry_dist - prior_12m_ctry_dist) / (prior_12m_ctry_dist + 1)) * 100, 2) AS ctry_dist_diff_perc
+        , `review_dates_list`
+        , `estr_tagging_list`
+        , `estr_raised_ind`
+        , unidentified_ctry_cd_ind
+    FROM
+    (
+        -- Separate prior and current country distributions
+        SELECT
+            cal_dt
+            , wrkf_id
+            , gcif 
+            , ucif 
+            , acct_num
+            , rview_prd
+            , TXN_STRT_DT
+            , TXN_END_DT
+            , PRIOR_12M_STRT_DT
+            , PRIOR_12M_END_DT
+            , ACCT_OPND_DT
+            , acct_age_days
+            , dr_cr_ind
+            , ctry_cd
+            , SUM(CASE WHEN period_label = 'p12m' THEN ttl_txn_amt ELSE 0 END) AS prior_12m_ctry_amt
+            , MAX(CASE WHEN period_label = 'p12m' THEN ttl_txn_amt_acct_ctry_period_level ELSE 0 END) AS prior_12m_ttl_txn_amt
+            , MAX(CASE WHEN period_label = 'p12m' THEN ctry_txn_amt_dist_perc ELSE 0 END) AS prior_12m_ctry_dist
+            , SUM(CASE WHEN period_label = 'c12m' THEN ttl_txn_amt ELSE 0 END) AS current_12m_ctry_amt
+            , MAX(CASE WHEN period_label = 'c12m' THEN ttl_txn_amt_acct_ctry_period_level ELSE 0 END) AS current_12m_ttl_txn_amt
+            , MAX(CASE WHEN period_label = 'c12m' THEN ctry_txn_amt_dist_perc ELSE 0 END) AS current_12m_ctry_dist
+
+        FROM
+        (
+            -- Calculate each country's distribution within its period
+            SELECT
+                cal_dt
+                , wrkf_id
+                , gcif 
+                , ucif 
+                , acct_num
+                , rview_prd
+                , TXN_STRT_DT
+                , TXN_END_DT
+                , PRIOR_12M_STRT_DT
+                , PRIOR_12M_END_DT
+                , ACCT_OPND_DT
+                , acct_age_days
+                , dr_cr_ind
+                , ctry_cd
+                , period_label
+                , ttl_txn_amt
+                , SUM(ttl_txn_amt) OVER(PARTITION BY acct_num, period_label, dr_cr_ind) AS ttl_txn_amt_acct_ctry_period_level
+                , ROUND(ttl_txn_amt / SUM(ttl_txn_amt) OVER(PARTITION BY acct_num, period_label, dr_cr_ind), 2) * 100 AS ctry_txn_amt_dist_perc
+            FROM
+            (
+                -- Total Credit and Debit amount by account, country and period
+                SELECT
+                    cal_dt
+                    , wrkf_id
+                    , gcif 
+                    , ucif 
+                    , acct_num
+                    , rview_prd
+                    , TXN_STRT_DT
+                    , TXN_END_DT
+                    , PRIOR_12M_STRT_DT
+                    , PRIOR_12M_END_DT
+                    , ACCT_OPND_DT
+                    , acct_age_days
+
+                    , dr_cr_ind
+                    , ctry_cd
+                    , period_label
+                    , ROUND(SUM(amt), 2) AS ttl_txn_amt
+                FROM dataiku_db.${projectKey}_ent_remt_txn_dtl
+                WHERE year = '${pipeline_run_year}' 
+                AND month = '${pipeline_run_month}' 
+                AND day = '${pipeline_run_day}'
+                  AND dr_cr_ind IN ('C', 'D')
+                GROUP BY 
+                  cal_dt
+                    , wrkf_id
+                    , gcif 
+                    , ucif 
+                    , acct_num
+                    , rview_prd
+                    , TXN_STRT_DT
+                    , TXN_END_DT
+                    , PRIOR_12M_STRT_DT
+                    , PRIOR_12M_END_DT
+                    , ACCT_OPND_DT
+                    , acct_age_days
+                    , dr_cr_ind
+                    , ctry_cd
+                    , period_label
+            ) remt
+        ) remt_agg
+        GROUP BY 
+            cal_dt
+            , wrkf_id
+            , gcif 
+            , ucif 
+            , acct_num
+            , rview_prd
+            , TXN_STRT_DT
+            , TXN_END_DT
+            , PRIOR_12M_STRT_DT
+            , PRIOR_12M_END_DT
+            , ACCT_OPND_DT
+            , acct_age_days
+            , dr_cr_ind
+            , ctry_cd
+    ) cntry
+    LEFT JOIN 
+    (
+        SELECT *
+        FROM `dataiku_db`.`aar_entities_historical_estr_custlvl`
+        WHERE year = '${pipeline_run_year}' 
+        AND month = '${pipeline_run_month}' 
+        AND day = '${pipeline_run_day}'
+    ) estr
+    ON cntry.gcif = estr.gcif
+    LEFT JOIN 
+    (
+      SELECT 
+          acct_num
+          
+          , CASE
+            WHEN ARRAY_CONTAINS(COLLECT_SET(ctry_cd) , 'no_match')
+              THEN 1 
+          ELSE 0 
+        END AS unidentified_ctry_cd_ind
+      FROM dataiku_db.${projectKey}_ent_remt_txn_dtl
+      WHERE year = '${pipeline_run_year}' 
+        AND month = '${pipeline_run_month}' 
+        AND day = '${pipeline_run_day}'
+      GROUP BY acct_num
+    ) no_cntry_cd
+    ON cntry.acct_num = no_cntry_cd.acct_num
+) b
+
+;

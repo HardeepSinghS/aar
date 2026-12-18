@@ -1,0 +1,4 @@
+{
+    "Begin_Mapping_Command": "PKG_YR_REV_CNTPTY_CR_RNK_Begin_Mapping_Command.sql",
+    "Load_YR_REV_CNTPTY_CR_RNK": "PKG_YR_REV_CNTPTY_CR_RNK_Load_YR_REV_CNTPTY_CR_RNK.sql"
+}

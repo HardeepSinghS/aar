@@ -1,0 +1,4 @@
+{
+    "Begin_Mapping_Command": "PKG_MO_REV_CNTPTY_TXN_SUM_Begin_Mapping_Command.sql",
+    "Load_MO_REV_CNTPTY_TXN_SUM": "PKG_MO_REV_CNTPTY_TXN_SUM_Load_MO_REV_CNTPTY_TXN_SUM.sql"
+}

@@ -1,0 +1,42 @@
+{
+  "_comment": "Local test parameters for AAR Entities PySpark 2.4.8 validation harness. Update dates to match your 200-UCIF extract.",
+  "data_dir": "../data",
+  "pyspark_root": "../aar_entities_pyspark",
+  "spark_config": {
+    "master": "local[*]",
+    "driver_memory": "4g",
+    "shuffle_partitions": 4,
+    "enable_hive_support": true,
+    "coalesce_output_files": 1
+  },
+  "schema_aliases": {
+    "_comment": "Optional: if you extracted views under data/inputs/my_eprd_vr_si instead of my_eprd_tb_si, map target schema -> fallback folder(s).",
+    "my_eprd_tb_si": ["my_eprd_tb_si", "my_eprd_vr_si"],
+    "sg_eprd_tb_si": ["sg_eprd_tb_si", "sg_eprd_vr_si"],
+    "my_eprd_td_hdp_transit": ["my_eprd_td_hdp_transit"],
+    "my_eprd_tb_fcc_cdd": ["my_eprd_tb_fcc_cdd"],
+    "my_eprd_tb_stg": ["my_eprd_tb_stg"],
+    "my_eprd_tb_utl": ["my_eprd_tb_utl"]
+  },
+  "optional_filters": {
+    "_comment": "Optional: set wrtup_ref_extra_where once entity vs individual discriminator in s943015_aar_ref_writeup is confirmed (e.g. \"v_party_class = 'O'\"). Leave empty string for no extra filter.",
+    "wrtup_ref_extra_where": ""
+  },
+  "variables": {
+    "REDW_3B.VAR_HDFS_Business_Date_STD": "2026-07-31",
+    "REDW_3B.VAR_DAILY_PARTITION_YYYY_STD": "2026",
+    "REDW_3B.VAR_DAILY_PARTITION_MM_STD": "07",
+    "REDW_3B.VAR_DAILY_PARTITION_DD_STD": "31",
+    "REDW_3B.VAR_Start_ts": "2026-07-31 00:00:00",
+    "REDW_3B.VAR_End_ts": "9999-12-31 23:59:59",
+    "REDW_3B.VAR_End_Date": "9999-12-31",
+    "FCC_DM.VAR_TRAN_START_DT_YYYY_STD": "2025",
+    "FCC_DM.VAR_TRAN_START_DT_MM_STD": "08",
+    "FCC_DM.VAR_TRAN_START_DT_DD_STD": "01",
+    "FCC_DM.VAR_TRAN_END_DT_YYYY_STD": "2026",
+    "FCC_DM.VAR_TRAN_END_DT_MM_STD": "07",
+    "FCC_DM.VAR_TRAN_END_DT_DD_STD": "31",
+    "FCC_DM.VAR_ESTR_LOOKBACK_DAYS_STD": "1278",
+    "SESS_NO": "LOCAL_TEST_001"
+  }
+}

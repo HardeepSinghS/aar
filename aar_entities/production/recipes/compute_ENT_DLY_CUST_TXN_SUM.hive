@@ -1,0 +1,76 @@
+SELECT 
+    cust_acct.cal_dt
+    , cust_acct.rview_prd
+    , DV_TXN.RVIEW_MO
+    , DV_TXN.txn_dt 
+    , DV_TXN.CHNL
+    , cust_acct.GCIF
+    , cust_acct.UCIF 
+    , cust_acct.CUST_ID
+    , cust_acct.WRKF_ID
+    , DLY_CR_AMT
+    , DLY_CR_CNT
+    , DLY_DR_AMT
+    , DLY_DR_CNT
+    , DV_TXN.DLY_SMALL_GMBL_CR_CNT_CUSTLVL
+    , DV_TXN.sens_gmbl_kywd_LIST
+    , CASE WHEN DLY_SMALL_GMBL_CR_CNT_CUSTLVL > 10 then 1 ELSE 0 END AS DLY_G10_GMBL_CR_IND_CUSTLVL
+
+
+FROM
+(
+  SELECT
+      cal_dt
+      , rview_prd
+      , gcif
+      , ucif
+      , cust_id
+      , nm
+      , wrkf_id
+      , txn_strt_dt
+      , txn_end_dt
+  FROM dataiku_db.aar_entities_cust_prfl_sample
+  WHERE year = '${pipeline_run_year}'
+  AND month = '${pipeline_run_month}'
+  AND day = '${pipeline_run_day}'
+) cust_acct
+
+LEFT JOIN 
+(
+SELECT 
+  chnl
+  , txn_dt
+  , rview_mo
+  , ucif
+  , SUM(CASE WHEN dr_cr_ind = 'C' THEN AMT ELSE 0 END) as DLY_CR_AMT
+  , SUM(CASE WHEN dr_cr_ind = 'C' THEN 1 ELSE 0 END) as DLY_CR_CNT
+  , SUM(CASE WHEN dr_cr_ind = 'D' THEN AMT ELSE 0 END) as DLY_DR_AMT
+  , SUM(CASE WHEN dr_cr_ind = 'D' THEN 1 ELSE 0 END) as DLY_DR_CNT
+  , SUM
+    (
+      CASE 
+        WHEN dr_cr_ind = 'C' 
+          AND SMALL_TXN_IND = 1 
+          AND SENS_GMBL_MAN_IND = 1 
+          AND SENS_LEGAL_GMBL_MAN_CNTPTY_IND = 0 
+          AND txn_cat in ('TRANSFER TO A/C', 'IBK FUND TRANSFER TO A/C', 'FUND TRANSFER TO A/C','CASH DEPOSIT', 'CDM CASH DEPOSIT')
+            THEN 1 
+        ELSE 0 
+      END
+    ) AS DLY_SMALL_GMBL_CR_CNT_CUSTLVL
+   , COLLECT_SET(sens_gmbl_kywd) AS sens_gmbl_kywd_LIST
+FROM dataiku_db.AAR_ENTITIES_ENT_DV_TXN_DTL
+WHERE year = '${pipeline_run_year}'
+  AND month = '${pipeline_run_month}'
+  AND day = '${pipeline_run_day}'
+  AND REVERSAL_IND = 0 
+  AND MONETARY_TXN_IND = 1 
+GROUP BY 
+  txn_dt 
+  , chnl
+  , ucif
+  , rview_mo
+) DV_TXN
+ON cust_acct.ucif = DV_TXN.ucif
+
+; 

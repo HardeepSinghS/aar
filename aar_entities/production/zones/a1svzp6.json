@@ -1,0 +1,90 @@
+{
+    "name": "Consistency Zone",
+    "items": [
+        {
+            "objectId": "ENT_MO_DOMESTIC_CA_TXN_SUM",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "ENT_REMT_CTRY_CNSTY",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "ENT_REMT_CTRY_DIST_CNSTY",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "ENT_REMT_TXN_DTL",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "ENT_MO_DOMESTIC_SA_TXN_SUM",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "ENT_MO_DOMESTIC_TXN_SUM",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "ENT_YR_DOMESTIC_CNSTY",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "ENT_MO_DOMESTIC_CNSTY",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "eSTR_tagging",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "eSTR_tagging_copy",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "historical_estr_custlvl",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "compute_ENT_MO_DOMESTIC_CA_TXN_SUM",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_ENT_MO_DOMESTIC_SA_TXN_SUM",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_ENT_REMT_CTRY_DIST_CNSTY",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_ENT_REMT_CTRY_CNSTY",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_ENT_REMT_TXN_DTL",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_ENT_MO_DOMESTIC_TXN_SUM",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_ENT_YR_DOMESTIC_CNSTY",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_ENT_MO_DOMESTIC_CNSTY",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_eSTR_tagging_copy",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_historical_estr_custlvl",
+            "objectType": "RECIPE"
+        }
+    ],
+    "shared": []
+}

@@ -1,0 +1,4 @@
+{
+    "Begin_Mapping_Command": "PKG_ENT_MO_SUSPC_CC_ASES_Begin_Mapping_Command.sql",
+    "Load_ENT_MO_SUSPC_CC_ASES": "PKG_ENT_MO_SUSPC_CC_ASES_Load_ENT_MO_SUSPC_CC_ASES.sql"
+}

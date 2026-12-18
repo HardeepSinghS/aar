@@ -1,0 +1,23 @@
+SELECT 
+    gcif
+    , ucif
+    , MAX(review_date) as last_review_date
+    , COLLECT_LIST(review_date) as review_dates_list
+    , COLLECT_LIST(RAISE_ESTR) as estr_tagging_list
+    , CASE 
+         WHEN ARRAY_CONTAINS(COLLECT_LIST(RAISE_ESTR), 'Y')
+             THEN 1
+         ELSE 0 
+      END AS estr_raised_ind
+FROM 
+(
+    SELECT 
+        *
+        , CAST(from_unixtime(unix_timestamp(date_1, 'dd-MMM-yy'), 'yyyy-MM-dd') AS DATE) AS review_date
+    FROM `dataiku_db`.`aar_entities_estr_tagging_copy`
+    WHERE year = '${pipeline_run_year}' 
+    AND month = '${pipeline_run_month}' 
+    AND day = '${pipeline_run_day}'
+) a 
+
+GROUP BY gcif, ucif; 

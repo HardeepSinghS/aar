@@ -1,0 +1,4 @@
+{
+    "Begin_Mapping_Command": "PKG_CUST_ACCT_REL_DLY_SNAP_Begin_Mapping_Command.sql",
+    "Load_CUST_ACCT_REL_DLY_SNAP": "PKG_CUST_ACCT_REL_DLY_SNAP_Load_CUST_ACCT_REL_DLY_SNAP.sql"
+}

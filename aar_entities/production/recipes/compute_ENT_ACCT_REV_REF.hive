@@ -1,0 +1,51 @@
+SELECT
+    cal_dt
+    , gcif
+    , ucif
+    , wrkf_id
+    , cust_id
+    , rview_prd
+    , acct_id -- for joining with mo_acct_bal & mo_acct_lmt
+    , acct_num
+    , acct_type
+    , prod_hldng_type
+    , DATE_FORMAT(me_dt, 'yyyy-MM') AS rview_mo
+    , DATE_FORMAT(me_dt, 'yyyy') AS txn_yr -- for joining with mo_acct_bal & mo_acct_lmt
+    , DATE_FORMAT(me_dt, 'MM') AS txn_mo -- for joining with mo_acct_bal & mo_acct_lmt
+FROM
+    (
+        SELECT
+            cal_dt
+            , gcif
+            , ucif
+            , wrkf_id
+            , cust_id
+            , rview_prd
+            , acct_id
+            , acct_num
+            , acct_type
+            , prod_hldng_type
+            , ADD_MONTHS
+             (
+                TRUNC(CAST(txn_strt_dt AS DATE), 'MM'),
+                pos
+             ) AS me_dt         
+        FROM `dataiku_db`.`aar_entities_cust_acct_rel_dly_snap_sample`
+        LATERAL VIEW POSEXPLODE(
+            SPLIT(
+                SPACE(
+                    CAST(MONTHS_BETWEEN(
+                        TRUNC(CAST(txn_end_dt AS DATE), 'MM'),
+                        TRUNC(CAST(txn_strt_dt AS DATE), 'MM')
+                    ) AS INT)
+                ),
+                ''
+            )
+        ) m AS pos, dummy 
+        WHERE year = '${pipeline_run_year}'
+        AND month = '${pipeline_run_month}'
+        AND day = '${pipeline_run_day}'
+        AND prod_hldng_type = 'CASA'
+        AND acct_incl_ind = 1
+    ) base
+;

@@ -1,0 +1,122 @@
+{
+    "type": "hive",
+    "neverRecomputeExistingPartitions": false,
+    "params": {
+        "inheritConf": "default",
+        "hiveconf": [],
+        "executionEngine": "HIVESERVER2",
+        "addDkuUdf": false,
+        "skipPrerunValidate": false
+    },
+    "customMeta": {
+        "kv": {}
+    },
+    "redispatchPartitioning": false,
+    "maxRunningActivities": 0,
+    "hashPropagationBehavior": "INHERIT",
+    "variables": {},
+    "dkuProperties": [],
+    "inputs": {
+        "main": {
+            "items": [
+                {
+                    "ref": "CUST_TAGLEVEL_COMMENT",
+                    "deps": [
+                        {
+                            "out": "AAR_CUST_REVIEW_SUMMARY",
+                            "idim": "year",
+                            "odim": "year",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        },
+                        {
+                            "out": "AAR_CUST_REVIEW_SUMMARY",
+                            "idim": "month",
+                            "odim": "month",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        },
+                        {
+                            "out": "AAR_CUST_REVIEW_SUMMARY",
+                            "idim": "day",
+                            "odim": "day",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        }
+                    ]
+                },
+                {
+                    "ref": "ENT_ACCT_COMMENT",
+                    "deps": [
+                        {
+                            "out": "AAR_CUST_REVIEW_SUMMARY",
+                            "idim": "year",
+                            "odim": "year",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        },
+                        {
+                            "out": "AAR_CUST_REVIEW_SUMMARY",
+                            "idim": "month",
+                            "odim": "month",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        },
+                        {
+                            "out": "AAR_CUST_REVIEW_SUMMARY",
+                            "idim": "day",
+                            "odim": "day",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        }
+                    ]
+                },
+                {
+                    "ref": "ENT_CUST_RISK_PRFL",
+                    "deps": [
+                        {
+                            "out": "AAR_CUST_REVIEW_SUMMARY",
+                            "idim": "year",
+                            "odim": "year",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        },
+                        {
+                            "out": "AAR_CUST_REVIEW_SUMMARY",
+                            "idim": "month",
+                            "odim": "month",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        },
+                        {
+                            "out": "AAR_CUST_REVIEW_SUMMARY",
+                            "idim": "day",
+                            "odim": "day",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "outputs": {
+        "main": {
+            "items": [
+                {
+                    "ref": "AAR_CUST_REVIEW_SUMMARY",
+                    "appendMode": false
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,66 @@
+{
+    "name": "SOURCE TABLES TMP - UAT",
+    "items": [
+        {
+            "objectId": "ACCT_MO_SNAP_UAT",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "PROD_MO_SNAP_UAT",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "CUST_MO_SNAP_UAT",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "cust_mo_snap_hive_uat",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "acct_mo_snap_hive_uat",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "prod_mo_snap_hive_uat",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "review_acct_uat",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "review_acct_uat_teradata",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "annual_adb_uat",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "compute_cust_mo_snap_hive_uat",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_acct_mo_snap_hive_uat",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_prod_mo_snap_hive_uat",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_review_acct_uat",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_review_acct_uat_teradata",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_annual_adb_uat",
+            "objectType": "RECIPE"
+        }
+    ],
+    "shared": []
+}

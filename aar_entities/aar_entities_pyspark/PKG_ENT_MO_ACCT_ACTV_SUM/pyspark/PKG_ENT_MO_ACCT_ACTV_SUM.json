@@ -1,0 +1,4 @@
+{
+    "Begin_Mapping_Command": "PKG_ENT_MO_ACCT_ACTV_SUM_Begin_Mapping_Command.sql",
+    "Load_ENT_MO_ACCT_ACTV_SUM": "PKG_ENT_MO_ACCT_ACTV_SUM_Load_ENT_MO_ACCT_ACTV_SUM.sql"
+}

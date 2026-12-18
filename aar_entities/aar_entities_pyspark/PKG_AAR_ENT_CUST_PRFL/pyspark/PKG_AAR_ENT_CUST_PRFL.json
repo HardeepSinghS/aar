@@ -1,0 +1,4 @@
+{
+    "Begin_Mapping_Command": "PKG_AAR_ENT_CUST_PRFL_Begin_Mapping_Command.sql",
+    "Load_AAR_ENT_CUST_PRFL": "PKG_AAR_ENT_CUST_PRFL_Load_AAR_ENT_CUST_PRFL.sql"
+}

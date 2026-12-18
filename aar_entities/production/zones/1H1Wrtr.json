@@ -1,0 +1,38 @@
+{
+    "name": "CNTPTY TXN",
+    "items": [
+        {
+            "objectId": "ENT_YR_REV_CNTPTY_TXN_SUM",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "ENT_YR_REV_CNTPTY_CR_RNK",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "ENT_YR_REV_CNTPTY_TXN_SUM_CUSTLEVEL",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "ENT_YR_REV_CNTPTY_CR_RNK_CUSTLEVEL",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "compute_ENT_YR_REV_CNTPTY_TXN_SUM",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_ENTYR_REV_CNTPTY_TXN_SUM_CUSTLEVEL",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_ENT_YR_REV_CNTPTY_CR_RNK",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_ENT_YR_REV_CNTPTY_CR_RNK_CUSTLEVEL",
+            "objectType": "RECIPE"
+        }
+    ],
+    "shared": []
+}

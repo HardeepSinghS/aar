@@ -1,0 +1,60 @@
+SELECT 
+  acct_ref.CAL_DT
+  , acct_ref.WRKF_ID
+  , acct_ref.GCIF
+  , acct_ref.UCIF
+  , acct_ref.ACCT_NUM
+  , acct_ref.RVIEW_MO
+  , CNTPTY
+  , TXN_DESC
+  , TXN_CAT
+  , COALESCE(DEP_AMT, 0) AS DEP_AMT
+  , COALESCE(DEP_CNT, 0) AS DEP_CNT
+  , COALESCE(WDRW_AMT, 0) AS WDRW_AMT
+  , COALESCE(WDRW_CNT, 0) AS WDRW_CNT
+  , COALESCE(TOT_AMT, 0) AS TOT_AMT
+  , COALESCE(TOT_CNT, 0) AS TOT_CNT
+FROM 
+(
+  SELECT *
+  FROM dataiku_db.AAR_ENTITIES_ENT_ACCT_REV_REF
+  WHERE year = '${pipeline_run_year}'
+  AND month = '${pipeline_run_month}'
+  AND day = '${pipeline_run_day}'
+) acct_ref 
+LEFT JOIN 
+(
+  SELECT 
+    CAL_DT
+    , WRKF_ID
+    , GCIF
+    , UCIF
+    , ACCT_NUM
+    , RVIEW_MO
+    , SUM(CASE WHEN dr_cr_ind = 'C' THEN AMT ELSE 0 END) AS DEP_AMT
+    , SUM(CASE WHEN dr_cr_ind = 'C' THEN 1 ELSE 0 END ) AS DEP_CNT
+    , SUM(CASE WHEN dr_cr_ind = 'D' THEN AMT ELSE 0 END) AS WDRW_AMT
+    , SUM(CASE WHEN dr_Cr_ind = 'D' THEN 1 ELSE 0 END) AS WDRW_CNT
+    , CNTPTY
+    , TXN_DESC
+    , SUM(AMT) AS TOT_AMT
+    , COUNT(*) AS TOT_CNT
+    , TXN_CAT
+  FROM dataiku_db.AAR_ENTITIES_ENT_DV_TXN_DTL 
+  WHERE year = '${pipeline_run_year}'
+  AND month = '${pipeline_run_month}'
+  AND day = '${pipeline_run_day}'
+  GROUP BY 
+    CAL_DT
+    , WRKF_ID
+    , GCIF
+    , UCIF
+    , ACCT_NUM
+    , RVIEW_MO
+    , CNTPTY
+    , TXN_DESC
+    , TXN_CAT
+) txn 
+ON acct_ref.ACCT_NUM = txn.acct_num 
+AND acct_ref.RVIEW_MO = txn.RVIEW_MO
+;

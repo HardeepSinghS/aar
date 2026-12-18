@@ -1,0 +1,14 @@
+{
+    "name": "ENT_MO_SUSPC_CARD_ASES",
+    "items": [
+        {
+            "objectId": "ENT_MO_SUSPC_CARD_ASES",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "compute_ENT_MO_SUSPC_CARD_ASES",
+            "objectType": "RECIPE"
+        }
+    ],
+    "shared": []
+}

@@ -1,0 +1,10 @@
+{
+  "business_date_key": "2026-11-24",
+  "trt_party_table_day_key": "2026-07-31",
+  "base_mo_table_refresh_dates": "2026-07-31",
+  "estr_table_day_key": "2026-05-13",
+  "min_review_period_start_dt": "2025-08-01",
+  "max_review_period_end_dt": "2026-07-31",
+  "min_previous_12months_start_dt": "2024-08-01",
+  "minimal_activity_threshold": 1000
+}

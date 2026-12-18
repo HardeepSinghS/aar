@@ -1,0 +1,141 @@
+SELECT
+    acct.cal_Dt
+    , acct.wrkf_id
+    , acct.gcif
+    , acct.ucif
+    , acct.acct_num
+    , acct.rview_prd
+    , acct.txn_strt_dt
+    , acct.txn_end_dt
+    , acct.prior_12m_strt_dt  
+    , acct.prior_12m_end_dt   
+    , acct.acct_opnd_dt
+    , acct.acct_age_days
+    , 'CURRENT' AS CHNL
+    , txn.rview_mo
+    , CASE
+        WHEN txn.txn_date BETWEEN acct.prior_12m_strt_dt AND acct.prior_12m_end_dt THEN 'p12m'
+        WHEN txn.txn_date BETWEEN acct.txn_strt_dt AND acct.txn_end_dt 
+            THEN 'c12m'
+        ELSE NULL
+      END AS period_label
+    , SUM(CASE WHEN txn.transaction_type = 'D' THEN txn.amount ELSE 0 END) AS mo_dr_amt
+    , SUM(CASE WHEN txn.transaction_type = 'C' THEN txn.amount ELSE 0 END) AS mo_cr_amt
+FROM
+(
+    SELECT
+          a1.acct_number
+        , a1.transaction_type
+        , a1.serial_number
+        , a1.amount
+        , a1.txn_date
+        , a1.rview_mo
+        , CASE
+             WHEN a2.acct_num IS NULL THEN 1
+             ELSE 0
+          END AS domestic_txn_ind
+    FROM
+    (
+        SELECT
+            acct_number
+            , CASE 
+                WHEN trans_type_code IN ('1', '2') 
+                    THEN 'D'
+                WHEN trans_type_code IN ('3', '4') 
+                    THEN 'C'
+                ELSE NULL
+            END AS transaction_type
+            , serial_number
+            , amount
+            , process_date AS txn_date
+            , from_unixtime(unix_timestamp(process_date, 'dd/MM/yyyy'), 'yyyy-MM') AS rview_mo
+        FROM `my_eprd_tb_si`.`si100001_cbs_medtl`
+        -- SM : Remove reversal txn 
+        WHERE trans_type_code in ('1', '3')
+        AND reversal_code = 0
+        AND
+        (
+            -- 1. Full years in between (e.g. all of 2025)
+            (
+                year > '${p12m_fcc_txn_start_year}'
+                AND year < '${fcc_txn_end_year}'
+            )
+            OR
+            -- 3. Start year from start month + end year up to end month SM: COVERS 2024 & 2026
+            (
+                '${p12m_fcc_txn_start_year}' < '${fcc_txn_end_year}'
+                AND
+                (
+                    (year = '${p12m_fcc_txn_start_year}' AND month >= LPAD('${p12m_fcc_txn_start_month}', 2, '0'))
+                    OR (year = '${fcc_txn_end_year}' AND month <= LPAD('${fcc_txn_end_month}', 2, '0'))
+                )
+            )
+        )
+          AND acct_number IN
+          (
+              SELECT DISTINCT acct_num
+              FROM `dataiku_db`.`aar_entities_cust_acct_rel_dly_snap`
+              WHERE year  = '${pipeline_run_year}'
+                AND month = '${pipeline_run_month}'
+                AND day   = '${pipeline_run_day}'
+                AND prod_hldng_type = 'CASA'
+                -- AND months_between(txn_end_dt, acct_opnd_dt) >= 24
+          )
+    ) a1
+    LEFT JOIN
+    (
+        -- Accounts with any remittance
+        SELECT DISTINCT
+        acct_num
+        , transaction_ref
+        FROM `dataiku_db`.`aar_entities_ent_remt_txn_dtl`
+    ) a2
+    ON a1.serial_number = a2.transaction_ref
+) txn
+LEFT JOIN
+(
+    -- Accounts under review
+    SELECT
+          acct_num 
+        , cal_dt
+        , gcif
+        , ucif
+        , wrkf_id
+        , cust_id
+        , rview_prd
+        , txn_strt_dt
+        , txn_end_dt
+        , prior_12m_strt_dt
+        , prior_12m_end_dt
+        , acct_opnd_dt
+        , acct_age_days
+    FROM `dataiku_db`.`aar_entities_cust_acct_rel_dly_snap`
+    WHERE year  = '${pipeline_run_year}'
+      AND month = '${pipeline_run_month}'
+      AND day   = '${pipeline_run_day}'
+      AND prod_hldng_type = 'CASA'
+      -- AND months_between(txn_end_dt, acct_opnd_dt) >= 24
+) acct
+ON txn.acct_number = acct.acct_num
+WHERE txn.domestic_txn_ind = 1      
+GROUP BY
+     acct.cal_Dt
+    , acct.wrkf_id
+    , acct.gcif
+    , acct.ucif
+    , acct.acct_num
+    , acct.rview_prd
+    , acct.txn_strt_dt
+    , acct.txn_end_dt
+    , acct.prior_12m_strt_dt  
+    , acct.prior_12m_end_dt   
+    , acct.acct_opnd_dt
+    , acct.acct_age_days
+    , txn.rview_mo
+    , CASE
+        WHEN txn.txn_date BETWEEN acct.prior_12m_strt_dt AND acct.prior_12m_end_dt THEN 'p12m'
+        WHEN txn.txn_date BETWEEN acct.txn_strt_dt AND acct.txn_end_dt THEN 'c12m'
+        ELSE NULL
+      END
+
+;

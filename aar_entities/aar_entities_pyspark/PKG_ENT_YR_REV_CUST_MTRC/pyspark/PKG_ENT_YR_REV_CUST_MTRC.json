@@ -1,0 +1,4 @@
+{
+    "Begin_Mapping_Command": "PKG_ENT_YR_REV_CUST_MTRC_Begin_Mapping_Command.sql",
+    "Load_ENT_YR_REV_CUST_MTRC": "PKG_ENT_YR_REV_CUST_MTRC_Load_ENT_YR_REV_CUST_MTRC.sql"
+}

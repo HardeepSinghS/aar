@@ -1,0 +1,147 @@
+SELECT
+  acct.cal_dt 
+  , acct.gcif 
+  , acct.ucif 
+  , acct.WRKF_ID 
+  , acct.CUST_ID 
+  , acct.RVIEW_PRD  
+  , acct.ACCT_NUM
+  , acct.prod_hldng_type
+  , acct.rview_mo
+  , cust.industry_type 
+  , cust.v_legal_structure 
+  , cust.v_org_size 
+  , COALESCE(txn.BANK_INIT_AMT , 0) AS MO_BANK_INIT_AMT
+  , COALESCE(txn.NON_BANK_INIT_AMT , 0) AS MO_NON_BANK_INIT_AMT 
+  , COALESCE(txn.TOT_MO_CR_AMT, 0) AS TOT_MO_CR_AMT
+  , COALESCE(txn.TOT_MO_DR_AMT , 0) AS TOT_MO_DR_AMT 
+  , COALESCE(txn.TOT_AMT, 0) AS TOT_AMT
+  , COALESCE(txn.TOT_MO_CR_CNT, 0) AS TOT_MO_CR_CNT
+  , COALESCE(txn.TOT_MO_DR_CNT, 0) AS TOT_MO_DR_CNT
+  , COALESCE(txn.TOT_TXN_CNT, 0) AS TOT_TXN_CNT
+  , COALESCE(txn.MO_EXCESSIVE_DEP_CLEAN_CR_AMT, 0) AS MO_EXCESSIVE_DEP_CLEAN_CR_AMT
+  , COALESCE(txn.MO_FRGN_CR_AMT, 0) AS MO_FRGN_CR_AMT
+  , COALESCE(txn.MO_PASSTHROUGH_CR_AMT, 0) AS MO_PASSTHROUGH_CR_AMT
+  , COALESCE(txn.MO_PASSTHROUGH_DR_AMT, 0) AS MO_PASSTHROUGH_DR_AMT
+  , COALESCE(txn.MO_SINGLE_CP_CR_AMT , 0) AS MO_SINGLE_CP_CR_AMT
+  , CASE 
+      WHEN INDUSTRY_TYPE = 'Services & Other Sectors N.E.C' 
+      AND v_legal_structure in ('PVLT', 'SOLE', 'PTNR', 'LLPR') 
+      AND v_org_size in ('MC', 'MI') 
+        THEN 240000 
+      WHEN INDUSTRY_TYPE ='Manufacturing.' 
+      AND v_legal_structure in ('PVLT', 'SOLE', 'PTNR', 'LLPR') 
+      AND v_org_size in ('MC', 'MI') 
+        THEN 1230000 
+      ELSE NULL -- NOT APPLICABLE
+    END AS MO_CASH_DEP_THRESHOLD
+   , COALESCE(MO_CASH_DEP_AMT, 0) AS MO_CASH_DEP_AMT
+   , COALESCE(MO_CASH_WDRW_CNT, 0) AS MO_CASH_WDRW_CNT
+FROM 
+(
+  SELECT *
+  FROM dataiku_db.AAR_ENTITIES_ENT_ACCT_REV_REF 
+  WHERE year = '${pipeline_run_year}'
+  AND month = '${pipeline_run_month}'
+  AND day = '${pipeline_run_day}'
+  AND prod_hldng_type = 'CASA'
+) acct 
+LEFT JOIN  
+(
+
+  SELECT 
+    ucif
+    , industry_type 
+    , v_legal_structure 
+    , v_org_size 
+  FROM dataiku_db.AAR_ENTITIES_cust_prfl_sample 
+  WHERE year = '${pipeline_run_year}'
+  AND month = '${pipeline_run_month}'
+  AND day = '${pipeline_run_day}'
+) cust 
+ON acct.ucif = cust.ucif
+LEFT JOIN 
+(
+  SELECT 
+    ucif 
+    , acct_num
+    , rview_mo
+    , SUM(CASE WHEN bank_init_man_ind=1 THEN AMT ELSE 0 END) as BANK_INIT_AMT 
+    , SUM(CASE WHEN bank_init_man_ind = 0 THEN AMT ELSE 0 END) AS NON_BANK_INIT_AMT 
+    , SUM(CASE WHEN dr_cr_ind = 'C' THEN amt ELSE 0 END) as TOT_MO_CR_AMT 
+    , SUM(CASE WHEN dr_cr_ind = 'D' THEN amt ELSE 0 END) AS TOT_MO_DR_AMT 
+    , SUM(AMT) AS TOT_AMT
+    , SUM(CASE WHEN dr_cr_ind = 'C' THEN 1 ELSE 0 END) as TOT_MO_CR_CNT
+    , SUM(CASE WHEN dr_cr_ind = 'D' THEN 1 ELSE 0 END) as TOT_MO_DR_CNT
+    , COUNT(*) AS TOT_TXN_CNT
+    , SUM
+      (
+        CASE 
+          WHEN DR_CR_IND = 'C' 
+          AND BR1_CR_TXN_CAT_INCL_IND = 1 
+          AND INVESTMENT_DESC_IND = 0 
+          AND STATUTORY_PAY_IND = 0 
+          AND QR_CASH_IND = 0 
+          AND AMANAH_SAHAM_IND = 0 
+            THEN AMT 
+          ELSE 0 
+        END
+      ) AS MO_EXCESSIVE_DEP_CLEAN_CR_AMT 
+    , SUM
+      (
+        CASE 
+          WHEN DR_CR_IND = 'C' 
+          AND FRGN_TXN_IND = 1 
+            THEN AMT 
+          ELSE 0 
+        END
+      ) AS MO_FRGN_CR_AMT 
+    , SUM
+      (
+        CASE 
+          WHEN DR_CR_IND = 'C' 
+          AND PASSTHROUGH_TXN_CAT_INCL_IND = 1 
+          AND INTERNAL_TRANSFERS_DESC_IND = 0 
+            THEN AMT 
+          ELSE 0 
+        END
+      ) AS MO_PASSTHROUGH_CR_AMT 
+    , SUM
+      (
+        CASE 
+          WHEN DR_CR_IND = 'D' 
+          AND PASSTHROUGH_TXN_CAT_INCL_IND = 1 
+          AND INTERNAL_TRANSFERS_DESC_IND = 0 
+            THEN AMT 
+          ELSE 0 
+        END
+      ) AS MO_PASSTHROUGH_DR_AMT 
+    , SUM
+      (
+        CASE 
+          WHEN DR_CR_IND = 'C' 
+          AND INVESTMENT_DESC_IND= 0 
+          AND STATUTORY_PAY_IND= 0 
+          AND QR_CASH_IND = 0 
+          AND AMANAH_SAHAM_IND = 0 
+            THEN AMT
+          ELSE 0 
+        END
+      ) AS MO_SINGLE_CP_CR_AMT 
+    , SUM(CASE WHEN CASH_DEP_IND = 1 THEN AMT ELSE 0 END) AS MO_CASH_DEP_AMT 
+    , SUM(CASE WHEN CASH_WDRW_IND = 1 THEN 1 ELSE 0 END) AS MO_CASH_WDRW_CNT 
+  fROM Dataiku_db.AAR_ENTITIES_ENT_DV_TXN_DTL 
+  WHERE year = '${pipeline_run_year}'
+  AND month = '${pipeline_run_month}'
+  AND day = '${pipeline_run_day}'
+  AND monetary_txn_ind = 1
+  AND reversal_ind = 0 
+  GROUP BY
+    ucif 
+    , acct_num
+    , rview_mo
+  -- ORDER BY acct_num, rview_mo
+) txn 
+ON acct.acct_num = txn.acct_num
+AND acct.rview_mo = txn.rview_mo
+; 

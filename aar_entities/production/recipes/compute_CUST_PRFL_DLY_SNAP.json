@@ -1,0 +1,137 @@
+{
+    "type": "hive",
+    "neverRecomputeExistingPartitions": false,
+    "params": {
+        "inheritConf": "default",
+        "hiveconf": [],
+        "executionEngine": "HIVESERVER2",
+        "addDkuUdf": false,
+        "skipPrerunValidate": false
+    },
+    "customMeta": {
+        "kv": {}
+    },
+    "redispatchPartitioning": false,
+    "maxRunningActivities": 0,
+    "hashPropagationBehavior": "INHERIT",
+    "variables": {},
+    "dkuProperties": [],
+    "inputs": {
+        "main": {
+            "items": [
+                {
+                    "ref": "si943002_cddc_aar_case_gcif",
+                    "deps": []
+                },
+                {
+                    "ref": "si553014_trt_party_global",
+                    "deps": []
+                },
+                {
+                    "ref": "si553016_trt_party_local",
+                    "deps": []
+                },
+                {
+                    "ref": "cust_mo_snap",
+                    "deps": []
+                },
+                {
+                    "ref": "BUSINESS_DATE_CONTROL_HIVE",
+                    "deps": []
+                },
+                {
+                    "ref": "si553048_trt_industry",
+                    "deps": []
+                },
+                {
+                    "ref": "si553004_trt_party_corp_profile",
+                    "deps": []
+                },
+                {
+                    "ref": "si553013_trt_party_financials",
+                    "deps": []
+                },
+                {
+                    "ref": "si553017_trt_party_party_relationship",
+                    "deps": []
+                },
+                {
+                    "ref": "experian_info",
+                    "deps": [
+                        {
+                            "out": "CUST_PRFL_DLY_SNAP",
+                            "idim": "year",
+                            "odim": "year",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        },
+                        {
+                            "out": "CUST_PRFL_DLY_SNAP",
+                            "idim": "month",
+                            "odim": "month",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        },
+                        {
+                            "out": "CUST_PRFL_DLY_SNAP",
+                            "idim": "day",
+                            "odim": "day",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        }
+                    ]
+                },
+                {
+                    "ref": "CDDC_AAR_ENTITIES.industry_type_mapping_cleaned",
+                    "deps": []
+                },
+                {
+                    "ref": "gcif_listing",
+                    "deps": [
+                        {
+                            "out": "CUST_PRFL_DLY_SNAP",
+                            "idim": "year",
+                            "odim": "year",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        },
+                        {
+                            "out": "CUST_PRFL_DLY_SNAP",
+                            "idim": "month",
+                            "odim": "month",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        },
+                        {
+                            "out": "CUST_PRFL_DLY_SNAP",
+                            "idim": "day",
+                            "odim": "day",
+                            "func": "equals",
+                            "params": {},
+                            "expandVariables": false
+                        }
+                    ]
+                },
+                {
+                    "ref": "cust_mo_snap_hive_uat",
+                    "deps": []
+                }
+            ]
+        }
+    },
+    "outputs": {
+        "main": {
+            "items": [
+                {
+                    "ref": "CUST_PRFL_DLY_SNAP",
+                    "appendMode": false
+                }
+            ]
+        }
+    }
+}

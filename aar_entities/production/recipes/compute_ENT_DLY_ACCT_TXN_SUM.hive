@@ -1,0 +1,206 @@
+SELECT 
+  * 
+  , CASE
+      WHEN BR6_DLY_CLEAN_CR_AMT > 0 
+      AND BR6_DLY_CLEAN_CR_THRESHOLD > 0
+      AND BR6_DLY_CLEAN_CR_AMT > BR6_DLY_CLEAN_CR_THRESHOLD
+      AND BR6_DLY_CLEAN_DR_CR_RATIO > 0.95
+        THEN 1  
+      ELSE 0 
+    END AS BR6_DLY_PASSTHROUGH_IND 
+  , CASE 
+      WHEN BR10_DLY_CLEAN_CR_THRESHOLD > 0 
+      AND BR10_DLY_CLEAN_CR_AMT > 0 
+      AND BR10_DLY_CLEAN_DR_CR_RATIO > 0.9 
+      AND BR10_DLY_CLEAN_CR_AMT > BR10_DLY_CLEAN_CR_THRESHOLD
+        THEN 1  
+      ELSE 0 
+    END AS BR10_PASSTHROUGH_IND
+FROM 
+(
+  SELECT 
+    cust_acct.cal_dt
+    , cust_acct.rview_prd
+    , DV_TXN.RVIEW_MO
+    , DV_TXN.txn_dt 
+    , DV_TXN.CHNL
+    , cust_acct.GCIF
+    , cust_acct.UCIF 
+    , cust_acct.CUST_ID
+    , cust_acct.WRKF_ID
+    , cust_acct.ACCT_ID
+    , cust_acct.ACCT_NUM
+    
+    , cust.industry_type 
+    , cust.v_legal_structure 
+    , cust.v_org_size 
+    
+    , DV_TXN.DLY_CR_AMT
+    , DLY_CR_CNT
+    , DLY_DR_AMT
+    , DLY_DR_CNT
+    , DV_TXN.DLY_SMALL_GMBL_CR_CNT
+    , CASE WHEN DLY_SMALL_GMBL_CR_CNT > 10 then 1 ELSE 0 END AS DLY_G10_GMBL_CR_IND
+    , sens_gmbl_kywd_LIST
+    , CASE 
+        WHEN INDUSTRY_TYPE = 'Services & Other Sectors N.E.C'
+          AND v_legal_structure in ('PROF', 'SOLE', 'PTNR')
+          THEN 8000   
+        WHEN INDUSTRY_TYPE = 'Manufacturing.' 
+          AND v_legal_structure in ('PROF', 'SOLE', 'PTNR')
+          THEN 41000
+        ELSE null -- not applicable 
+      END AS BR6_DLY_CLEAN_CR_THRESHOLD
+    , BR6_DLY_CLEAN_CR_AMT
+    , BR6_DLY_CLEAN_DR_AMT
+    , CASE 
+        WHEN COALESCE(BR6_DLY_CLEAN_DR_AMT, 0) >0 
+        AND COALESCE(BR6_DLY_CLEAN_DR_AMT, 0) >0 
+          THEN ROUND(BR6_DLY_CLEAN_DR_AMT/BR6_DLY_CLEAN_CR_AMT, 2)
+        ELSE NULL 
+      END AS BR6_DLY_CLEAN_DR_CR_RATIO
+    , BR8_DLY_CLEAN_CR_AMT
+    , CASE 
+        WHEN v_org_size = 'MC' 
+        AND v_legal_structure in ('PVLT', 'SOLE', 'PTNR', 'LLPR', 'PROF', 'TRUS', 'CLUB', 'COOP')
+          THEN 25000 
+        WHEN v_org_size = 'MI' 
+        AND v_legal_structure in ('PVLT', 'SOLE', 'PTNR', 'LLPR', 'PROF', 'TRUS', 'CLUB', 'COOP')
+          THEN 50000 
+        ELSE NULL --NOT APPLICABLE 
+      END AS BR10_DLY_CLEAN_CR_THRESHOLD
+    , BR10_DLY_CLEAN_CR_AMT
+    , BR10_DLY_CLEAN_DR_AMT
+    , CASE 
+        WHEN COALESCE(BR10_DLY_CLEAN_DR_AMT, 0) > 0 
+        AND COALESCE(BR10_DLY_CLEAN_DR_AMT, 0) > 0 
+          THEN ROUND(BR10_DLY_CLEAN_DR_AMT/BR10_DLY_CLEAN_CR_AMT, 2)
+        ELSE NULL 
+      END AS BR10_DLY_CLEAN_DR_CR_RATIO
+      
+  FROM
+  (
+      SELECT
+          cal_dt
+          , rview_prd
+          , gcif
+          , ucif
+          , cust_id
+          , nm
+          , wrkf_id
+          , acct_id
+          , acct_num
+          , acct_sub_type
+          , txn_strt_dt
+          , txn_end_dt
+          , acct_age_days
+      FROM dataiku_db.AAR_ENTITIES_CUST_ACCT_REL_DLY_SNAP_SAMPLE
+      WHERE year = '${pipeline_run_year}'
+      AND month = '${pipeline_run_month}'
+      AND day = '${pipeline_run_day}'
+  ) cust_acct
+  LEFT JOIN 
+  (
+    SELECT 
+      ucif
+      , industry_type
+      , v_legal_structure
+      , v_org_size
+    FROM dataiku_db.AAR_ENTITIES_CUST_PRFL_SAMPLE
+    WHERE year = '${pipeline_run_year}'
+    AND month = '${pipeline_run_month}'
+    AND day = '${pipeline_run_day}'
+  ) cust
+  ON cust_acct.ucif = cust.ucif
+  
+  LEFT JOIN 
+  (
+    SELECT 
+      chnl
+      , acct_num
+      , txn_dt
+      , rview_mo
+      , SUM(CASE WHEN dr_cr_ind = 'C' THEN AMT ELSE 0 END) as DLY_CR_AMT
+      , SUM(CASE WHEN dr_cr_ind = 'C' THEN 1 ELSE 0 END) as DLY_CR_CNT
+      , SUM(CASE WHEN dr_cr_ind = 'D' THEN AMT ELSE 0 END) as DLY_DR_AMT
+      , SUM(CASE WHEN dr_cr_ind = 'D' THEN 1 ELSE 0 END) as DLY_DR_CNT
+      , SUM
+        (
+          CASE 
+            WHEN dr_cr_ind = 'C' 
+              AND SMALL_TXN_IND = 1 
+              AND SENS_GMBL_MAN_IND = 1 
+              AND SENS_LEGAL_GMBL_MAN_CNTPTY_IND = 0 
+              AND txn_cat in ('TRANSFER TO A/C', 'IBK FUND TRANSFER TO A/C', 'FUND TRANSFER TO A/C','CASH DEPOSIT', 'CDM CASH DEPOSIT')
+                THEN 1 
+            ELSE 0 
+          END
+        ) AS DLY_SMALL_GMBL_CR_CNT
+      , COLLECT_SET(sens_gmbl_kywd) AS sens_gmbl_kywd_LIST
+      , SUM
+        (
+          CASE 
+            WHEN dr_cr_ind = 'C' 
+            AND INTERNAL_TRANSFERS_DESC_IND = 0 
+            AND PASSTHROUGH_TXN_CAT_INCL_IND = 1 
+              THEN amt
+            ELSE 0 
+          END 
+        ) AS BR6_DLY_CLEAN_CR_AMT
+      , SUM 
+        (
+          CASE WHEN dr_cr_ind = 'D' 
+          AND INTERNAL_TRANSFERS_DESC_IND = 0 
+          AND PASSTHROUGH_TXN_CAT_INCL_IND = 1 
+            THEN amt 
+          ELSE 0 
+          END
+        ) AS BR6_DLY_CLEAN_DR_AMT
+      , SUM
+        (
+          CASE WHEN dr_cr_ind = 'C' 
+            AND NEW_ACCT_CR_TXN_CAT_INCL_IND = 1  
+            THEN AMT
+          ELSE 0 
+          END 
+        ) AS BR8_DLY_CLEAN_CR_AMT
+      ,SUM 
+        (
+          CASE
+            WHEN dr_cr_ind = 'C' 
+            AND STATUTORY_PAY_IND = 0 
+            AND QR_CASH_IND = 0
+            AND AMANAH_SAHAM_IND = 0 
+              THEN AMT
+            ELSE 0 
+          END 
+        ) AS BR10_DLY_CLEAN_CR_AMT
+      ,SUM
+        (
+          CASE 
+            WHEN dr_cr_ind = 'D' 
+            AND STATUTORY_PAY_IND = 0
+            AND QR_CASH_IND = 0
+            AND AMANAH_SAHAM_IND = 0 
+            AND UTIL_DR_IND = 0 
+            AND BR10_DR_TXN_CAT_INCL_IND = 1
+              THEN AMT 
+            ELSE 0 
+          END 
+        ) AS BR10_DLY_CLEAN_DR_AMT
+  
+    FROM dataiku_db.AAR_ENTITIES_ENT_DV_TXN_DTL
+    WHERE year = '${pipeline_run_year}'
+      AND month = '${pipeline_run_month}'
+      AND day = '${pipeline_run_day}'
+      AND REVERSAL_IND = 0 
+      AND MONETARY_TXN_IND = 1 
+    GROUP BY 
+      txn_dt 
+      , chnl
+      , acct_num
+      , rview_mo
+  ) DV_TXN
+  ON cust_acct.acct_num = DV_TXN.acct_num
+) a
+; 

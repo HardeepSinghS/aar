@@ -1,0 +1,4 @@
+{
+    "Begin_Mapping_Command": "PKG_ACCT_REV_REF_Begin_Mapping_Command.sql",
+    "Load_ACCT_REV_REF": "PKG_ACCT_REV_REF_Load_ACCT_REV_REF.sql"
+}

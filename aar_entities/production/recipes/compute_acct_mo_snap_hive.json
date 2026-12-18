@@ -1,0 +1,46 @@
+{
+    "type": "sql_query",
+    "neverRecomputeExistingPartitions": false,
+    "params": {
+        "allowMultipleConnections": false,
+        "sqlPipelineParams": {
+            "pipelineAllowStart": true,
+            "pipelineAllowMerge": true
+        },
+        "dynamicRepeatErrorHandling": "FAIL_WHEN_ERROR",
+        "variablesExpansionLoopConfig": {
+            "enabled": false,
+            "mode": "CREATE_VARIABLE_FOR_EACH_COLUMN",
+            "replacements": []
+        },
+        "skipPrerunValidate": false
+    },
+    "customMeta": {
+        "kv": {}
+    },
+    "redispatchPartitioning": false,
+    "maxRunningActivities": 0,
+    "hashPropagationBehavior": "INHERIT",
+    "variables": {},
+    "dkuProperties": [],
+    "inputs": {
+        "main": {
+            "items": [
+                {
+                    "ref": "ACCT_MO_SNAP_MOD",
+                    "deps": []
+                }
+            ]
+        }
+    },
+    "outputs": {
+        "main": {
+            "items": [
+                {
+                    "ref": "acct_mo_snap_hive",
+                    "appendMode": false
+                }
+            ]
+        }
+    }
+}

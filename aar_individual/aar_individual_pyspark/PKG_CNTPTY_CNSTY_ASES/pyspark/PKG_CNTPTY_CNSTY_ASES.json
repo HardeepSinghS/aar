@@ -1,0 +1,4 @@
+{
+    "Begin_Mapping_Command": "PKG_CNTPTY_CNSTY_ASES_Begin_Mapping_Command.sql",
+    "Load_CNTPTY_CNSTY_ASES": "PKG_CNTPTY_CNSTY_ASES_Load_CNTPTY_CNSTY_ASES.sql"
+}

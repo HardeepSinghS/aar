@@ -1,0 +1,14 @@
+{
+    "name": "ENT_MO_ACCT_ACTV_SUM",
+    "items": [
+        {
+            "objectId": "ENT_MO_ACCT_ACTV_SUM",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "compute_ENT_MO_ACCT_ACTV_SUM",
+            "objectType": "RECIPE"
+        }
+    ],
+    "shared": []
+}

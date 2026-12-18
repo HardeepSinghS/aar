@@ -1,0 +1,4 @@
+{
+    "Begin_Mapping_Command": "PKG_DLY_ACCT_TXN_SUM_Begin_Mapping_Command.sql",
+    "Load_DLY_ACCT_TXN_SUM": "PKG_DLY_ACCT_TXN_SUM_Load_DLY_ACCT_TXN_SUM.sql"
+}

@@ -1,0 +1,4 @@
+{
+    "Begin_Mapping_Command": "PKG_ENT_REMT_CTRY_CNSTY_Begin_Mapping_Command.sql",
+    "Load_ENT_REMT_CTRY_CNSTY": "PKG_ENT_REMT_CTRY_CNSTY_Load_ENT_REMT_CTRY_CNSTY.sql"
+}

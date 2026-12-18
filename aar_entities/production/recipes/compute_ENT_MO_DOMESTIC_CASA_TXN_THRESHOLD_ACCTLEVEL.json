@@ -1,0 +1,78 @@
+{
+    "type":  "hive",
+    "neverRecomputeExistingPartitions":  false,
+    "params":  {
+                   "inheritConf":  "default",
+                   "hiveconf":  [
+
+                                ],
+                   "executionEngine":  "HIVESERVER2",
+                   "addDkuUdf":  false,
+                   "skipPrerunValidate":  false
+               },
+    "customMeta":  {
+                       "kv":  {
+
+                              }
+                   },
+    "redispatchPartitioning":  false,
+    "maxRunningActivities":  0,
+    "hashPropagationBehavior":  "INHERIT",
+    "variables":  {
+
+                  },
+    "dkuProperties":  [
+
+                      ],
+    "inputs":  {
+                   "main":  {
+                                "items":  [
+                                              {
+                                                  "ref":  "ENT_MO_DOMESTIC_CASA_TXN_SUM",
+                                                  "deps":  [
+                                                               {
+                                                                   "out":  "ENT_MO_DOMESTIC_CASA_TXN_THRESHOLD_ACCTLEVEL",
+                                                                   "idim":  "year",
+                                                                   "odim":  "year",
+                                                                   "func":  "equals",
+                                                                   "params":  {
+
+                                                                              },
+                                                                   "expandVariables":  false
+                                                               },
+                                                               {
+                                                                   "out":  "ENT_MO_DOMESTIC_CASA_TXN_THRESHOLD_ACCTLEVEL",
+                                                                   "idim":  "month",
+                                                                   "odim":  "month",
+                                                                   "func":  "equals",
+                                                                   "params":  {
+
+                                                                              },
+                                                                   "expandVariables":  false
+                                                               },
+                                                               {
+                                                                   "out":  "ENT_MO_DOMESTIC_CASA_TXN_THRESHOLD_ACCTLEVEL",
+                                                                   "idim":  "day",
+                                                                   "odim":  "day",
+                                                                   "func":  "equals",
+                                                                   "params":  {
+
+                                                                              },
+                                                                   "expandVariables":  false
+                                                               }
+                                                           ]
+                                              }
+                                          ]
+                            }
+               },
+    "outputs":  {
+                    "main":  {
+                                 "items":  [
+                                               {
+                                                   "ref":  "ENT_MO_DOMESTIC_CASA_TXN_THRESHOLD_ACCTLEVEL",
+                                                   "appendMode":  false
+                                               }
+                                           ]
+                             }
+                }
+}

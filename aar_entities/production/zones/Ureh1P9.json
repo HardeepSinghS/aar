@@ -1,0 +1,14 @@
+{
+    "name": "END_CUST_RISK_PRFL",
+    "items": [
+        {
+            "objectId": "ENT_CUST_RISK_PRFL",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "compute_ENT_CUST_RISK_PRFL",
+            "objectType": "RECIPE"
+        }
+    ],
+    "shared": []
+}

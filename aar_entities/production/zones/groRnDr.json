@@ -1,0 +1,58 @@
+{
+    "name": "FINAL_OUTPUT",
+    "items": [
+        {
+            "objectId": "ENT_GENERATED_RULE",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "ENT_RULE_PIECE",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "ENT_ACCT_COMMENT",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "WRTUP_REF",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "WRTUP_REF_COPY",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "CUST_TAGLEVEL_COMMENT",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "AAR_CUST_REVIEW_SUMMARY",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "compute_ENT_GENERATED_RULE",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_ENT_RULE_PIECE",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_ENT_ACCT_COMMENT",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_WRTUP_REF_COPY",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_CUST_TAGLEVEL_COMMENT",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_AAR_CUST_REVIEW_SUMMARY",
+            "objectType": "RECIPE"
+        }
+    ],
+    "shared": []
+}

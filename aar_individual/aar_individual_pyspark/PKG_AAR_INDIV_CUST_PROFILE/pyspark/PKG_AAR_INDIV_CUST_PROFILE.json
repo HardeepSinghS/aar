@@ -1,0 +1,4 @@
+{
+    "Begin_Mapping_Command": "PKG_AAR_INDIV_CUST_PROFILE_Begin_Mapping_Command.sql",
+    "Load_AAR_INDIV_CUST_PROFILE": "PKG_AAR_INDIV_CUST_PROFILE_Load_AAR_INDIV_CUST_PROFILE.sql"
+}

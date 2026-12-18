@@ -1,0 +1,19 @@
+SELECT DISTINCT
+    me_dt
+  , ACCT_ID
+  , ACCT_STS
+  , PROD_ID
+  , PRMRY_CUST_ID
+  , ACCT_OPND_DT
+  , ACCT_CLSD_DT
+  , ACCT_CLSD_IND
+  , ACCT_NUM
+  , ACCT_TYPE
+  , ACCT_SUB_TYPE
+  , BUSN_SEGMT_ID
+  , START_TS
+  START_DATE
+FROM 
+  "MY_EPRD2_VR_CDM"."ACCT_MO_SNAP"
+WHERE me_dt = '${trt_party_table_day_key}'
+  ; 

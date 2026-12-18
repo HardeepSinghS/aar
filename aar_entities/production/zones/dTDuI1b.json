@@ -1,0 +1,52 @@
+{
+    "name": "Source Table - Manual",
+    "items": [
+        {
+            "objectId": "CDDC_AAR_CASE_GCIF_LIVETEST_ENTITY_TEMPLATE_21092026",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "gcif_listing",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "ACCT",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "Sensitive_Keywords",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "Sensitive_Keywords_hive",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "country_list",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "country_list_hive",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "compute_gcif_listing",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_Sensitive_Keywords_hive",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_country_list_hive",
+            "objectType": "RECIPE"
+        }
+    ],
+    "shared": [
+        {
+            "objectId": "industry_type_mapping_cleaned",
+            "objectType": "DATASET",
+            "projectKey": "CDDC_AAR_ENTITIES"
+        }
+    ]
+}

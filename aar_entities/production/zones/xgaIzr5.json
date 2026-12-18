@@ -1,0 +1,30 @@
+{
+    "name": "ENT_DV_TXN_DTL",
+    "items": [
+        {
+            "objectId": "ENT_DV_TXN_DTL_SA",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "ENT_DV_TXN_DTL_CA",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "ENT_DV_TXN_DTL",
+            "objectType": "DATASET"
+        },
+        {
+            "objectId": "compute_ENT_DV_TXN_DTL_SA",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_ENT_DV_TXN_DTL_CA",
+            "objectType": "RECIPE"
+        },
+        {
+            "objectId": "compute_ENT_DV_TXN_DTL",
+            "objectType": "RECIPE"
+        }
+    ],
+    "shared": []
+}
