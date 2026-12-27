@@ -91,7 +91,6 @@ acct_risk AS (
         CASE WHEN SUM(COALESCE(fl_whitelst_1_no_txn_acct, 0)) >= 1 THEN 1 ELSE 0 END AS fl_whitelst_1_no_txn,
         CASE WHEN SUM(COALESCE(fl_whitelst_2_min_txn_acct, 0)) >= 1 THEN 1 ELSE 0 END AS fl_whitelst_2_min_txn,
         CASE WHEN SUM(COALESCE(fl_whitelst_3_bank_init_txn_acct, 0)) >= 1 THEN 1 ELSE 0 END AS fl_whitelst_3_bank_init_txn_only,
-        CASE WHEN SUM(COALESCE(fl_whitelst_4_cnsty_acct, 0)) >= 1 THEN 1 ELSE 0 END AS fl_whitelst_4_cnsty,
         SUM(COALESCE(fl_final_whitelist_acct, 0)) AS n_casa_whitelist_accts
     FROM getObjectName("L","ent_acct_risk_prfl","BDC_Hive.my_eprd_tb_fcc_cdd","D","HIVE")
     WHERE year = '{REDW_3B.VAR_DAILY_PARTITION_YYYY_STD}'
@@ -112,7 +111,7 @@ sus_cntpty_custlvl AS (
         cntpty_v_final_al_list AS fl_2_suspc_cntpty_final_al_list,
         cntpty_mule_mlex_info_source_list AS fl_2_suspc_cntpty_tag_list,
         cntpty_mule_mlex_resolution_list AS fl_2_suspc_cntpty_tag_resolution_list
-    FROM getObjectName("L","ent_yr_rev_cntpty_cr_rnk_custlvl","BDC_Hive.my_eprd_tb_fcc_cdd","D","HIVE")
+    FROM getObjectName("L","ent_yr_rev_cust_cntpty_cr_rnk","BDC_Hive.my_eprd_tb_fcc_cdd","D","HIVE")
     WHERE year = '{REDW_3B.VAR_DAILY_PARTITION_YYYY_STD}'
       AND month = '{REDW_3B.VAR_DAILY_PARTITION_MM_STD}'
       AND day = '{REDW_3B.VAR_DAILY_PARTITION_DD_STD}'
@@ -224,7 +223,6 @@ a AS (
         COALESCE(acct_risk.fl_whitelst_1_no_txn, 0) AS fl_whitelst_1_no_txn,
         COALESCE(acct_risk.fl_whitelst_2_min_txn, 0) AS fl_whitelst_2_min_txn,
         COALESCE(acct_risk.fl_whitelst_3_bank_init_txn_only, 0) AS fl_whitelst_3_bank_init_txn_only,
-        COALESCE(acct_risk.fl_whitelst_4_cnsty, 0) AS fl_whitelst_4_cnsty,
         COALESCE(acct_risk.fl_oos_fd, 0) AS fl_oos_fd,
         COALESCE(acct_risk.fl_oos_suspc_ln_hp, 0) AS fl_oos_suspc_ln_hp,
         COALESCE(acct_risk.fl_oos_suspc_cr_ch_crd, 0) AS fl_oos_suspc_cr_ch_crd
@@ -294,7 +292,6 @@ SELECT
     CAST(a.fl_whitelst_1_no_txn AS TINYINT) fl_whitelst_1_no_txn,
     CAST(a.fl_whitelst_2_min_txn AS TINYINT) fl_whitelst_2_min_txn,
     CAST(a.fl_whitelst_3_bank_init_txn_only AS TINYINT) fl_whitelst_3_bank_init_txn_only,
-    CAST(a.fl_whitelst_4_cnsty AS TINYINT) fl_whitelst_4_cnsty,
     CAST(a.fl_oos_fd AS TINYINT) fl_oos_fd,
     CAST(a.fl_oos_suspc_ln_hp AS TINYINT) fl_oos_suspc_ln_hp,
     CAST(a.fl_oos_suspc_cr_ch_crd AS TINYINT) fl_oos_suspc_cr_ch_crd,

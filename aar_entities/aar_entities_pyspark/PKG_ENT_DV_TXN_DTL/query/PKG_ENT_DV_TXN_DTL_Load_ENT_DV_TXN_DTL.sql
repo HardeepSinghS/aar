@@ -286,22 +286,9 @@ dv_ca AS (
             END AS dr_cr_ind
         FROM getObjectName("L","si100001_cbs_medtl","BDC_Hive.my_eprd_tb_si","D","HIVE")
         WHERE trans_type_code <> 5
-          AND (
-              (
-                  '{FCC_DM.VAR_TRAN_START_DT_YYYY_STD}' = '{FCC_DM.VAR_TRAN_END_DT_YYYY_STD}'
-                  AND year = '{FCC_DM.VAR_TRAN_START_DT_YYYY_STD}'
-                  AND LPAD(month, 2, '0') >= LPAD('{FCC_DM.VAR_TRAN_START_DT_MM_STD}', 2, '0')
-                  AND LPAD(month, 2, '0') <= LPAD('{FCC_DM.VAR_TRAN_END_DT_MM_STD}', 2, '0')
-              )
-              OR (
-                  '{FCC_DM.VAR_TRAN_START_DT_YYYY_STD}' < '{FCC_DM.VAR_TRAN_END_DT_YYYY_STD}'
-                  AND (
-                      (year = '{FCC_DM.VAR_TRAN_START_DT_YYYY_STD}' AND LPAD(month, 2, '0') >= LPAD('{FCC_DM.VAR_TRAN_START_DT_MM_STD}', 2, '0'))
-                      OR (year = '{FCC_DM.VAR_TRAN_END_DT_YYYY_STD}' AND LPAD(month, 2, '0') <= LPAD('{FCC_DM.VAR_TRAN_END_DT_MM_STD}', 2, '0'))
-                      OR (year > '{FCC_DM.VAR_TRAN_START_DT_YYYY_STD}' AND year < '{FCC_DM.VAR_TRAN_END_DT_YYYY_STD}')
-                  )
-              )
-          )
+          AND CONCAT_WS('-', year, LPAD(month, 2, '0'))
+              BETWEEN CONCAT_WS('-', '{FCC_DM.VAR_TRAN_START_DT_YYYY_STD}', LPAD('{FCC_DM.VAR_TRAN_START_DT_MM_STD}', 2, '0'))
+                  AND CONCAT_WS('-', '{FCC_DM.VAR_TRAN_END_DT_YYYY_STD}', LPAD('{FCC_DM.VAR_TRAN_END_DT_MM_STD}', 2, '0'))
     ) medtl
         ON cust_acct.acct_num_bigint = medtl.acct_number
        AND CAST(medtl.process_date AS DATE) BETWEEN cust_acct.txn_strt_dt AND cust_acct.txn_end_dt
@@ -518,22 +505,9 @@ dv_sa AS (
             jdesc AS remt_join_key
         FROM getObjectName("L","si106006_svg_safjrn","BDC_Hive.my_eprd_tb_si","D","HIVE")
         WHERE jcid <> 'I'
-          AND (
-              (
-                  '{FCC_DM.VAR_TRAN_START_DT_YYYY_STD}' = '{FCC_DM.VAR_TRAN_END_DT_YYYY_STD}'
-                  AND year = '{FCC_DM.VAR_TRAN_START_DT_YYYY_STD}'
-                  AND LPAD(month, 2, '0') >= LPAD('{FCC_DM.VAR_TRAN_START_DT_MM_STD}', 2, '0')
-                  AND LPAD(month, 2, '0') <= LPAD('{FCC_DM.VAR_TRAN_END_DT_MM_STD}', 2, '0')
-              )
-              OR (
-                  '{FCC_DM.VAR_TRAN_START_DT_YYYY_STD}' < '{FCC_DM.VAR_TRAN_END_DT_YYYY_STD}'
-                  AND (
-                      (year = '{FCC_DM.VAR_TRAN_START_DT_YYYY_STD}' AND LPAD(month, 2, '0') >= LPAD('{FCC_DM.VAR_TRAN_START_DT_MM_STD}', 2, '0'))
-                      OR (year = '{FCC_DM.VAR_TRAN_END_DT_YYYY_STD}' AND LPAD(month, 2, '0') <= LPAD('{FCC_DM.VAR_TRAN_END_DT_MM_STD}', 2, '0'))
-                      OR (year > '{FCC_DM.VAR_TRAN_START_DT_YYYY_STD}' AND year < '{FCC_DM.VAR_TRAN_END_DT_YYYY_STD}')
-                  )
-              )
-          )
+          AND CONCAT_WS('-', year, LPAD(month, 2, '0'))
+              BETWEEN CONCAT_WS('-', '{FCC_DM.VAR_TRAN_START_DT_YYYY_STD}', LPAD('{FCC_DM.VAR_TRAN_START_DT_MM_STD}', 2, '0'))
+                  AND CONCAT_WS('-', '{FCC_DM.VAR_TRAN_END_DT_YYYY_STD}', LPAD('{FCC_DM.VAR_TRAN_END_DT_MM_STD}', 2, '0'))
     ) svg
         ON cust_acct.acct_num = svg.acct_num
        AND svg.txn_dt BETWEEN cust_acct.txn_strt_dt AND cust_acct.txn_end_dt

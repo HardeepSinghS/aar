@@ -1,13 +1,14 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-Local PySpark 2.4.8 (Python 3.7.9) runner for AAR Entities (26 packages; EXPERIAN_INFO inlined as CTE).
+Local PySpark 2.4.8 (Python 3.7.9) runner for AAR Entities (20 V3 packages; EXPERIAN_INFO inlined as CTE; WL4 Consistency KIV).
 
 Reads untouched production _Load_*.sql files from aar_entities/aar_entities_pyspark/,
 loads input Parquet datasets from data/inputs/<schema>/<table>.parquet, executes all
-26 packages in exact topological DAG order, and writes:
-  - 23 interim tables -> data/interim/my_eprd_tb_fcc_cdd/<table>.parquet
+20 packages in exact topological DAG order (per AAR_Entities_Mapping_V3.md), and writes:
+  - 17 interim tables -> data/interim/my_eprd_tb_fcc_cdd/<table>.parquet
   -  3 final tables   -> data/final/my_eprd_tb_fcc_cdd/<table>.parquet
+                         (aar_acct_actv_mo_snap, aar_ent_cust_prfl, aar_cust_review_summary)
 
 Usage examples:
   python run_local_pipeline.py --init-folders
@@ -33,17 +34,16 @@ from types import SimpleNamespace
 
 
 # ---------------------------------------------------------------------------
-# 33 physical production source tables (schema, table)
+# 28 active V3 physical production source tables (schema, table)
+# (5 WL4/Consistency-only sources are KIV in Mapping V3: si115002_remt_fttext,
+#  si115004_remt_iwttext, si943014_ref_fcc_country_list,
+#  si557001_crr_risk_rating_approval, si557005_workflow_instance_mgr)
 # ---------------------------------------------------------------------------
 EXPECTED_PHYSICAL_SOURCES = [
     ("my_eprd_tb_fcc_cdd", "cdd_mo_acct_bal"),
     ("my_eprd_tb_fcc_cdd", "cdd_mo_acct_lmt"),
     ("my_eprd_tb_si", "si100001_cbs_medtl"),
     ("my_eprd_tb_si", "si106006_svg_safjrn"),
-    ("my_eprd_tb_si", "si115002_remt_fttext"),
-    ("my_eprd_tb_si", "si115004_remt_iwttext"),
-    ("my_eprd_tb_si", "si557001_crr_risk_rating_approval"),
-    ("my_eprd_tb_si", "si557005_workflow_instance_mgr"),
     ("my_eprd_tb_si", "si640006_d_cpdcrd"),
     ("my_eprd_tb_si", "si640012_d_cpdstmt"),
     ("my_eprd_tb_si", "si943001_ref_fcc_bank_origin_txn_code"),
@@ -55,7 +55,6 @@ EXPECTED_PHYSICAL_SOURCES = [
     ("my_eprd_tb_si", "si943009_cddc_financial_company"),
     ("my_eprd_tb_si", "si943010_cddc_info_business"),
     ("my_eprd_tb_si", "si943013_ref_cddc_industry_type"),
-    ("my_eprd_tb_si", "si943014_ref_fcc_country_list"),
     ("my_eprd_tb_stg", "s943015_aar_ref_writeup"),
     ("my_eprd_tb_utl", "tran_ref_core"),
     ("my_eprd_td_hdp_transit", "acct_mo_snap"),
@@ -73,65 +72,53 @@ EXPECTED_PHYSICAL_SOURCES = [
 
 
 # ---------------------------------------------------------------------------
-# 26 PySpark packages in exact topological DAG order (Levels 0 -> 7)
+# 20 PySpark packages in exact topological DAG order (Levels 0 -> 7, Mapping V3)
 # Each entry: (level, pkg_name, target_schema, target_table, tier, pk_cols)
 # ---------------------------------------------------------------------------
 PIPELINE_DAG = [
     # Level 0 (EXPERIAN_INFO inlined as CTE inside PKG_ENT_CUST_PRFL_DLY_SNAP)
     (0, "PKG_ENT_CUST_PRFL_DLY_SNAP", "my_eprd_tb_fcc_cdd", "ent_cust_prfl_dly_snap", "interim",
-     ["cal_dt", "gcif", "ucif", "cust_id"]),
+     ["cal_dt", "gcif", "ucif", "wrkf_id"]),
     # Level 1
     (1, "PKG_ENT_CUST_ACCT_REL_DLY_SNAP", "my_eprd_tb_fcc_cdd", "ent_cust_acct_rel_dly_snap", "interim",
-     ["cal_dt", "gcif", "ucif", "cust_id", "acct_id", "acct_num"]),
+     ["cal_dt", "gcif", "ucif", "wrkf_id", "acct_id", "acct_num"]),
     # Level 2
     (2, "PKG_ENT_ACCT_REV_REF", "my_eprd_tb_fcc_cdd", "ent_acct_rev_ref", "interim",
-     ["cal_dt", "gcif", "acct_num", "rview_mo"]),
+     ["cal_dt", "wrkf_id", "gcif", "ucif", "acct_id", "acct_num", "rview_mo"]),
     (2, "PKG_ENT_DV_TXN_DTL", "my_eprd_tb_fcc_cdd", "ent_dv_txn_dtl", "interim",
-     ["cal_dt", "txn_dttm", "chnl", "gcif", "ucif", "acct_num"]),
+     ["cal_dt", "gcif", "ucif", "wrkf_id", "txn_id", "reversal_cd"]),
     (2, "PKG_ENT_MO_SUSPC_CC_ASES", "my_eprd_tb_fcc_cdd", "ent_mo_suspc_cc_ases", "interim",
-     ["cal_dt", "gcif", "acct_num", "rview_mo"]),
+     ["cal_dt", "gcif", "ucif", "wrkf_id", "acct_num", "rview_mo"]),
     (2, "PKG_ENT_MO_SUSPC_LN_HP_ASES", "my_eprd_tb_fcc_cdd", "ent_mo_suspc_ln_hp_ases", "interim",
-     ["cal_dt", "gcif", "acct_num"]),
-    (2, "PKG_ENT_REMT_TXN_DTL", "my_eprd_tb_fcc_cdd", "ent_remt_txn_dtl", "interim",
-     ["cal_dt", "gcif", "acct_num", "txn_dt", "txn_ref"]),
+     ["cal_dt", "gcif", "ucif", "wrkf_id", "acct_num"]),
     # Level 3
     (3, "PKG_ENT_DLY_ACCT_TXN_SUM", "my_eprd_tb_fcc_cdd", "ent_dly_acct_txn_sum", "interim",
-     ["cal_dt", "txn_dt", "chnl", "gcif", "acct_num"]),
+     ["cal_dt", "txn_dt", "gcif", "ucif", "wrkf_id", "acct_num"]),
     (3, "PKG_ENT_DLY_CUST_TXN_SUM", "my_eprd_tb_fcc_cdd", "ent_dly_cust_txn_sum", "interim",
-     ["cal_dt", "txn_dt", "gcif", "ucif"]),
-    (3, "PKG_ENT_MO_ACCT_ACTV_SUM", "my_eprd_tb_fcc_cdd", "ent_mo_acct_actv_sum", "final",
-     ["cal_dt", "gcif", "acct_num", "rview_mo", "cat"]),
-    (3, "PKG_ENT_MO_DOM_TXN_SUM", "my_eprd_tb_fcc_cdd", "ent_mo_dom_txn_sum", "interim",
-     ["cal_dt", "gcif", "acct_num", "rview_mo", "chnl"]),
+     ["cal_dt", "txn_dt", "gcif", "ucif", "wrkf_id"]),
+    (3, "PKG_AAR_ACCT_ACTV_MO_SNAP", "my_eprd_tb_fcc_cdd", "aar_acct_actv_mo_snap", "final",
+     ["cal_dt", "gcif", "ucif", "acct_num", "rview_mo", "cat", "cntpty", "desc"]),
     (3, "PKG_ENT_MO_REV_ACCT_MTRC", "my_eprd_tb_fcc_cdd", "ent_mo_rev_acct_mtrc", "interim",
-     ["cal_dt", "gcif", "acct_num", "rview_mo"]),
-    (3, "PKG_ENT_REMT_CTRY_CNSTY", "my_eprd_tb_fcc_cdd", "ent_remt_ctry_cnsty", "interim",
-     ["cal_dt", "gcif", "acct_num"]),
-    (3, "PKG_ENT_REMT_CTRY_DIST_CNSTY", "my_eprd_tb_fcc_cdd", "ent_remt_ctry_dist_cnsty", "interim",
-     ["cal_dt", "gcif", "acct_num", "dr_cr_ind", "ctry_cd"]),
-    (3, "PKG_ENT_YR_REV_CNTPTY_TXN_SUM", "my_eprd_tb_fcc_cdd", "ent_yr_rev_cntpty_txn_sum", "interim",
-     ["cal_dt", "gcif", "acct_num", "cntpty"]),
+     ["cal_dt", "gcif", "ucif", "acct_num", "rview_mo"]),
+    (3, "PKG_ENT_YR_REV_ACCT_CNTPTY_TXN_SUM", "my_eprd_tb_fcc_cdd", "ent_yr_rev_acct_cntpty_txn_sum", "interim",
+     ["cal_dt", "gcif", "ucif", "wrkf_id", "acct_num", "cntpty"]),
     # Level 4
-    (4, "PKG_ENT_MO_DOM_CNSTY", "my_eprd_tb_fcc_cdd", "ent_mo_dom_cnsty", "interim",
-     ["cal_dt", "gcif", "acct_num", "rview_mo"]),
-    (4, "PKG_ENT_YR_DOM_CNSTY", "my_eprd_tb_fcc_cdd", "ent_yr_dom_cnsty", "interim",
-     ["cal_dt", "gcif", "acct_num"]),
     (4, "PKG_ENT_YR_REV_ACCT_MTRC", "my_eprd_tb_fcc_cdd", "ent_yr_rev_acct_mtrc", "interim",
-     ["cal_dt", "gcif", "acct_num"]),
-    (4, "PKG_ENT_YR_REV_CNTPTY_CR_RNK", "my_eprd_tb_fcc_cdd", "ent_yr_rev_cntpty_cr_rnk", "interim",
-     ["cal_dt", "gcif", "acct_num"]),
-    (4, "PKG_ENT_YR_REV_CNTPTY_TXN_SUM_CUSTLVL", "my_eprd_tb_fcc_cdd", "ent_yr_rev_cntpty_txn_sum_custlvl", "interim",
-     ["cal_dt", "gcif", "ucif", "cntpty"]),
+     ["cal_dt", "gcif", "ucif", "acct_num"]),
+    (4, "PKG_ENT_YR_REV_ACCT_CNTPTY_CR_RNK", "my_eprd_tb_fcc_cdd", "ent_yr_rev_acct_cntpty_cr_rnk", "interim",
+     ["cal_dt", "gcif", "ucif", "acct_num"]),
+    (4, "PKG_ENT_YR_REV_CUST_CNTPTY_TXN_SUM", "my_eprd_tb_fcc_cdd", "ent_yr_rev_cust_cntpty_txn_sum", "interim",
+     ["cal_dt", "gcif", "ucif", "wrkf_id", "cntpty"]),
     # Level 5
     (5, "PKG_ENT_ACCT_RISK_PRFL", "my_eprd_tb_fcc_cdd", "ent_acct_risk_prfl", "interim",
-     ["cal_dt", "gcif", "ucif", "acct_num"]),
-    (5, "PKG_ENT_YR_REV_CNTPTY_CR_RNK_CUSTLVL", "my_eprd_tb_fcc_cdd", "ent_yr_rev_cntpty_cr_rnk_custlvl", "interim",
-     ["cal_dt", "gcif", "ucif"]),
+     ["cal_dt", "gcif", "ucif", "wrkf_id", "cust_id", "acct_num"]),
+    (5, "PKG_ENT_YR_REV_CUST_CNTPTY_CR_RNK", "my_eprd_tb_fcc_cdd", "ent_yr_rev_cust_cntpty_cr_rnk", "interim",
+     ["cal_dt", "gcif", "ucif", "cust_id"]),
     (5, "PKG_ENT_YR_REV_CUST_MTRC", "my_eprd_tb_fcc_cdd", "ent_yr_rev_cust_mtrc", "interim",
-     ["cal_dt", "gcif", "ucif"]),
+     ["cal_dt", "gcif", "ucif", "wrkf_id"]),
     # Level 6
     (6, "PKG_ENT_CUST_RISK_PRFL", "my_eprd_tb_fcc_cdd", "ent_cust_risk_prfl", "interim",
-     ["cal_dt", "gcif", "ucif", "wrkf_id"]),
+     ["cal_dt", "gcif", "ucif", "cust_id"]),
     # Level 7
     (7, "PKG_AAR_CUST_REVIEW_SUMMARY", "my_eprd_tb_fcc_cdd", "aar_cust_review_summary", "final",
      ["wrkf_id", "ucif"]),
@@ -220,7 +207,7 @@ def init_folders(cfg):
             os.makedirs(d)
 
     print("Initialized local test directory layout under: {0}".format(data_dir))
-    print("\nPlace your 33 extracted input Parquet datasets at:")
+    print("\nPlace your 28 extracted input Parquet datasets at:")
     for schema, table in EXPECTED_PHYSICAL_SOURCES:
         rel = os.path.join("inputs", schema, "{0}.parquet".format(table))
         print("  - {0}".format(os.path.join(data_dir, rel)))
@@ -347,9 +334,9 @@ def run_pk_check(df, pk_cols):
 def main():
     parser = argparse.ArgumentParser(description="Run AAR Entities PySpark 2.4.8 pipeline locally on Parquet.")
     parser.add_argument("--config", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "test_params.json"))
-    parser.add_argument("--init-folders", action="store_true", help="Create data/ folder tree and print expected 33 inputs.")
-    parser.add_argument("--check-inputs", action="store_true", help="Verify all 33 input Parquet datasets exist.")
-    parser.add_argument("--dry-run", action="store_true", help="Compile all 27 SQL files without starting Spark.")
+    parser.add_argument("--init-folders", action="store_true", help="Create data/ folder tree and print expected 28 inputs.")
+    parser.add_argument("--check-inputs", action="store_true", help="Verify all 28 input Parquet datasets exist.")
+    parser.add_argument("--dry-run", action="store_true", help="Compile all 20 SQL files without starting Spark.")
     parser.add_argument("--start-from", default=None, help="Resume DAG execution starting at this PKG name.")
     parser.add_argument("--only", default=None, help="Execute only a single PKG name (loads upstream Parquets from disk).")
     parser.add_argument("--skip-pk-check", action="store_true", help="Skip inline PK uniqueness checks.")
@@ -422,7 +409,7 @@ def main():
     coalesce_n = cfg.get("spark_config", {}).get("coalesce_output_files", 1)
 
     try:
-        # 1. Register all 33 physical input Parquet datasets
+        # 1. Register all 28 physical input Parquet datasets
         print("\nRegistering {0} physical input datasets...".format(len(found)))
         for schema, table, path in found:
             vname = view_name(schema, table)

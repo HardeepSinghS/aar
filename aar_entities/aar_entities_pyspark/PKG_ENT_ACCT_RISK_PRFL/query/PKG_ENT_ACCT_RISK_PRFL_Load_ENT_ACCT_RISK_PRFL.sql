@@ -152,7 +152,6 @@ SELECT
     CAST(final_table.fl_whitelst_1_no_txn_acct AS TINYINT) fl_whitelst_1_no_txn_acct,
     CAST(final_table.fl_whitelst_2_min_txn_acct AS TINYINT) fl_whitelst_2_min_txn_acct,
     CAST(final_table.fl_whitelst_3_bank_init_txn_acct AS TINYINT) fl_whitelst_3_bank_init_txn_acct,
-    CAST(final_table.fl_whitelst_4_cnsty_acct AS TINYINT) fl_whitelst_4_cnsty_acct,
     CAST(
         CASE
             WHEN final_table.prod_hldng_type = 'CASA'
@@ -160,7 +159,6 @@ SELECT
                  final_table.fl_whitelst_1_no_txn_acct = 1
                  OR final_table.fl_whitelst_2_min_txn_acct = 1
                  OR final_table.fl_whitelst_3_bank_init_txn_acct = 1
-                 OR final_table.fl_whitelst_4_cnsty_acct = 1
              )
              AND (
                  final_table.fl_busn_rule_acct_1_yes = 0
@@ -443,31 +441,7 @@ FROM
             WHEN lvl1.prod_hldng_type = 'CASA'
                 THEN 0
             ELSE NULL
-        END AS fl_whitelst_3_bank_init_txn_acct,
-        CASE
-            WHEN lvl1.prod_hldng_type = 'CASA'
-             AND MONTHS_BETWEEN(lvl1.txn_end_dt, lvl1.acct_opnd_dt) >= 24
-             AND (
-                 (
-                     lvl1.dom_no_mo_outlier_ind = 1
-                     AND lvl1.dom_12m_cnsty_ind = 1
-                     AND COALESCE(lvl1.fgn_ctry_dist_cnsty_ind, 1) <> 0
-                     AND COALESCE(lvl1.fgn_ctry_cnsty_ind, 1) <> 0
-                 )
-                 OR (
-                     lvl1.fgn_ctry_dist_cnsty_ind = 1
-                     AND lvl1.fgn_ctry_cnsty_ind = 1
-                     AND COALESCE(lvl1.dom_no_mo_outlier_ind, 1) <> 0
-                     AND COALESCE(lvl1.dom_12m_cnsty_ind, 1) <> 0
-                 )
-             )
-             AND lvl1.last_review_date IS NOT NULL
-             AND lvl1.estr_raised_ind = 0
-                THEN 1
-            WHEN lvl1.prod_hldng_type = 'CASA'
-                THEN 0
-            ELSE NULL
-        END AS fl_whitelst_4_cnsty_acct
+        END AS fl_whitelst_3_bank_init_txn_acct
     FROM
     (
         SELECT
@@ -574,13 +548,7 @@ FROM
             CASE
                 WHEN cards.gcif IS NOT NULL AND TRIM(acct.prod_level5_desc) IN ('Credit Cards', 'Charge Cards') THEN 0
                 WHEN cards.gcif IS NULL AND TRIM(acct.prod_level5_desc) IN ('Credit Cards', 'Charge Cards') THEN 1
-            END AS fl_oos_suspc_cr_ch_crd_no,
-            dom_mo_c.dom_no_mo_outlier_ind,
-            dom_yr_c.dom_12m_cnsty_ind,
-            fgn_ctry_c.fgn_ctry_cnsty_ind,
-            fgn_dist_c.fgn_ctry_dist_cnsty_ind,
-            estr_ref.last_review_date,
-            estr_ref.estr_raised_ind
+            END AS fl_oos_suspc_cr_ch_crd_no
         FROM
         (
             SELECT *
@@ -647,7 +615,7 @@ FROM
                 cntpty_v_final_al_list,
                 cntpty_mule_mlex_info_source_list,
                 cntpty_mule_mlex_resolution_list
-            FROM getObjectName("L","ent_yr_rev_cntpty_cr_rnk","BDC_Hive.my_eprd_tb_fcc_cdd","D","HIVE")
+            FROM getObjectName("L","ent_yr_rev_acct_cntpty_cr_rnk","BDC_Hive.my_eprd_tb_fcc_cdd","D","HIVE")
             WHERE year = '{REDW_3B.VAR_DAILY_PARTITION_YYYY_STD}'
               AND month = '{REDW_3B.VAR_DAILY_PARTITION_MM_STD}'
               AND day = '{REDW_3B.VAR_DAILY_PARTITION_DD_STD}'
@@ -667,99 +635,6 @@ FROM
             GROUP BY acct_num
         ) bnk_cnt
             ON acct.acct_num = bnk_cnt.acct_num
-        LEFT JOIN
-        (
-            SELECT
-                acct_num,
-                MIN(whitelist_domestic_no_outlier_ind) AS dom_no_mo_outlier_ind
-            FROM getObjectName("L","ent_mo_dom_cnsty","BDC_Hive.my_eprd_tb_fcc_cdd","D","HIVE")
-            WHERE year = '{REDW_3B.VAR_DAILY_PARTITION_YYYY_STD}'
-              AND month = '{REDW_3B.VAR_DAILY_PARTITION_MM_STD}'
-              AND day = '{REDW_3B.VAR_DAILY_PARTITION_DD_STD}'
-            GROUP BY acct_num
-        ) dom_mo_c
-            ON acct.acct_num = dom_mo_c.acct_num
-        LEFT JOIN
-        (
-            SELECT
-                acct_num,
-                MAX(whitelist_yrly_domestic_cnsty_ind) AS dom_12m_cnsty_ind
-            FROM getObjectName("L","ent_yr_dom_cnsty","BDC_Hive.my_eprd_tb_fcc_cdd","D","HIVE")
-            WHERE year = '{REDW_3B.VAR_DAILY_PARTITION_YYYY_STD}'
-              AND month = '{REDW_3B.VAR_DAILY_PARTITION_MM_STD}'
-              AND day = '{REDW_3B.VAR_DAILY_PARTITION_DD_STD}'
-            GROUP BY acct_num
-        ) dom_yr_c
-            ON acct.acct_num = dom_yr_c.acct_num
-        LEFT JOIN
-        (
-            SELECT
-                acct_num,
-                MIN(whitelist_frgn_ctry_cnsty_ind) AS fgn_ctry_cnsty_ind
-            FROM getObjectName("L","ent_remt_ctry_cnsty","BDC_Hive.my_eprd_tb_fcc_cdd","D","HIVE")
-            WHERE year = '{REDW_3B.VAR_DAILY_PARTITION_YYYY_STD}'
-              AND month = '{REDW_3B.VAR_DAILY_PARTITION_MM_STD}'
-              AND day = '{REDW_3B.VAR_DAILY_PARTITION_DD_STD}'
-            GROUP BY acct_num
-        ) fgn_ctry_c
-            ON acct.acct_num = fgn_ctry_c.acct_num
-        LEFT JOIN
-        (
-            SELECT
-                acct_num,
-                MIN(whitelist_frgn_ctry_dist_cnsty_ind) AS fgn_ctry_dist_cnsty_ind
-            FROM getObjectName("L","ent_remt_ctry_dist_cnsty","BDC_Hive.my_eprd_tb_fcc_cdd","D","HIVE")
-            WHERE year = '{REDW_3B.VAR_DAILY_PARTITION_YYYY_STD}'
-              AND month = '{REDW_3B.VAR_DAILY_PARTITION_MM_STD}'
-              AND day = '{REDW_3B.VAR_DAILY_PARTITION_DD_STD}'
-            GROUP BY acct_num
-        ) fgn_dist_c
-            ON acct.acct_num = fgn_dist_c.acct_num
-        LEFT JOIN
-        (
-            SELECT
-                gcif,
-                MAX(review_date) AS last_review_date,
-                MAX(CASE WHEN raise_estr = 'Y' THEN 1 ELSE 0 END) AS estr_raised_ind
-            FROM (
-                SELECT DISTINCT
-                    wim.v_external_instance_id AS workflow_id,
-                    LPAD(CAST(cr.v_cust_cif_id AS STRING), 9, '0') AS gcif,
-                    COALESCE(crra.f_estr_download, 'NA') AS raise_estr,
-                    CAST(wim.d_updated_dtm AS DATE) AS review_date
-                FROM getObjectName("L","si553014_trt_party_global","BDC_Hive.sg_eprd_tb_si","D","HIVE") pg
-                INNER JOIN getObjectName("L","si553016_trt_party_local","BDC_Hive.sg_eprd_tb_si","D","HIVE") pl
-                    ON LPAD(CAST(pg.v_ucif_id AS STRING), 16, '0') = LPAD(CAST(pl.v_ucif_id AS STRING), 16, '0')
-                   AND pl.year = '{REDW_3B.VAR_DAILY_PARTITION_YYYY_STD}'
-                   AND pl.month = '{REDW_3B.VAR_DAILY_PARTITION_MM_STD}'
-                   AND pl.day = '{REDW_3B.VAR_DAILY_PARTITION_DD_STD}'
-                INNER JOIN getObjectName("L","si553001_trt_cross_reference","BDC_Hive.sg_eprd_tb_si","D","HIVE") cr
-                    ON LPAD(CAST(pg.v_ucif_id AS STRING), 16, '0') = LPAD(CAST(cr.v_ucif_id AS STRING), 16, '0')
-                   AND cr.year = '{REDW_3B.VAR_DAILY_PARTITION_YYYY_STD}'
-                   AND cr.month = '{REDW_3B.VAR_DAILY_PARTITION_MM_STD}'
-                   AND cr.day = '{REDW_3B.VAR_DAILY_PARTITION_DD_STD}'
-                INNER JOIN getObjectName("L","si557005_workflow_instance_mgr","BDC_Hive.my_eprd_tb_si","D","HIVE") wim
-                    ON LPAD(CAST(wim.v_primary_entity_id AS STRING), 16, '0') = LPAD(CAST(pg.v_ucif_id AS STRING), 16, '0')
-                   AND wim.year = '{REDW_3B.VAR_DAILY_PARTITION_YYYY_STD}'
-                   AND wim.month = '{REDW_3B.VAR_DAILY_PARTITION_MM_STD}'
-                   AND wim.day = '{REDW_3B.VAR_DAILY_PARTITION_DD_STD}'
-                LEFT JOIN getObjectName("L","si557001_crr_risk_rating_approval","BDC_Hive.my_eprd_tb_si","D","HIVE") crra
-                    ON LPAD(CAST(crra.v_ucif_id AS STRING), 16, '0') = LPAD(CAST(pg.v_ucif_id AS STRING), 16, '0')
-                   AND crra.year = '{REDW_3B.VAR_DAILY_PARTITION_YYYY_STD}'
-                   AND crra.month = '{REDW_3B.VAR_DAILY_PARTITION_MM_STD}'
-                   AND crra.day = '{REDW_3B.VAR_DAILY_PARTITION_DD_STD}'
-                WHERE pg.year = '{REDW_3B.VAR_DAILY_PARTITION_YYYY_STD}'
-                  AND pg.month = '{REDW_3B.VAR_DAILY_PARTITION_MM_STD}'
-                  AND pg.day = '{REDW_3B.VAR_DAILY_PARTITION_DD_STD}'
-                  AND wim.v_extn_column_1 NOT LIKE 'CSC'
-                  AND wim.v_status = 'COMPLETED'
-                  AND CAST(wim.d_updated_dtm AS DATE)
-                      BETWEEN DATE_SUB(TO_DATE('{REDW_3B.VAR_HDFS_Business_Date_STD}'), CAST('{FCC_DM.VAR_ESTR_LOOKBACK_DAYS_STD}' AS INT))
-                          AND TO_DATE('{REDW_3B.VAR_HDFS_Business_Date_STD}')
-            ) estr_raw
-            GROUP BY gcif
-        ) estr_ref
-            ON LPAD(CAST(acct.gcif AS STRING), 9, '0') = estr_ref.gcif
         LEFT JOIN
         (
             SELECT

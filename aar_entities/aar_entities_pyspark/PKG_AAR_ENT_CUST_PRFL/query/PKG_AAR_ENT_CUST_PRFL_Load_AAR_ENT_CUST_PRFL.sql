@@ -8,11 +8,11 @@ SELECT
     CAST(incorp_dt AS STRING) incorp_dt,
     CAST(v_legal_structure AS STRING) v_legal_structure,
     CAST(v_industry_desc AS STRING) v_industry_desc,
-    CAST(annual_sales_turnover AS STRING) annual_sales_turnover,
-    CAST(paidup_capital AS STRING) paidup_capital,
+    CAST(annual_sales_turnover AS DECIMAL(18,6)) annual_sales_turnover,
+    CAST(paidup_capital AS DECIMAL(18,6)) paidup_capital,
     CAST(nature_of_business AS STRING) nature_of_business,
     CAST(rview_prd AS STRING) rview_prd,
-    CAST(tot_yrly_cr_amt AS STRING) tot_yrly_cr_amt,
+    CAST(tot_yrly_cr_amt AS DECIMAL(18,6)) tot_yrly_cr_amt,
 	date_format('{REDW_3B.VAR_HDFS_Business_Date_STD}','yyyy') year, --DO NOT CHANGE
 	date_format('{REDW_3B.VAR_HDFS_Business_Date_STD}','MM') month, --DO NOT CHANGE
 	date_format('{REDW_3B.VAR_HDFS_Business_Date_STD}','dd') day --DO NOT CHANGE

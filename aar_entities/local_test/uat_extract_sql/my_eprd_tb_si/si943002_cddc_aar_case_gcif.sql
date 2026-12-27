@@ -2,7 +2,7 @@
 -- Source Table   : my_eprd_tb_si.si943002_cddc_aar_case_gcif
 -- Target Parquet : data/inputs/my_eprd_tb_si/si943002_cddc_aar_case_gcif.parquet
 -- UAT Cohort     : 200 Entities (inline from UAT_listings.csv, no temp tables)
--- Snapshot Date  : 2026-07-31 | 12m: 2025-08-01..2026-07-31 | 24m: 2024-08-01..2026-07-31
+-- Snapshot Date  : 2026-07-31 | 12m: 2025-08-01..2026-07-31
 -- =============================================================================
 -- Note: If the 200 UAT cases are not all present in the 2026-07-31 partition of
 --       si943002_cddc_aar_case_gcif in prod, convert UAT_listings.csv directly

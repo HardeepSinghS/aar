@@ -41,7 +41,7 @@ acct_risk_trigger_col AS (
         trigger_col_value
     FROM acct_risk
     LATERAL VIEW STACK(
-        31,
+        30,
         'fl_busn_rule_acct_1_yes', CAST(fl_busn_rule_acct_1_yes AS STRING),
         'fl_busn_rule_acct_1_no', CAST(fl_busn_rule_acct_1_no AS STRING),
         'ANNUAL_SALES_TURNOVER', CAST(CASE WHEN prod_hldng_type = 'CASA' THEN COALESCE(CAST(annual_sales_turnover AS BIGINT), 0) ELSE NULL END AS STRING),
@@ -71,8 +71,7 @@ acct_risk_trigger_col AS (
         'FL_OOS_SUSPC_CR_CH_CRD_NO', CAST(fl_oos_suspc_cr_ch_crd_no AS STRING),
         'fl_whitelst_1_no_txn_acct', CAST(fl_whitelst_1_no_txn_acct AS STRING),
         'fl_whitelst_2_min_txn_acct', CAST(fl_whitelst_2_min_txn_acct AS STRING),
-        'fl_whitelst_3_bank_init_txn_acct', CAST(fl_whitelst_3_bank_init_txn_acct AS STRING),
-        'fl_whitelst_4_cnsty_acct', CAST(fl_whitelst_4_cnsty_acct AS STRING)
+        'fl_whitelst_3_bank_init_txn_acct', CAST(fl_whitelst_3_bank_init_txn_acct AS STRING)
     ) s AS trigger_col_name, trigger_col_value
 ),
 
@@ -186,7 +185,7 @@ ent_generated_rule AS (
                 WHEN wrtup_ref.cat = 'BR' AND wrtup_ref.sts = 'flagged' THEN '[CASA - RED FLAG]'
                 WHEN wrtup_ref.cat = 'BR' AND wrtup_ref.sts = 'neutral' THEN '[CASA - NORMAL]'
                 WHEN wrtup_ref.cat = 'OOS' AND wrtup_ref.sts = 'flagged' THEN '[NON CASA - REQUIRE FURTHER REVIEW]'
-                WHEN wrtup_ref.cat = 'OOS' AND wrtup_ref.sts = 'neutral' THEN '[NON CASA - Normal]'
+                WHEN wrtup_ref.cat = 'OOS' AND wrtup_ref.sts = 'neutral' THEN '[NON CASA - NORMAL]'
             END AS comment_tag,
             CASE
                 WHEN wrtup_ref.param_nm IS NULL
@@ -433,14 +432,18 @@ cust_comment AS (
         wrkf_id,
         rview_prd,
         prod_hldng,
-        CONCAT(
-            '[CASA - CUSTOMER LEVEL RED FLAG]\n- ',
-            CONCAT_WS(
-                '\n- ',
-                TRANSFORM(
-                    SORT_ARRAY(COLLECT_LIST(NAMED_STRUCT('trigr_col', trigr_col, 'txt', piece_text))),
-                    x -> x.txt
-                )
+        CONCAT_WS(
+            '\n\n',
+            TRANSFORM(
+                SORT_ARRAY(
+                    COLLECT_LIST(
+                        NAMED_STRUCT(
+                            'tag_ord', CASE WHEN comment_tag = '[CASA - CUSTOMER LEVEL RED FLAG]' THEN 1 ELSE 2 END,
+                            'txt', CONCAT(comment_tag, '\n- ', tag_body)
+                        )
+                    )
+                ),
+                x -> x.txt
             )
         ) AS section_text
     FROM (
@@ -451,89 +454,115 @@ cust_comment AS (
             rview_prd,
             prod_hldng,
             comment_tag,
-            trigr_col,
-            REGEXP_REPLACE(
-                CONCAT_WS(
-                    ' ',
-                    SORT_ARRAY(
-                        COLLECT_LIST(
-                            TRIM(
-                                CONCAT(
-                                    LPAD(CAST(id AS STRING), 5, '0'),
-                                    '#@#',
-                                    TRIM(generated_script)
+            CONCAT_WS(
+                '\n- ',
+                TRANSFORM(
+                    SORT_ARRAY(COLLECT_LIST(NAMED_STRUCT('trigr_col', trigr_col, 'txt', piece_text))),
+                    x -> x.txt
+                )
+            ) AS tag_body
+        FROM (
+            SELECT
+                gcif,
+                ucif,
+                wrkf_id,
+                rview_prd,
+                prod_hldng,
+                comment_tag,
+                trigr_col,
+                REGEXP_REPLACE(
+                    CONCAT_WS(
+                        ' ',
+                        SORT_ARRAY(
+                            COLLECT_LIST(
+                                TRIM(
+                                    CONCAT(
+                                        LPAD(CAST(id AS STRING), 5, '0'),
+                                        '#@#',
+                                        TRIM(generated_script)
+                                    )
                                 )
                             )
                         )
-                    )
-                ),
-                '(^| )[0-9]{{5}}#@#',
-                '$1'
-            ) AS piece_text
-        FROM (
-            SELECT
-                cr.gcif,
-                cr.ucif,
-                cr.wrkf_id,
-                cr.rview_prd,
-                cr.prod_hldng,
-                wrtup_ref.id,
-                wrtup_ref.trigr_col,
-                CASE
-                    WHEN wrtup_ref.cat = 'BR' AND wrtup_ref.sts = 'flagged'
-                        THEN '[CASA - CUSTOMER LEVEL RED FLAG]'
-                END AS comment_tag,
-                CASE
-                    WHEN wrtup_ref.param_nm IS NULL
-                      OR TRIM(wrtup_ref.param_nm) = ''
-                      OR wrtup_ref.scrp NOT LIKE '%<<%'
-                        THEN wrtup_ref.scrp
-                    ELSE REPLACE(
-                        wrtup_ref.scrp,
-                        CONCAT('<<', wrtup_ref.param_nm, '>>'),
-                        CASE
-                            WHEN cp.param_value IS NULL OR TRIM(cp.param_value) = ''
-                                THEN ''
-                            WHEN UPPER(TRIM(wrtup_ref.dec_place)) IN ('AMOUNT_2DP', 'RATIO')
-                             AND cp.param_value RLIKE '^-?[0-9]+(\\.[0-9]+)?$'
-                                THEN FORMAT_NUMBER(CAST(cp.param_value AS DOUBLE), 2)
-                            WHEN UPPER(TRIM(wrtup_ref.dec_place)) = 'PERCENT_2DP'
-                             AND cp.param_value RLIKE '^-?[0-9]+(\\.[0-9]+)?$'
-                                THEN FORMAT_NUMBER(CAST(cp.param_value AS DOUBLE) * 100, 2)
-                            WHEN UPPER(TRIM(wrtup_ref.dec_place)) = 'RATIO_1DP'
-                             AND cp.param_value RLIKE '^-?[0-9]+(\\.[0-9]+)?$'
-                                THEN FORMAT_NUMBER(CAST(cp.param_value AS DOUBLE), 1)
-                            WHEN wrtup_ref.dec_place IS NOT NULL
-                             AND TRIM(wrtup_ref.dec_place) RLIKE '^[0-9]+$'
-                             AND cp.param_value RLIKE '^-?[0-9]+(\\.[0-9]+)?$'
-                                THEN FORMAT_NUMBER(CAST(cp.param_value AS DOUBLE), CAST(TRIM(wrtup_ref.dec_place) AS INT))
-                            ELSE CAST(cp.param_value AS STRING)
-                        END
-                    )
-                END AS generated_script
-            FROM cust_risk cr
-            INNER JOIN cust_risk_trigger_col ctc
-                ON cr.gcif = ctc.gcif
-            INNER JOIN (
-                SELECT *
-                FROM wrtup_ref_all
-                WHERE TRIM(grnlt) = 'CUST'
-            ) wrtup_ref
-                ON UPPER(TRIM(wrtup_ref.trigr_col)) = UPPER(TRIM(ctc.trigger_col_name))
-               AND CAST(wrtup_ref.trigr_val AS STRING) = ctc.trigger_col_value
-            LEFT JOIN cust_risk_param_col cp
-                ON cp.gcif = cr.gcif
-               AND UPPER(TRIM(wrtup_ref.param_nm)) = UPPER(TRIM(cp.param_name))
-        ) generated_rule
+                    ),
+                    '(^| )[0-9]{{5}}#@#',
+                    '$1'
+                ) AS piece_text
+            FROM (
+                SELECT
+                    cr.gcif,
+                    cr.ucif,
+                    cr.wrkf_id,
+                    cr.rview_prd,
+                    cr.prod_hldng,
+                    wrtup_ref.id,
+                    wrtup_ref.trigr_col,
+                    CASE
+                        WHEN wrtup_ref.cat = 'BR' AND wrtup_ref.sts = 'flagged'
+                            THEN '[CASA - CUSTOMER LEVEL RED FLAG]'
+                        WHEN wrtup_ref.cat = 'OOS' AND wrtup_ref.sts = 'flagged'
+                            THEN '[NON CASA - REQUIRE FURTHER REVIEW]'
+                        ELSE '[CASA - CUSTOMER LEVEL RED FLAG]'
+                    END AS comment_tag,
+                    CASE
+                        WHEN wrtup_ref.param_nm IS NULL
+                          OR TRIM(wrtup_ref.param_nm) = ''
+                          OR wrtup_ref.scrp NOT LIKE '%<<%'
+                            THEN wrtup_ref.scrp
+                        ELSE REPLACE(
+                            wrtup_ref.scrp,
+                            CONCAT('<<', wrtup_ref.param_nm, '>>'),
+                            CASE
+                                WHEN cp.param_value IS NULL OR TRIM(cp.param_value) = ''
+                                    THEN ''
+                                WHEN UPPER(TRIM(wrtup_ref.dec_place)) IN ('AMOUNT_2DP', 'RATIO')
+                                 AND cp.param_value RLIKE '^-?[0-9]+(\\.[0-9]+)?$'
+                                    THEN FORMAT_NUMBER(CAST(cp.param_value AS DOUBLE), 2)
+                                WHEN UPPER(TRIM(wrtup_ref.dec_place)) = 'PERCENT_2DP'
+                                 AND cp.param_value RLIKE '^-?[0-9]+(\\.[0-9]+)?$'
+                                    THEN FORMAT_NUMBER(CAST(cp.param_value AS DOUBLE) * 100, 2)
+                                WHEN UPPER(TRIM(wrtup_ref.dec_place)) = 'RATIO_1DP'
+                                 AND cp.param_value RLIKE '^-?[0-9]+(\\.[0-9]+)?$'
+                                    THEN FORMAT_NUMBER(CAST(cp.param_value AS DOUBLE), 1)
+                                WHEN wrtup_ref.dec_place IS NOT NULL
+                                 AND TRIM(wrtup_ref.dec_place) RLIKE '^[0-9]+$'
+                                 AND cp.param_value RLIKE '^-?[0-9]+(\\.[0-9]+)?$'
+                                    THEN FORMAT_NUMBER(CAST(cp.param_value AS DOUBLE), CAST(TRIM(wrtup_ref.dec_place) AS INT))
+                                ELSE CAST(cp.param_value AS STRING)
+                            END
+                        )
+                    END AS generated_script
+                FROM cust_risk cr
+                INNER JOIN cust_risk_trigger_col ctc
+                    ON cr.gcif = ctc.gcif
+                INNER JOIN (
+                    SELECT *
+                    FROM wrtup_ref_all
+                    WHERE TRIM(grnlt) = 'CUST'
+                ) wrtup_ref
+                    ON UPPER(TRIM(wrtup_ref.trigr_col)) = UPPER(TRIM(ctc.trigger_col_name))
+                   AND CAST(wrtup_ref.trigr_val AS STRING) = ctc.trigger_col_value
+                LEFT JOIN cust_risk_param_col cp
+                    ON cp.gcif = cr.gcif
+                   AND UPPER(TRIM(wrtup_ref.param_nm)) = UPPER(TRIM(cp.param_name))
+            ) generated_rule
+            GROUP BY
+                gcif,
+                ucif,
+                wrkf_id,
+                rview_prd,
+                prod_hldng,
+                comment_tag,
+                trigr_col
+        ) piece_text
         GROUP BY
             gcif,
             ucif,
             wrkf_id,
             rview_prd,
             prod_hldng,
-            comment_tag,
-            trigr_col
-    ) piece_text
+            comment_tag
+    ) tagged_comment
     GROUP BY
         gcif,
         ucif,
@@ -642,6 +671,7 @@ final_table AS (
             -- 13. No account holding
             WHEN cust.n_accts = 0
                 THEN cust.prod_hldng
+            ELSE CONCAT(cust.prod_hldng, ': Not applicable')
         END AS cncld,
         NULLIF(
             CONCAT_WS(
@@ -660,7 +690,7 @@ final_table AS (
             prod_hldng,
             CONCAT(
                 'Subject is an entity customer with total annual deposit of RM',
-                CAST(COALESCE(tot_yrly_cr_amt, 0) AS STRING),
+                FORMAT_NUMBER(COALESCE(tot_yrly_cr_amt, 0), 2),
                 ' incorporated on ',
                 COALESCE(CAST(incorp_dt AS STRING), 'NA'),
                 ' with legal structure declared as ',
@@ -668,7 +698,7 @@ final_table AS (
                 '. The industrial sector classification is ',
                 COALESCE(v_industry_desc, 'NA'),
                 ' with declared Annual Sales Turnover of RM',
-                COALESCE(CAST(annual_sales_turnover AS STRING), 'NA'),
+                COALESCE(FORMAT_NUMBER(annual_sales_turnover, 2), 'NA'),
                 '. Review period ended ',
                 COALESCE(CAST(txn_end_dt AS STRING), 'NA'),
                 ' and covers 12 months. '
@@ -709,7 +739,7 @@ SELECT
                 'CASA and Non CASA: CASA Suspicious ; Non CASA No Anomalies Detected',
                 'CASA and Non CASA: CASA Suspicious ; Non CASA Require Further Review'
             )
-            OR UPPER(cncld) LIKE '%OTHER PRODUCTS%'
+            OR cncld = 'Other products: Product with no balances'
                 THEN 'Suspicious'
             WHEN cncld IN (
                 'CASA: CASA Non-Suspicious',

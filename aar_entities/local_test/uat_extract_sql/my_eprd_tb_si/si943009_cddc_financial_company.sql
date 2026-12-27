@@ -2,7 +2,7 @@
 -- Source Table   : my_eprd_tb_si.si943009_cddc_financial_company
 -- Target Parquet : data/inputs/my_eprd_tb_si/si943009_cddc_financial_company.parquet
 -- UAT Cohort     : 200 Entities (inline from UAT_listings.csv, no temp tables)
--- Snapshot Date  : 2026-07-31 | 12m: 2025-08-01..2026-07-31 | 24m: 2024-08-01..2026-07-31
+-- Snapshot Date  : 2026-07-31 | 12m: 2025-08-01..2026-07-31
 -- =============================================================================
 SELECT
     t.v_ucif_id,

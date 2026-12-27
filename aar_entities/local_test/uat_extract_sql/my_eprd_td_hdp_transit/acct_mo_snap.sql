@@ -2,7 +2,7 @@
 -- Source Table   : my_eprd_td_hdp_transit.acct_mo_snap
 -- Target Parquet : data/inputs/my_eprd_td_hdp_transit/acct_mo_snap.parquet
 -- UAT Cohort     : 200 Entities (inline from UAT_listings.csv, no temp tables)
--- Snapshot Date  : 2026-07-31 | 12m: 2025-08-01..2026-07-31 | 24m: 2024-08-01..2026-07-31
+-- Snapshot Date  : 2026-07-31 | 12m: 2025-08-01..2026-07-31
 -- =============================================================================
 -- Note: Keeps all me_dt <= '2026-07-31' for UAT customers so closed-account
 --       ROW_NUMBER() ranking (acct_clsd_dt priority) matches production.

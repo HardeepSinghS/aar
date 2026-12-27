@@ -1,6 +1,8 @@
 -- =============================================================================
--- AAR Entities — UAT Data Extraction Queries (All 33 Physical Input Tables)
+-- AAR Entities â€” UAT Data Extraction Queries (28 Active V3 Input Tables)
 -- =============================================================================
+-- Mapping Basis : aar_entities/AAR_Entities_Mapping_V3.md (20 target tables;
+--                 all 6 WL4 Consistency tables excluded/KIV; ENT_DV_TXN_DTL 12m)
 -- Cohort Source : aar_entities/UAT_listings.csv (200 unique Entities, V_PARTY_CLASS = 'O')
 --
 -- Substituted UAT Dates (derived from UAT_listings.csv):
@@ -9,10 +11,7 @@
 --     (NOTE: If your daily snapshot tables are extracted on a different run date,
 --      find-and-replace '2026-07-31' / '2026' / '07' / '31' with your snapshot date
 --      AND update local_test/test_params.json to match.)
---   * 12-Month Review Window (TRAN_START_DT .. TRAN_END_DT) : 2025-08-01 .. 2026-07-31
---   * Prior 12-Month Window                                 : 2024-08-01 .. 2025-07-31
---   * Full 24-Month Transaction Window (CASA / Remittance)  : 2024-08-01 .. 2026-07-31
---   * 1278-Day eSTR Lookback Window (DATE_SUB('2026-07-31', 1278)) : 2023-01-30 .. 2026-07-31
+--   * 12-Month Review & Transaction Window (CASA / Cards)   : 2025-08-01 .. 2026-07-31
 --
 -- Target Local Folder Convention (for local_test/run_local_pipeline.py):
 --   data/inputs/<schema>/<table>.parquet
@@ -141,7 +140,7 @@ LEFT JOIN sg_eprd_tb_si.si553001_trt_cross_reference cr
 -- GROUP A: DRIVING SEED TABLE (1 table)
 -- =============================================================================
 
--- [1/33] my_eprd_tb_si.si943002_cddc_aar_case_gcif
+-- [1/28] my_eprd_tb_si.si943002_cddc_aar_case_gcif
 -- Target Parquet : data/inputs/my_eprd_tb_si/si943002_cddc_aar_case_gcif.parquet
 -- Option A (preferred for UAT): Build directly from UAT_listings.csv so all 200
 -- UAT cases and their exact TRAN_START_DT / TRAN_END_DT are guaranteed present.
@@ -183,7 +182,7 @@ FROM uat_cohort;
 -- GROUP B: CUSTOMER, ACCOUNT, BALANCE & LIMIT TABLES (4 tables)
 -- =============================================================================
 
--- [2/33] my_eprd_td_hdp_transit.cust_mo_snap
+-- [2/28] my_eprd_td_hdp_transit.cust_mo_snap
 -- Target Parquet : data/inputs/my_eprd_td_hdp_transit/cust_mo_snap.parquet
 -- Note: Keeps latest me_dt <= '2026-07-31' per GCIF for BOTH the 200 UAT entities
 --       AND matched BR2 counterparties.
@@ -215,7 +214,7 @@ FROM (
 ) t
 WHERE rn = 1;
 
--- [3/33] my_eprd_td_hdp_transit.acct_mo_snap
+-- [3/28] my_eprd_td_hdp_transit.acct_mo_snap
 -- Target Parquet : data/inputs/my_eprd_td_hdp_transit/acct_mo_snap.parquet
 -- Note: Keep all me_dt <= '2026-07-31' for UAT customers' cust_id so closed-account
 --       ROW_NUMBER() ranking (acct_clsd_dt priority) matches production exactly.
@@ -236,7 +235,7 @@ INNER JOIN uat_cust_ids c
     ON CAST(a.prmry_cust_id AS STRING) = c.cust_id_str
 WHERE a.me_dt <= DATE '2026-07-31';
 
--- [4/33] my_eprd_tb_fcc_cdd.cdd_mo_acct_bal
+-- [4/28] my_eprd_tb_fcc_cdd.cdd_mo_acct_bal
 -- Target Parquet : data/inputs/my_eprd_tb_fcc_cdd/cdd_mo_acct_bal.parquet
 -- Note: Needs 12m window (2025-08-01..2026-07-31) for AVG(avg_bal_out_globl_amt)
 --       AND latest balance <= '2026-07-31' (some closed/older accounts may have
@@ -254,7 +253,7 @@ INNER JOIN uat_accts a
 WHERE CAST(b.record_deleted_flag AS STRING) = '0'
   AND b.me_dt <= DATE '2026-07-31';
 
--- [5/33] my_eprd_tb_fcc_cdd.cdd_mo_acct_lmt
+-- [5/28] my_eprd_tb_fcc_cdd.cdd_mo_acct_lmt
 -- Target Parquet : data/inputs/my_eprd_tb_fcc_cdd/cdd_mo_acct_lmt.parquet
 -- Note: Latest cal_dt <= '2026-07-31' per acct_id for UAT accounts.
 SELECT
@@ -283,7 +282,7 @@ WHERE rn = 1;
 -- Daily Partition: year = '2026', month = '07', day = '31'
 -- =============================================================================
 
--- [6/33] sg_eprd_tb_si.si553014_trt_party_global
+-- [6/28] sg_eprd_tb_si.si553014_trt_party_global
 -- Target Parquet : data/inputs/sg_eprd_tb_si/si553014_trt_party_global.parquet
 SELECT
     pg.v_ucif_id,
@@ -298,7 +297,7 @@ INNER JOIN uat_cohort u
     ON LPAD(CAST(pg.v_ucif_id AS STRING), 16, '0') = u.ucif_pad
 WHERE pg.year = '2026' AND pg.month = '07' AND pg.day = '31';
 
--- [7/33] sg_eprd_tb_si.si553016_trt_party_local
+-- [7/28] sg_eprd_tb_si.si553016_trt_party_local
 -- Target Parquet : data/inputs/sg_eprd_tb_si/si553016_trt_party_local.parquet
 -- Note: Includes matched BR2 counterparty UCIFs for v_final_al / v_industry_code.
 SELECT
@@ -318,7 +317,7 @@ INNER JOIN (
     ON LPAD(CAST(pl.v_ucif_id AS STRING), 16, '0') = scope.ucif_pad
 WHERE pl.year = '2026' AND pl.month = '07' AND pl.day = '31';
 
--- [8/33] sg_eprd_tb_si.si553001_trt_cross_reference
+-- [8/28] sg_eprd_tb_si.si553001_trt_cross_reference
 -- Target Parquet : data/inputs/sg_eprd_tb_si/si553001_trt_cross_reference.parquet
 -- Note: Includes matched BR2 counterparty GCIFs/UCIFs (and UAT UCIFs for eSTR CTE).
 SELECT
@@ -336,7 +335,7 @@ INNER JOIN (
     ON LPAD(CAST(cr.v_ucif_id AS STRING), 16, '0') = scope.ucif_pad
 WHERE cr.year = '2026' AND cr.month = '07' AND cr.day = '31';
 
--- [9/33] sg_eprd_tb_si.si553004_trt_party_corp_profile
+-- [9/28] sg_eprd_tb_si.si553004_trt_party_corp_profile
 -- Target Parquet : data/inputs/sg_eprd_tb_si/si553004_trt_party_corp_profile.parquet
 SELECT
     cp.v_ucif_id,
@@ -349,7 +348,7 @@ INNER JOIN uat_cohort u
     ON LPAD(CAST(cp.v_ucif_id AS STRING), 16, '0') = u.ucif_pad
 WHERE cp.year = '2026' AND cp.month = '07' AND cp.day = '31';
 
--- [10/33] sg_eprd_tb_si.si553013_trt_party_financials
+-- [10/28] sg_eprd_tb_si.si553013_trt_party_financials
 -- Target Parquet : data/inputs/sg_eprd_tb_si/si553013_trt_party_financials.parquet
 SELECT
     f.v_ucif_id,
@@ -363,9 +362,9 @@ INNER JOIN uat_cohort u
     ON LPAD(CAST(f.v_ucif_id AS STRING), 16, '0') = u.ucif_pad
 WHERE f.year = '2026' AND f.month = '07' AND f.day = '31';
 
--- [11/33] sg_eprd_tb_si.si553017_trt_party_party_relationship
+-- [11/28] sg_eprd_tb_si.si553017_trt_party_party_relationship
 -- Target Parquet : data/inputs/sg_eprd_tb_si/si553017_trt_party_party_relationship.parquet
--- Note: Do NOT filter v_relation_type_cd here — SQL checks EXDR and then
+-- Note: Do NOT filter v_relation_type_cd here â€” SQL checks EXDR and then
 --       COLLECT_SET(v_relation_type_cd) across ALL positions ('AUSG','EXDR','UBOS').
 SELECT
     r.v_prim_pty_ucif_id,
@@ -379,7 +378,7 @@ INNER JOIN uat_cohort u
     ON LPAD(CAST(r.v_prim_pty_ucif_id AS STRING), 16, '0') = u.ucif_pad
 WHERE r.year = '2026' AND r.month = '07' AND r.day = '31';
 
--- [12/33] sg_eprd_tb_si.si553022_trt_party_watchlist_match
+-- [12/28] sg_eprd_tb_si.si553022_trt_party_watchlist_match
 -- Target Parquet : data/inputs/sg_eprd_tb_si/si553022_trt_party_watchlist_match.parquet
 -- Note: Already very small once filtered to MULE/MLEX + TH; keeping the full
 --       filtered partition guarantees every BR2 counterparty watchlist hit is caught.
@@ -402,7 +401,7 @@ WHERE w.year = '2026' AND w.month = '07' AND w.day = '31'
 --       your Hive environment, add your latest partition filter here.
 -- =============================================================================
 
--- [13/33] my_eprd_tb_si.si943006_cddc_info_company
+-- [13/28] my_eprd_tb_si.si943006_cddc_info_company
 -- Target Parquet : data/inputs/my_eprd_tb_si/si943006_cddc_info_company.parquet
 SELECT
     t.v_ucif_id,
@@ -414,7 +413,7 @@ FROM my_eprd_tb_si.si943006_cddc_info_company t
 INNER JOIN uat_cohort u
     ON LPAD(CAST(t.v_ucif_id AS STRING), 16, '0') = u.ucif_pad;
 
--- [14/33] my_eprd_tb_si.si943007_cddc_officer_company
+-- [14/28] my_eprd_tb_si.si943007_cddc_officer_company
 -- Target Parquet : data/inputs/my_eprd_tb_si/si943007_cddc_officer_company.parquet
 SELECT
     t.v_ucif_id,
@@ -426,7 +425,7 @@ FROM my_eprd_tb_si.si943007_cddc_officer_company t
 INNER JOIN uat_cohort u
     ON LPAD(CAST(t.v_ucif_id AS STRING), 16, '0') = u.ucif_pad;
 
--- [15/33] my_eprd_tb_si.si943008_cddc_shareholder_company
+-- [15/28] my_eprd_tb_si.si943008_cddc_shareholder_company
 -- Target Parquet : data/inputs/my_eprd_tb_si/si943008_cddc_shareholder_company.parquet
 SELECT
     t.v_ucif_id,
@@ -438,7 +437,7 @@ FROM my_eprd_tb_si.si943008_cddc_shareholder_company t
 INNER JOIN uat_cohort u
     ON LPAD(CAST(t.v_ucif_id AS STRING), 16, '0') = u.ucif_pad;
 
--- [16/33] my_eprd_tb_si.si943009_cddc_financial_company
+-- [16/28] my_eprd_tb_si.si943009_cddc_financial_company
 -- Target Parquet : data/inputs/my_eprd_tb_si/si943009_cddc_financial_company.parquet
 SELECT
     t.v_ucif_id,
@@ -450,7 +449,7 @@ INNER JOIN uat_cohort u
     ON LPAD(CAST(t.v_ucif_id AS STRING), 16, '0') = u.ucif_pad
 WHERE t.financial_year_end IS NOT NULL;
 
--- [17/33] my_eprd_tb_si.si943010_cddc_info_business
+-- [17/28] my_eprd_tb_si.si943010_cddc_info_business
 -- Target Parquet : data/inputs/my_eprd_tb_si/si943010_cddc_info_business.parquet
 SELECT
     t.v_ucif_id,
@@ -465,52 +464,12 @@ INNER JOIN uat_cohort u
 
 
 -- =============================================================================
--- GROUP E: AUTOMATED eSTR WORKFLOW & CRR APPROVAL TABLES (2 tables, my_eprd_tb_si)
--- Daily Partition: year = '2026', month = '07', day = '31'
--- Lookback Window: 1278 days -> 2023-01-30 to 2026-07-31
+-- GROUP E: TRANSACTION & CARD TABLES (4 tables, my_eprd_tb_si)
+-- CASA & Cards : 12-Month Window -> 2025-08-01 to 2026-07-31 (Card Master on 2026-07-31)
+-- (WL4 Remittance/eSTR tables si115002, si115004, si557001, si557005 excluded as KIV)
 -- =============================================================================
 
--- [18/33] my_eprd_tb_si.si557005_workflow_instance_mgr
--- Target Parquet : data/inputs/my_eprd_tb_si/si557005_workflow_instance_mgr.parquet
-SELECT
-    wim.v_external_instance_id,
-    wim.v_primary_entity_id,
-    wim.v_extn_column_1,
-    wim.v_status,
-    wim.d_updated_dtm,
-    wim.year,
-    wim.month,
-    wim.day
-FROM my_eprd_tb_si.si557005_workflow_instance_mgr wim
-INNER JOIN uat_cohort u
-    ON LPAD(CAST(wim.v_primary_entity_id AS STRING), 16, '0') = u.ucif_pad
-WHERE wim.year = '2026' AND wim.month = '07' AND wim.day = '31'
-  AND wim.v_extn_column_1 NOT LIKE 'CSC'
-  AND wim.v_status = 'COMPLETED'
-  AND CAST(wim.d_updated_dtm AS DATE) BETWEEN DATE '2023-01-30' AND DATE '2026-07-31';
-
--- [19/33] my_eprd_tb_si.si557001_crr_risk_rating_approval
--- Target Parquet : data/inputs/my_eprd_tb_si/si557001_crr_risk_rating_approval.parquet
-SELECT
-    crra.v_ucif_id,
-    crra.f_estr_download,
-    crra.year,
-    crra.month,
-    crra.day
-FROM my_eprd_tb_si.si557001_crr_risk_rating_approval crra
-INNER JOIN uat_cohort u
-    ON LPAD(CAST(crra.v_ucif_id AS STRING), 16, '0') = u.ucif_pad
-WHERE crra.year = '2026' AND crra.month = '07' AND crra.day = '31';
-
-
--- =============================================================================
--- GROUP F: TRANSACTION & CARD TABLES (6 tables, my_eprd_tb_si)
--- CASA & Remittance : 24-Month Window -> 2024-08-01 to 2026-07-31
---                     (Current 12m: 2025-08-01..2026-07-31 + Prior 12m: 2024-08-01..2025-07-31)
--- Cards             : 12-Month Window -> 2025-08-01 to 2026-07-31 (Master on 2026-07-31)
--- =============================================================================
-
--- [20/33] my_eprd_tb_si.si100001_cbs_medtl (Current Account Transactions — 24m)
+-- [18/28] my_eprd_tb_si.si100001_cbs_medtl (Current Account Transactions â€” 12m)
 -- Target Parquet : data/inputs/my_eprd_tb_si/si100001_cbs_medtl.parquet
 SELECT
     m.tran_src_cd_id,
@@ -536,10 +495,10 @@ FROM my_eprd_tb_si.si100001_cbs_medtl m
 INNER JOIN uat_accts a
     ON m.acct_number = a.acct_num_bigint
 WHERE m.trans_type_code <> 5
-  AND CONCAT_WS('-', m.year, LPAD(m.month, 2, '0')) BETWEEN '2024-08' AND '2026-07'
-  AND CAST(m.process_date AS DATE) BETWEEN DATE '2024-08-01' AND DATE '2026-07-31';
+  AND CONCAT_WS('-', m.year, LPAD(m.month, 2, '0')) BETWEEN '2025-08' AND '2026-07'
+  AND CAST(m.process_date AS DATE) BETWEEN DATE '2025-08-01' AND DATE '2026-07-31';
 
--- [21/33] my_eprd_tb_si.si106006_svg_safjrn (Savings Account Transactions — 24m)
+-- [19/28] my_eprd_tb_si.si106006_svg_safjrn (Savings Account Transactions â€” 12m)
 -- Target Parquet : data/inputs/my_eprd_tb_si/si106006_svg_safjrn.parquet
 SELECT
     s.tran_src_cd_id,
@@ -561,49 +520,11 @@ FROM my_eprd_tb_si.si106006_svg_safjrn s
 INNER JOIN uat_accts a
     ON TRIM(s.jacct) = a.acct_num_str
 WHERE s.jcid <> 'I'
-  AND CONCAT_WS('-', s.year, LPAD(s.month, 2, '0')) BETWEEN '2024-08' AND '2026-07'
+  AND CONCAT_WS('-', s.year, LPAD(s.month, 2, '0')) BETWEEN '2025-08' AND '2026-07'
   AND CAST(FROM_UNIXTIME(UNIX_TIMESTAMP(s.jdate, 'ddMMyy')) AS DATE)
-      BETWEEN DATE '2024-08-01' AND DATE '2026-07-31';
+      BETWEEN DATE '2025-08-01' AND DATE '2026-07-31';
 
--- [22/33] my_eprd_tb_si.si115004_remt_iwttext (Inward Remittances — 24m)
--- Target Parquet : data/inputs/my_eprd_tb_si/si115004_remt_iwttext.parquet
-SELECT
-    r.exec_date,
-    r.payref,
-    r.pymtccy,
-    r.pymtamt1myr,
-    r.src_beneacc,
-    r.odrcusadd1,
-    r.odrcusadd2,
-    r.odrcusadd3,
-    r.year,
-    r.month,
-    r.day
-FROM my_eprd_tb_si.si115004_remt_iwttext r
-INNER JOIN uat_accts a
-    ON CAST(r.src_beneacc AS STRING) = a.acct_num_str
-WHERE CONCAT_WS('-', r.year, LPAD(r.month, 2, '0'), LPAD(r.day, 2, '0'))
-      BETWEEN '2024-08-01' AND '2026-07-31';
-
--- [23/33] my_eprd_tb_si.si115002_remt_fttext (Outward Remittances — 24m)
--- Target Parquet : data/inputs/my_eprd_tb_si/si115002_remt_fttext.parquet
-SELECT
-    r.wi_trans_date,
-    r.tran_ref_no,
-    r.currency,
-    r.ringgit_amount,
-    r.dest_country,
-    r.debit_account_no,
-    r.year,
-    r.month,
-    r.day
-FROM my_eprd_tb_si.si115002_remt_fttext r
-INNER JOIN uat_accts a
-    ON CAST(r.debit_account_no AS STRING) = a.acct_num_str
-WHERE CONCAT_WS('-', r.year, LPAD(r.month, 2, '0'), LPAD(r.day, 2, '0'))
-      BETWEEN '2024-08-01' AND '2026-07-31';
-
--- [24/33] my_eprd_tb_si.si640006_d_cpdcrd (Card Master — TRAN_END_DT snapshot)
+-- [20/28] my_eprd_tb_si.si640006_d_cpdcrd (Card Master â€” TRAN_END_DT snapshot)
 -- Target Parquet : data/inputs/my_eprd_tb_si/si640006_d_cpdcrd.parquet
 SELECT
     d.i_gcif,
@@ -618,7 +539,7 @@ INNER JOIN uat_cohort u
     ON LPAD(CAST(d.i_gcif AS STRING), 9, '0') = u.gcif_pad
 WHERE CONCAT_WS('-', d.year, LPAD(d.month, 2, '0'), LPAD(d.day, 2, '0')) = '2026-07-31';
 
--- [25/33] my_eprd_tb_si.si640012_d_cpdstmt (Card Statements — 12m)
+-- [21/28] my_eprd_tb_si.si640012_d_cpdstmt (Card Statements â€” 12m)
 -- Target Parquet : data/inputs/my_eprd_tb_si/si640012_d_cpdstmt.parquet
 SELECT
     s.col_cardno,
@@ -638,10 +559,10 @@ WHERE CONCAT_WS('-', s.year, LPAD(s.month, 2, '0'), LPAD(s.day, 2, '0'))
 
 
 -- =============================================================================
--- GROUP G: REFERENCE & LOOKUP TABLES (8 tables — EXTRACT IN FULL, DO NOT SAMPLE)
+-- GROUP G: REFERENCE & LOOKUP TABLES (8 tables â€” EXTRACT IN FULL, DO NOT SAMPLE)
 -- =============================================================================
 
--- [26/33] my_eprd_td_hdp_transit.prod_mo_snap (Latest product snapshot <= 2026-07-31)
+-- [22/28] my_eprd_td_hdp_transit.prod_mo_snap (Latest product snapshot <= 2026-07-31)
 -- Target Parquet : data/inputs/my_eprd_td_hdp_transit/prod_mo_snap.parquet
 SELECT
     prod_id,
@@ -660,7 +581,7 @@ FROM (
 ) t
 WHERE rn = 1;
 
--- [27/33] sg_eprd_tb_si.si553048_trt_industry
+-- [23/28] sg_eprd_tb_si.si553048_trt_industry
 -- Target Parquet : data/inputs/sg_eprd_tb_si/si553048_trt_industry.parquet
 SELECT
     v_industry_code,
@@ -671,14 +592,14 @@ SELECT
 FROM sg_eprd_tb_si.si553048_trt_industry
 WHERE year = '2026' AND month = '07' AND day = '31';
 
--- [28/33] my_eprd_tb_si.si943013_ref_cddc_industry_type
+-- [24/28] my_eprd_tb_si.si943013_ref_cddc_industry_type
 -- Target Parquet : data/inputs/my_eprd_tb_si/si943013_ref_cddc_industry_type.parquet
 SELECT
     v_industry_code,
     industry_type
 FROM my_eprd_tb_si.si943013_ref_cddc_industry_type;
 
--- [29/33] my_eprd_tb_utl.tran_ref_core
+-- [25/28] my_eprd_tb_utl.tran_ref_core
 -- Target Parquet : data/inputs/my_eprd_tb_utl/tran_ref_core.parquet
 SELECT
     src_chnl_cd,
@@ -687,7 +608,7 @@ SELECT
     tran_desc
 FROM my_eprd_tb_utl.tran_ref_core;
 
--- [30/33] my_eprd_tb_si.si943001_ref_fcc_bank_origin_txn_code (Latest partition)
+-- [26/28] my_eprd_tb_si.si943001_ref_fcc_bank_origin_txn_code (Latest partition)
 -- Target Parquet : data/inputs/my_eprd_tb_si/si943001_ref_fcc_bank_origin_txn_code.parquet
 SELECT
     b.tran_cd,
@@ -705,7 +626,7 @@ INNER JOIN (
 ) lp
     ON b.year = lp.year AND b.month = lp.month AND b.day = lp.day;
 
--- [31/33] my_eprd_tb_si.si943004_ref_fcc_sensitive_kw (Latest partition, Entities 'O')
+-- [27/28] my_eprd_tb_si.si943004_ref_fcc_sensitive_kw (Latest partition, Entities 'O')
 -- Target Parquet : data/inputs/my_eprd_tb_si/si943004_ref_fcc_sensitive_kw.parquet
 SELECT
     kw.category,
@@ -724,19 +645,7 @@ INNER JOIN (
     ON kw.year = lp.year AND kw.month = lp.month AND kw.day = lp.day
 WHERE UPPER(TRIM(kw.v_party_class)) = 'O';
 
--- [32/33] my_eprd_tb_si.si943014_ref_fcc_country_list
--- Target Parquet : data/inputs/my_eprd_tb_si/si943014_ref_fcc_country_list.parquet
-SELECT
-    country,
-    iso2,
-    iso3,
-    admin_name,
-    city_ascii
-FROM my_eprd_tb_si.si943014_ref_fcc_country_list
-WHERE iso2 IS NOT NULL
-  AND TRIM(iso2) <> '';
-
--- [33/33] my_eprd_tb_stg.s943015_aar_ref_writeup (Shared Individual/Entity WRTUP_REF)
+-- [28/28] my_eprd_tb_stg.s943015_aar_ref_writeup (Shared Individual/Entity WRTUP_REF)
 -- Target Parquet : data/inputs/my_eprd_tb_stg/s943015_aar_ref_writeup.parquet
 -- Note: Uses SELECT * to preserve all reference columns (id, cat, grnlt, param_no,
 --       param_nm, fl, sub_fl, br_strong_prdct, trigr_col, trigr_val, sts, scrp,

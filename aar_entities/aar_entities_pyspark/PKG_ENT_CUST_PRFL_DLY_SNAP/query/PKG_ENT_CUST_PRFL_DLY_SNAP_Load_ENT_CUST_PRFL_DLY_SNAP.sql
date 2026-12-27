@@ -49,7 +49,7 @@ WITH experian_info AS (
             LPAD(CAST(v_ucif_id AS STRING), 16, '0') AS ucif_str,
             COUNT(*) AS n_directors,
             CASE WHEN COUNT(*) = 1 THEN MAX(officer_name) END AS sole_director_name,
-            CASE WHEN COUNT(*) = 1 THEN MAX(COALESCE(officer_nric, officer_old_ic)) END AS sole_director_id
+            CASE WHEN COUNT(*) = 1 THEN MAX(COALESCE(NULLIF(TRIM(officer_nric), ''), officer_old_ic)) END AS sole_director_id
         FROM getObjectName("L","si943007_cddc_officer_company","BDC_Hive.my_eprd_tb_si","D","HIVE")
         WHERE UPPER(TRIM(officer_position)) = 'DIRECTOR'
         GROUP BY LPAD(CAST(v_ucif_id AS STRING), 16, '0')
@@ -60,7 +60,7 @@ WITH experian_info AS (
         SELECT
             LPAD(CAST(v_ucif_id AS STRING), 16, '0') AS ucif_str,
             shareholder_name AS director_shareholder_name,
-            COALESCE(shareholder_nric, shareholder_old_ic) AS shareholder_id,
+            COALESCE(NULLIF(TRIM(shareholder_nric), ''), shareholder_old_ic) AS shareholder_id,
             perc_of_shares AS shareholder_shares_perc
         FROM getObjectName("L","si943008_cddc_shareholder_company","BDC_Hive.my_eprd_tb_si","D","HIVE")
     ) c

@@ -70,10 +70,8 @@ EXPECTED_DATAIKU_FIX_REASONS = {
     "fl_whitelst_1_no_txn_acct": "BUCKET_A_EXPECTED_FIX: Dataiku WL1 used AND instead of OR causing NULLs on one-sided accounts",
     "fl_whitelst_2_min_txn_acct": "BUCKET_A_EXPECTED_FIX: Dataiku WL2 used AND instead of OR and overlapped 0-txn accounts",
     "fl_whitelst_3_bank_init_txn_acct": "BUCKET_A_EXPECTED_FIX: PySpark checks non-bank txn COUNT = 0 (Dataiku checked amount)",
-    "fl_whitelst_4_cnsty_acct": "BUCKET_A_EXPECTED_FIX: Dataiku commented out WL4 at account level & copy-pasted WL3 at customer level",
-    "fl_whitelst_4_cnsty": "BUCKET_A_EXPECTED_FIX: Dataiku copy-pasted WL3 into WL4 at customer level",
-    "final_casa_whitelist_ind": "BUCKET_A_EXPECTED_FIX: Driven by WL1-WL4 fixes & n_casa_accts > 0 guard",
-    "fl_final_casa_whitelist": "BUCKET_A_EXPECTED_FIX: Driven by WL1-WL4 fixes & n_casa_accts > 0 guard",
+    "final_casa_whitelist_ind": "BUCKET_A_EXPECTED_FIX: Driven by WL1-WL3 fixes & n_casa_accts > 0 guard",
+    "fl_final_casa_whitelist": "BUCKET_A_EXPECTED_FIX: Driven by WL1-WL3 fixes & n_casa_accts > 0 guard",
 }
 
 PLACEHOLDER_RE = re.compile(r"<<[^>]+>>")
@@ -102,16 +100,16 @@ def find_baseline_file(baseline_dir, table_name):
         candidates.append(target_lower[4:])
     if target_lower == "ent_mo_suspc_cc_ases":
         candidates.append("ent_mo_suspc_card_ases")
-    if target_lower == "ent_mo_dom_txn_sum":
-        candidates.append("ent_mo_domestic_txn_sum")
-    if target_lower == "ent_mo_dom_cnsty":
-        candidates.append("ent_mo_domestic_cnsty")
-    if target_lower == "ent_yr_dom_cnsty":
-        candidates.append("ent_yr_domestic_cnsty")
-    if target_lower == "ent_yr_rev_cntpty_txn_sum_custlvl":
-        candidates.append("ent_yr_rev_cntpty_txn_sum_custlevel")
-    if target_lower == "ent_yr_rev_cntpty_cr_rnk_custlvl":
-        candidates.append("ent_yr_rev_cntpty_cr_rnk_custlevel")
+    if target_lower == "ent_yr_rev_acct_cntpty_txn_sum":
+        candidates.append("ent_yr_rev_cntpty_txn_sum")
+    if target_lower == "ent_yr_rev_cust_cntpty_txn_sum":
+        candidates.extend(["ent_yr_rev_cntpty_txn_sum_custlevel", "ent_yr_rev_cntpty_txn_sum_custlvl"])
+    if target_lower == "ent_yr_rev_acct_cntpty_cr_rnk":
+        candidates.append("ent_yr_rev_cntpty_cr_rnk")
+    if target_lower == "ent_yr_rev_cust_cntpty_cr_rnk":
+        candidates.extend(["ent_yr_rev_cntpty_cr_rnk_custlevel", "ent_yr_rev_cntpty_cr_rnk_custlvl"])
+    if target_lower == "aar_acct_actv_mo_snap":
+        candidates.append("ent_mo_acct_actv_sum")
     if target_lower == "aar_ent_cust_prfl":
         candidates.append("aar_ent_cust_profile")
 
@@ -136,7 +134,7 @@ def norm_key_series(series):
 
 
 def tier1_health_checks(data_dir):
-    """Tier 1: Check all 27 Parquet outputs for existence, row counts, and PK uniqueness."""
+    """Tier 1: Check all 20 V3 Parquet outputs for existence, row counts, and PK uniqueness."""
     health_rows = []
     loaded = {}
 
@@ -388,7 +386,7 @@ def tier2_numeric_checkpoint_diffs(loaded, baseline_dir, tol):
         ("ent_yr_rev_acct_mtrc", ["gcif", "acct_num"]),
         ("ent_yr_rev_cust_mtrc", ["gcif", "ucif"]),
         ("ent_dly_acct_txn_sum", ["txn_dt", "chnl", "gcif", "acct_num"]),
-        ("ent_mo_acct_actv_sum", ["gcif", "acct_num", "rview_mo"]),
+        ("aar_acct_actv_mo_snap", ["gcif", "acct_num", "rview_mo", "cat", "cntpty", "desc"]),
     ]
     rows = []
 
@@ -536,7 +534,7 @@ def main():
     data_dir = cfg["_data_dir"]
     baseline_dir = os.path.join(data_dir, "dataiku_baseline")
 
-    print("=== Tier 1: Checking 27 Output Tables (Existence, Row Counts, PK Uniqueness) ===")
+    print("=== Tier 1: Checking 20 V3 Output Tables (Existence, Row Counts, PK Uniqueness) ===")
     df_health, loaded = tier1_health_checks(data_dir)
     print(df_health[["level", "table", "tier", "status", "row_count", "pk_duplicates", "distinct_ucifs"]].to_string(index=False))
 

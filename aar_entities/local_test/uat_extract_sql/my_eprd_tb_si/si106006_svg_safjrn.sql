@@ -2,7 +2,7 @@
 -- Source Table   : my_eprd_tb_si.si106006_svg_safjrn
 -- Target Parquet : data/inputs/my_eprd_tb_si/si106006_svg_safjrn.parquet
 -- UAT Cohort     : 200 Entities (inline from UAT_listings.csv, no temp tables)
--- Snapshot Date  : 2026-07-31 | 12m: 2025-08-01..2026-07-31 | 24m: 2024-08-01..2026-07-31
+-- Snapshot Date  : 2026-07-31 | 12m: 2025-08-01..2026-07-31
 -- =============================================================================
 WITH uat_cust_ids AS (
     SELECT DISTINCT
@@ -67,6 +67,6 @@ FROM my_eprd_tb_si.si106006_svg_safjrn s
 INNER JOIN uat_accts a
     ON TRIM(s.jacct) = a.acct_num_str
 WHERE s.jcid <> 'I'
-  AND CONCAT_WS('-', s.year, LPAD(s.month, 2, '0')) BETWEEN '2024-08' AND '2026-07'
+  AND CONCAT_WS('-', s.year, LPAD(s.month, 2, '0')) BETWEEN '2025-08' AND '2026-07'
   AND CAST(FROM_UNIXTIME(UNIX_TIMESTAMP(s.jdate, 'ddMMyy')) AS DATE)
-      BETWEEN DATE '2024-08-01' AND DATE '2026-07-31';
+      BETWEEN DATE '2025-08-01' AND DATE '2026-07-31';

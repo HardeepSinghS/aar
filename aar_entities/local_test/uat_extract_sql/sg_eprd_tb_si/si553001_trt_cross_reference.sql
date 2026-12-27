@@ -2,7 +2,7 @@
 -- Source Table   : sg_eprd_tb_si.si553001_trt_cross_reference
 -- Target Parquet : data/inputs/sg_eprd_tb_si/si553001_trt_cross_reference.parquet
 -- UAT Cohort     : 200 Entities (inline from UAT_listings.csv, no temp tables)
--- Snapshot Date  : 2026-07-31 | 12m: 2025-08-01..2026-07-31 | 24m: 2024-08-01..2026-07-31
+-- Snapshot Date  : 2026-07-31 | 12m: 2025-08-01..2026-07-31
 -- =============================================================================
 -- Note: Includes both the 200 UAT UCIFs (for eSTR CTE) and matched BR2 counterparty
 --       UCIFs/GCIFs (for PKG_ENT_YR_REV_CNTPTY_TXN_SUM).

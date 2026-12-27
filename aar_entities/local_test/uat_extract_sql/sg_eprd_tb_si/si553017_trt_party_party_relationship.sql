@@ -2,9 +2,9 @@
 -- Source Table   : sg_eprd_tb_si.si553017_trt_party_party_relationship
 -- Target Parquet : data/inputs/sg_eprd_tb_si/si553017_trt_party_party_relationship.parquet
 -- UAT Cohort     : 200 Entities (inline from UAT_listings.csv, no temp tables)
--- Snapshot Date  : 2026-07-31 | 12m: 2025-08-01..2026-07-31 | 24m: 2024-08-01..2026-07-31
+-- Snapshot Date  : 2026-07-31 | 12m: 2025-08-01..2026-07-31
 -- =============================================================================
--- Note: Do NOT filter v_relation_type_cd — downstream SQL checks EXDR and
+-- Note: Do NOT filter v_relation_type_cd â€” downstream SQL checks EXDR and
 --       COLLECT_SET(v_relation_type_cd) across all positions ('AUSG','EXDR','UBOS').
 SELECT
     r.v_prim_pty_ucif_id,

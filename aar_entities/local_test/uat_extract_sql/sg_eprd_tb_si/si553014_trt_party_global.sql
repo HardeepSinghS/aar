@@ -2,7 +2,7 @@
 -- Source Table   : sg_eprd_tb_si.si553014_trt_party_global
 -- Target Parquet : data/inputs/sg_eprd_tb_si/si553014_trt_party_global.parquet
 -- UAT Cohort     : 200 Entities (inline from UAT_listings.csv, no temp tables)
--- Snapshot Date  : 2026-07-31 | 12m: 2025-08-01..2026-07-31 | 24m: 2024-08-01..2026-07-31
+-- Snapshot Date  : 2026-07-31 | 12m: 2025-08-01..2026-07-31
 -- =============================================================================
 SELECT
     pg.v_ucif_id,
