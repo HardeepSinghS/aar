@@ -10,9 +10,13 @@ SELECT
     t.expiry_date,
     t.update_date,
     t.status,
-    t.nature_of_business
+    t.nature_of_business,
+    t.year,
+    t.month,
+    t.day
 FROM my_eprd_tb_si.si943010_cddc_info_business t
-WHERE LPAD(CAST(t.v_ucif_id AS STRING), 16, '0') IN (
+WHERE CONCAT_WS('-', t.year, LPAD(t.month, 2, '0'), LPAD(t.day, 2, '0')) <= '2026-07-31'
+  AND LPAD(CAST(t.v_ucif_id AS STRING), 16, '0') IN (
         '0000000001426427', '0000000001448669', '0000000001565142', '0000000003381711', '0000000004117867',
         '0000000004551034', '0000000004917470', '0000000005178731', '0000000005207680', '0000000005658176',
         '0000000006548584', '0000000007088584', '0000000007866706', '0000000007885279', '0000000008897323',

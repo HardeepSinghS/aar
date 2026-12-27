@@ -397,8 +397,8 @@ WHERE w.year = '2026' AND w.month = '07' AND w.day = '31'
 
 -- =============================================================================
 -- GROUP D: EXPERIAN PRODUCTION TABLES (5 tables, my_eprd_tb_si)
--- Note: PySpark SQL reads these without a partition filter. If partitioned in
---       your Hive environment, add your latest partition filter here.
+-- Partitioned by year/month/day; PySpark deduplicates per UCIF to the latest
+-- partition <= business_date (2026-07-31), so retain year, month, day columns.
 -- =============================================================================
 
 -- [13/28] my_eprd_tb_si.si943006_cddc_info_company
@@ -408,10 +408,14 @@ SELECT
     t.date_incorporated,
     t.update_date,
     t.status,
-    t.nature_of_business
+    t.nature_of_business,
+    t.year,
+    t.month,
+    t.day
 FROM my_eprd_tb_si.si943006_cddc_info_company t
 INNER JOIN uat_cohort u
-    ON LPAD(CAST(t.v_ucif_id AS STRING), 16, '0') = u.ucif_pad;
+    ON LPAD(CAST(t.v_ucif_id AS STRING), 16, '0') = u.ucif_pad
+WHERE CONCAT_WS('-', t.year, LPAD(t.month, 2, '0'), LPAD(t.day, 2, '0')) <= '2026-07-31';
 
 -- [14/28] my_eprd_tb_si.si943007_cddc_officer_company
 -- Target Parquet : data/inputs/my_eprd_tb_si/si943007_cddc_officer_company.parquet
@@ -420,10 +424,14 @@ SELECT
     t.officer_position,
     t.officer_name,
     t.officer_nric,
-    t.officer_old_ic
+    t.officer_old_ic,
+    t.year,
+    t.month,
+    t.day
 FROM my_eprd_tb_si.si943007_cddc_officer_company t
 INNER JOIN uat_cohort u
-    ON LPAD(CAST(t.v_ucif_id AS STRING), 16, '0') = u.ucif_pad;
+    ON LPAD(CAST(t.v_ucif_id AS STRING), 16, '0') = u.ucif_pad
+WHERE CONCAT_WS('-', t.year, LPAD(t.month, 2, '0'), LPAD(t.day, 2, '0')) <= '2026-07-31';
 
 -- [15/28] my_eprd_tb_si.si943008_cddc_shareholder_company
 -- Target Parquet : data/inputs/my_eprd_tb_si/si943008_cddc_shareholder_company.parquet
@@ -432,10 +440,14 @@ SELECT
     t.shareholder_name,
     t.shareholder_nric,
     t.shareholder_old_ic,
-    t.perc_of_shares
+    t.perc_of_shares,
+    t.year,
+    t.month,
+    t.day
 FROM my_eprd_tb_si.si943008_cddc_shareholder_company t
 INNER JOIN uat_cohort u
-    ON LPAD(CAST(t.v_ucif_id AS STRING), 16, '0') = u.ucif_pad;
+    ON LPAD(CAST(t.v_ucif_id AS STRING), 16, '0') = u.ucif_pad
+WHERE CONCAT_WS('-', t.year, LPAD(t.month, 2, '0'), LPAD(t.day, 2, '0')) <= '2026-07-31';
 
 -- [16/28] my_eprd_tb_si.si943009_cddc_financial_company
 -- Target Parquet : data/inputs/my_eprd_tb_si/si943009_cddc_financial_company.parquet
@@ -443,11 +455,15 @@ SELECT
     t.v_ucif_id,
     t.financial_year_end,
     t.revenue,
-    t.paidup_capital
+    t.paidup_capital,
+    t.year,
+    t.month,
+    t.day
 FROM my_eprd_tb_si.si943009_cddc_financial_company t
 INNER JOIN uat_cohort u
     ON LPAD(CAST(t.v_ucif_id AS STRING), 16, '0') = u.ucif_pad
-WHERE t.financial_year_end IS NOT NULL;
+WHERE t.financial_year_end IS NOT NULL
+  AND CONCAT_WS('-', t.year, LPAD(t.month, 2, '0'), LPAD(t.day, 2, '0')) <= '2026-07-31';
 
 -- [17/28] my_eprd_tb_si.si943010_cddc_info_business
 -- Target Parquet : data/inputs/my_eprd_tb_si/si943010_cddc_info_business.parquet
@@ -457,10 +473,14 @@ SELECT
     t.expiry_date,
     t.update_date,
     t.status,
-    t.nature_of_business
+    t.nature_of_business,
+    t.year,
+    t.month,
+    t.day
 FROM my_eprd_tb_si.si943010_cddc_info_business t
 INNER JOIN uat_cohort u
-    ON LPAD(CAST(t.v_ucif_id AS STRING), 16, '0') = u.ucif_pad;
+    ON LPAD(CAST(t.v_ucif_id AS STRING), 16, '0') = u.ucif_pad
+WHERE CONCAT_WS('-', t.year, LPAD(t.month, 2, '0'), LPAD(t.day, 2, '0')) <= '2026-07-31';
 
 
 -- =============================================================================

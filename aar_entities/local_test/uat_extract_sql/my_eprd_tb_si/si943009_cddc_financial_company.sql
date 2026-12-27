@@ -8,9 +8,13 @@ SELECT
     t.v_ucif_id,
     t.financial_year_end,
     t.revenue,
-    t.paidup_capital
+    t.paidup_capital,
+    t.year,
+    t.month,
+    t.day
 FROM my_eprd_tb_si.si943009_cddc_financial_company t
 WHERE t.financial_year_end IS NOT NULL
+  AND CONCAT_WS('-', t.year, LPAD(t.month, 2, '0'), LPAD(t.day, 2, '0')) <= '2026-07-31'
   AND LPAD(CAST(t.v_ucif_id AS STRING), 16, '0') IN (
         '0000000001426427', '0000000001448669', '0000000001565142', '0000000003381711', '0000000004117867',
         '0000000004551034', '0000000004917470', '0000000005178731', '0000000005207680', '0000000005658176',

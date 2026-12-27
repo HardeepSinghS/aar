@@ -24,45 +24,128 @@ WITH experian_info AS (
     FROM
     (
         SELECT
-            LPAD(CAST(v_ucif_id AS STRING), 16, '0') AS ucif_str,
-            date_incorporated AS incorp_dt,
+            ucif_str,
+            incorp_dt,
             CAST(NULL AS DATE) AS expiry_dt,
-            update_date AS update_dt,
+            update_dt,
             status,
             nature_of_business
-        FROM getObjectName("L","si943006_cddc_info_company","BDC_Hive.my_eprd_tb_si","D","HIVE")
+        FROM
+        (
+            SELECT
+                LPAD(CAST(v_ucif_id AS STRING), 16, '0') AS ucif_str,
+                date_incorporated AS incorp_dt,
+                update_date AS update_dt,
+                status,
+                nature_of_business,
+                ROW_NUMBER() OVER (
+                    PARTITION BY LPAD(CAST(v_ucif_id AS STRING), 16, '0')
+                    ORDER BY year DESC, LPAD(month, 2, '0') DESC, LPAD(day, 2, '0') DESC
+                ) AS rnk
+            FROM getObjectName("L","si943006_cddc_info_company","BDC_Hive.my_eprd_tb_si","D","HIVE")
+            WHERE CONCAT_WS('-', year, LPAD(month, 2, '0'), LPAD(day, 2, '0')) <= '{REDW_3B.VAR_HDFS_Business_Date_STD}'
+        ) company_info
+        WHERE rnk = 1
 
         UNION ALL
 
         SELECT
-            LPAD(CAST(v_ucif_id AS STRING), 16, '0') AS ucif_str,
-            registration_date AS incorp_dt,
-            expiry_date AS expiry_dt,
-            update_date AS update_dt,
+            ucif_str,
+            incorp_dt,
+            expiry_dt,
+            update_dt,
             status,
             nature_of_business
-        FROM getObjectName("L","si943010_cddc_info_business","BDC_Hive.my_eprd_tb_si","D","HIVE")
+        FROM
+        (
+            SELECT
+                LPAD(CAST(v_ucif_id AS STRING), 16, '0') AS ucif_str,
+                registration_date AS incorp_dt,
+                expiry_date AS expiry_dt,
+                update_date AS update_dt,
+                status,
+                nature_of_business,
+                ROW_NUMBER() OVER (
+                    PARTITION BY LPAD(CAST(v_ucif_id AS STRING), 16, '0')
+                    ORDER BY year DESC, LPAD(month, 2, '0') DESC, LPAD(day, 2, '0') DESC
+                ) AS rnk
+            FROM getObjectName("L","si943010_cddc_info_business","BDC_Hive.my_eprd_tb_si","D","HIVE")
+            WHERE CONCAT_WS('-', year, LPAD(month, 2, '0'), LPAD(day, 2, '0')) <= '{REDW_3B.VAR_HDFS_Business_Date_STD}'
+        ) business_info
+        WHERE rnk = 1
     ) base_table
     LEFT JOIN
     (
         SELECT
-            LPAD(CAST(v_ucif_id AS STRING), 16, '0') AS ucif_str,
+            ucif_str,
             COUNT(*) AS n_directors,
             CASE WHEN COUNT(*) = 1 THEN MAX(officer_name) END AS sole_director_name,
-            CASE WHEN COUNT(*) = 1 THEN MAX(COALESCE(NULLIF(TRIM(officer_nric), ''), officer_old_ic)) END AS sole_director_id
-        FROM getObjectName("L","si943007_cddc_officer_company","BDC_Hive.my_eprd_tb_si","D","HIVE")
-        WHERE UPPER(TRIM(officer_position)) = 'DIRECTOR'
-        GROUP BY LPAD(CAST(v_ucif_id AS STRING), 16, '0')
+            CASE WHEN COUNT(*) = 1 THEN MAX(officer_id) END AS sole_director_id
+        FROM
+        (
+            SELECT
+                ucif_str,
+                officer_name,
+                officer_id,
+                ROW_NUMBER() OVER (
+                    PARTITION BY ucif_str, COALESCE(officer_id, officer_name)
+                    ORDER BY officer_name
+                ) AS officer_rnk
+            FROM
+            (
+                SELECT
+                    LPAD(CAST(v_ucif_id AS STRING), 16, '0') AS ucif_str,
+                    officer_name,
+                    COALESCE(NULLIF(TRIM(officer_nric), ''), officer_old_ic) AS officer_id,
+                    DENSE_RANK() OVER (
+                        PARTITION BY LPAD(CAST(v_ucif_id AS STRING), 16, '0')
+                        ORDER BY year DESC, LPAD(month, 2, '0') DESC, LPAD(day, 2, '0') DESC
+                    ) AS part_rnk
+                FROM getObjectName("L","si943007_cddc_officer_company","BDC_Hive.my_eprd_tb_si","D","HIVE")
+                WHERE UPPER(TRIM(officer_position)) = 'DIRECTOR'
+                  AND CONCAT_WS('-', year, LPAD(month, 2, '0'), LPAD(day, 2, '0')) <= '{REDW_3B.VAR_HDFS_Business_Date_STD}'
+            ) b_latest_part
+            WHERE part_rnk = 1
+        ) b_dedup
+        WHERE officer_rnk = 1
+        GROUP BY ucif_str
     ) b
         ON base_table.ucif_str = b.ucif_str
     LEFT JOIN
     (
         SELECT
-            LPAD(CAST(v_ucif_id AS STRING), 16, '0') AS ucif_str,
-            shareholder_name AS director_shareholder_name,
-            COALESCE(NULLIF(TRIM(shareholder_nric), ''), shareholder_old_ic) AS shareholder_id,
-            perc_of_shares AS shareholder_shares_perc
-        FROM getObjectName("L","si943008_cddc_shareholder_company","BDC_Hive.my_eprd_tb_si","D","HIVE")
+            ucif_str,
+            director_shareholder_name,
+            shareholder_id,
+            shareholder_shares_perc
+        FROM
+        (
+            SELECT
+                ucif_str,
+                director_shareholder_name,
+                shareholder_id,
+                shareholder_shares_perc,
+                ROW_NUMBER() OVER (
+                    PARTITION BY ucif_str, COALESCE(shareholder_id, director_shareholder_name)
+                    ORDER BY shareholder_shares_perc DESC
+                ) AS sh_rnk
+            FROM
+            (
+                SELECT
+                    LPAD(CAST(v_ucif_id AS STRING), 16, '0') AS ucif_str,
+                    shareholder_name AS director_shareholder_name,
+                    COALESCE(NULLIF(TRIM(shareholder_nric), ''), shareholder_old_ic) AS shareholder_id,
+                    perc_of_shares AS shareholder_shares_perc,
+                    DENSE_RANK() OVER (
+                        PARTITION BY LPAD(CAST(v_ucif_id AS STRING), 16, '0')
+                        ORDER BY year DESC, LPAD(month, 2, '0') DESC, LPAD(day, 2, '0') DESC
+                    ) AS part_rnk
+                FROM getObjectName("L","si943008_cddc_shareholder_company","BDC_Hive.my_eprd_tb_si","D","HIVE")
+                WHERE CONCAT_WS('-', year, LPAD(month, 2, '0'), LPAD(day, 2, '0')) <= '{REDW_3B.VAR_HDFS_Business_Date_STD}'
+            ) c_latest_part
+            WHERE part_rnk = 1
+        ) c_dedup
+        WHERE sh_rnk = 1
     ) c
         ON b.ucif_str = c.ucif_str
        AND b.sole_director_id = c.shareholder_id
@@ -82,10 +165,11 @@ WITH experian_info AS (
                 paidup_capital,
                 ROW_NUMBER() OVER (
                     PARTITION BY LPAD(CAST(v_ucif_id AS STRING), 16, '0')
-                    ORDER BY financial_year_end DESC
+                    ORDER BY financial_year_end DESC, year DESC, LPAD(month, 2, '0') DESC, LPAD(day, 2, '0') DESC
                 ) AS rnk
             FROM getObjectName("L","si943009_cddc_financial_company","BDC_Hive.my_eprd_tb_si","D","HIVE")
             WHERE financial_year_end IS NOT NULL
+              AND CONCAT_WS('-', year, LPAD(month, 2, '0'), LPAD(day, 2, '0')) <= '{REDW_3B.VAR_HDFS_Business_Date_STD}'
         ) d1
         WHERE rnk = 1
     ) d
