@@ -1,0 +1,36 @@
+{
+    "name":  "compute_ENT_MO_SUSPC_LN_HP_ASES",
+    "zone":  "MO_SUSPC_LN_HP_ASES",
+    "execution_order_in_zone":  1,
+    "global_dag_level":  7,
+    "type":  "hive",
+    "engine":  "HIVESERVER2",
+    "inputs":  [
+                   "mo_acct_bal_transit",
+                   "mo_acct_lmt_transit",
+                   "CUST_ACCT_REL_DLY_SNAP",
+                   "mo_acct_bal_hive",
+                   "mo_acct_lmt_hive",
+                   "cdd_mo_acct_bal"
+               ],
+    "outputs":  [
+                    "ENT_MO_SUSPC_LN_HP_ASES"
+                ],
+    "upstream_recipes":  [
+                             "compute_CUST_ACCT_REL_DLY_SNAP",
+                             "compute_mo_acct_bal_hive",
+                             "compute_mo_acct_lmt_hive"
+                         ],
+    "downstream_recipes":  [
+                               "compute_ENT_ACCT_RISK_PRFL"
+                           ],
+    "variables_referenced":  [
+                                 "cdd_mo_bal_latest_partition",
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year"
+                             ],
+    "code_file":  "01_compute_ENT_MO_SUSPC_LN_HP_ASES.sql",
+    "original_config_file":  "aar_entities/production/recipes/compute_ENT_MO_SUSPC_LN_HP_ASES.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_ENT_MO_SUSPC_LN_HP_ASES.hive"
+}

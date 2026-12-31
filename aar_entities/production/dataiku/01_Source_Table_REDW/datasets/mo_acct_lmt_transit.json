@@ -1,0 +1,112 @@
+{
+    "name":  "mo_acct_lmt_transit",
+    "zone":  "Source Table - REDW",
+    "original_file":  "aar_entities/production/datasets/mo_acct_lmt_transit.json",
+    "type":  "hiveserver2",
+    "managed":  false,
+    "format":  null,
+    "connection":  "@virtual(hive-jdbc):my_eprd_td_hdp_transit",
+    "database":  "my_eprd_td_hdp_transit",
+    "table":  "mo_acct_lmt",
+    "path":  null,
+    "mode":  "table",
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "cal_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "acct_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "cury_cd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "shr_lmt_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prod_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "prmry_cust_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "busn_segmt_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ln_of_bus_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cr_lmt_appr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "cr_lmt_appr_globl_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "cr_lmt_drwg_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "cr_lmt_drwg_globl_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "cr_lmt_utilised_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "cr_lmt_utilised_globl_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "start_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "end_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "start_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "end_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "record_deleted_flag",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ctl_id",
+                       "type":  "smallint"
+                   },
+                   {
+                       "name":  "process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "update_process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "update_process_id",
+                       "type":  "int"
+                   }
+               ]
+}

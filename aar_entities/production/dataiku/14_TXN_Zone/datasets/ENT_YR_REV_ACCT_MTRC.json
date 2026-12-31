@@ -1,0 +1,119 @@
+{
+    "name":  "ENT_YR_REV_ACCT_MTRC",
+    "zone":  "TXN Zone",
+    "original_file":  "aar_entities/production/datasets/ENT_YR_REV_ACCT_MTRC.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_ENT_YR_REV_ACCT_MTRC",
+    "path":  "/${projectKey}/ENT_YR_REV_ACCT_MTRC",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/year=%{year}/month=%{month}/day=%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "cal_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gcif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wrkf_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_num",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "idstry_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "legal_strc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "org_size",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tot_yrly_cr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "tot_yrly_dr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "tot_yrly_cr_cnt",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "tot_yrly_dr_cnt",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "max_mo_cr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "max_mo_dr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "yrly_bank_init_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "yrly_non_bank_init_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "fl_1_yrly_clean_cr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "fl_5_yrly_frgn_cr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "fl_6_yrly_cr_thrsh",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_6_yrly_cr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "fl_6_yrly_dr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "fl_6_yrly_cr_dr_ratio",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "fl_7_yrly_cr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "fl_10_yrly_cash_wdrw_cnt",
+                       "type":  "bigint"
+                   }
+               ]
+}

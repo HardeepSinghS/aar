@@ -1,0 +1,26 @@
+{
+    "name":  "compute_CDDC_OWNER_BUSINESS",
+    "zone":  "EXPERIAN_INFO",
+    "execution_order_in_zone":  6,
+    "global_dag_level":  0,
+    "type":  "sync",
+    "engine":  null,
+    "inputs":  [
+                   "CDDC_OWNER_BUSINESS_20261028"
+               ],
+    "outputs":  [
+                    "CDDC_OWNER_BUSINESS"
+                ],
+    "upstream_recipes":  [
+
+                         ],
+    "downstream_recipes":  [
+                               "compute_experian_info"
+                           ],
+    "variables_referenced":  [
+
+                             ],
+    "code_file":  "06_compute_CDDC_OWNER_BUSINESS.sync",
+    "original_config_file":  "aar_entities/production/recipes/compute_CDDC_OWNER_BUSINESS.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_CDDC_OWNER_BUSINESS.sync"
+}

@@ -1,0 +1,84 @@
+{
+    "name":  "si943001_ref_fcc_bank_origin_txn_code",
+    "zone":  "Unassigned to a zone",
+    "original_file":  "aar_entities/production/datasets/si943001_ref_fcc_bank_origin_txn_code.json",
+    "type":  "hiveserver2",
+    "managed":  false,
+    "format":  null,
+    "connection":  "@virtual(hive-jdbc):my_eprd_tb_si",
+    "database":  "my_eprd_tb_si",
+    "table":  "si943001_ref_fcc_bank_origin_txn_code",
+    "path":  null,
+    "mode":  "table",
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "prod_chnl",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tran_cd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tran_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_party_class",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ctl_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "file_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "record_deleted_flag",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "start_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "end_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "end_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "update_process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "update_process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "year",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "month",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "day",
+                       "type":  "string"
+                   }
+               ]
+}

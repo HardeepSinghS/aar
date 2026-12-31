@@ -1,0 +1,43 @@
+{
+    "name":  "eSTR_tagging_copy",
+    "zone":  "ESTR MANUAL TMP",
+    "original_file":  "aar_entities/production/datasets/eSTR_tagging_copy.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_eSTR_tagging_copy",
+    "path":  "/${projectKey}/eSTR_tagging_copy",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/%{year}/%{month}/%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "WORKFLOWID",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "GCIF",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "UCIF",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "RAISE_ESTR",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "DATE_1",
+                       "type":  "string"
+                   }
+               ]
+}

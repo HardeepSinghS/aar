@@ -1,0 +1,48 @@
+{
+    "zone_folder":  "11_ENT_DV_TXN_DTL",
+    "zone_name":  "ENT_DV_TXN_DTL",
+    "category":  "Core Pipeline (CASA Transactions)",
+    "original_zone_file":  "aar_entities/production/zones/xgaIzr5.json",
+    "dag_level_range":  "L7",
+    "upstream_zones":  [
+                           "09_CUST_ACCT_REL_DLY_SNAP"
+                       ],
+    "downstream_zones":  [
+
+                         ],
+    "variables_referenced":  [
+                                 "fcc_txn_end_month",
+                                 "fcc_txn_end_year",
+                                 "fcc_txn_start_month",
+                                 "fcc_txn_start_year",
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year"
+                             ],
+    "recipe_count":  1,
+    "dataset_count":  1,
+    "recipes":  [
+                    {
+                        "order":  1,
+                        "global_dag_level":  7,
+                        "name":  "compute_ENT_DV_TXN_DTL_NEW",
+                        "type":  "hive",
+                        "code_file":  "01_compute_ENT_DV_TXN_DTL_NEW.sql",
+                        "config_file":  "01_compute_ENT_DV_TXN_DTL_NEW.json",
+                        "inputs":  [
+                                       "si100001_cbs_medtl",
+                                       "si106006_svg_safjrn",
+                                       "tran_ref_core",
+                                       "si943004_ref_fcc_sensitive_kw",
+                                       "si943001_ref_fcc_bank_origin_txn_code",
+                                       "CUST_ACCT_REL_DLY_SNAP"
+                                   ],
+                        "outputs":  [
+                                        "ENT_DV_TXN_DTL_NEW"
+                                    ]
+                    }
+                ],
+    "datasets":  [
+                     "ENT_DV_TXN_DTL_NEW.json"
+                 ]
+}

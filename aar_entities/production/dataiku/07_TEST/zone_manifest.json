@@ -1,0 +1,37 @@
+{
+    "zone_folder":  "07_TEST",
+    "zone_name":  "TEST",
+    "category":  "Control Staging",
+    "original_zone_file":  "aar_entities/production/zones/ydSCrs9.json",
+    "dag_level_range":  "L0",
+    "upstream_zones":  [
+
+                       ],
+    "downstream_zones":  [
+                             "08_CUST_PRFL_DLY_SNAP"
+                         ],
+    "variables_referenced":  [
+
+                             ],
+    "recipe_count":  1,
+    "dataset_count":  1,
+    "recipes":  [
+                    {
+                        "order":  1,
+                        "global_dag_level":  0,
+                        "name":  "compute_BUSINESS_DATE_CONTROL_HIVE2",
+                        "type":  "sync",
+                        "code_file":  "01_compute_BUSINESS_DATE_CONTROL_HIVE2.sync",
+                        "config_file":  "01_compute_BUSINESS_DATE_CONTROL_HIVE2.json",
+                        "inputs":  [
+                                       "BUSINESS_DATE_CONTROL"
+                                   ],
+                        "outputs":  [
+                                        "BUSINESS_DATE_CONTROL_HIVE"
+                                    ]
+                    }
+                ],
+    "datasets":  [
+                     "BUSINESS_DATE_CONTROL_HIVE.json"
+                 ]
+}

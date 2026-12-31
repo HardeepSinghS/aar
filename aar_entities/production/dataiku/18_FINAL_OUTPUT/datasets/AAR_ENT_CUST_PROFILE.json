@@ -1,0 +1,71 @@
+{
+    "name":  "AAR_ENT_CUST_PROFILE",
+    "zone":  "FINAL_OUTPUT",
+    "original_file":  "aar_entities/production/datasets/AAR_ENT_CUST_PROFILE.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_AAR_ENT_CUST_PROFILE",
+    "path":  "/${projectKey}/AAR_ENT_CUST_PROFILE",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/%{year}/%{month}/%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "wrkf_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gcif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "nm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "inc_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "legal_strc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "idstry_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ast",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "paidup_cap",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "nob",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rview_prd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tot_yrly_cr_amt",
+                       "type":  "string"
+                   }
+               ]
+}

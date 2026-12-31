@@ -1,0 +1,30 @@
+{
+    "name":  "compute_AneValXv",
+    "zone":  "Output folder",
+    "execution_order_in_zone":  1,
+    "global_dag_level":  16,
+    "type":  "python",
+    "engine":  null,
+    "inputs":  [
+                   "AAR_CUST_REVIEW_SUMMARY",
+                   "AAR_ENT_CUST_PROFILE",
+                   "ENT_MO_ACCT_ACTV_SUM"
+               ],
+    "outputs":  [
+                    "AneValXv"
+                ],
+    "upstream_recipes":  [
+                             "compute_AAR_CUST_REVIEW_SUMMARY",
+                             "compute_AAR_ENT_CUST_PROFILE",
+                             "compute_ENT_MO_ACCT_ACTV_SUM"
+                         ],
+    "downstream_recipes":  [
+
+                           ],
+    "variables_referenced":  [
+
+                             ],
+    "code_file":  "01_compute_AneValXv.py",
+    "original_config_file":  "aar_entities/production/recipes/compute_AneValXv.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_AneValXv.py"
+}

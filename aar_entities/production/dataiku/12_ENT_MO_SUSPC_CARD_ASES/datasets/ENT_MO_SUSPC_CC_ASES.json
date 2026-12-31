@@ -1,0 +1,71 @@
+{
+    "name":  "ENT_MO_SUSPC_CC_ASES",
+    "zone":  "ENT_MO_SUSPC_CARD_ASES",
+    "original_file":  "aar_entities/production/datasets/ENT_MO_SUSPC_CC_ASES.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_ENT_MO_SUSPC_CC_ASES",
+    "path":  "/${projectKey}/ENT_MO_SUSPC_CC_ASES",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/%{year}/%{month}/%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "cal_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gcif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wrkf_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_num",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rview_mo",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "cr_lmt_amt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cc_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "charge_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_oos_suspc_cc_mo_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_oos_suspc_charge_mo_ind",
+                       "type":  "int"
+                   }
+               ]
+}

@@ -1,0 +1,415 @@
+{
+    "name":  "ENT_ACCT_RISK_PRFL",
+    "zone":  "ENT_ACCT_RISK_PRFL",
+    "original_file":  "aar_entities/production/datasets/ENT_ACCT_RISK_PRFL.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_ENT_ACCT_RISK_PRFL",
+    "path":  "/${projectKey}/ENT_ACCT_RISK_PRFL",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/year=%{year}/month=%{month}/day=%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "cal_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gcif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wrkf_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rview_prd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_num",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prod_level4_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prod_level5_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prod_hldng_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "txn_strt_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "txn_end_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "curr_bal_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "tot_yrly_cr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "max_mo_cr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "max_mo_dr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "acct_txn_cnt",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "ast",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "nm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "legal_strc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "idstry_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "org_size",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "paidup_cap",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "inc_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_opnd_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "acct_age_days",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_1_clean_cr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "fl_1_clean_cr_ast_ratio",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "fl_2_suspc_cntpty_list",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "fl_2_suspc_cntpty_dr_cnt_list",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "fl_2_suspc_cntpty_dr_amt_list",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "fl_2_suspc_cntpty_cr_cnt_list",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "fl_2_suspc_cntpty_cr_amt_list",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "fl_2_suspc_cntpty_final_al_list",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "fl_2_suspc_cntpty_mule_mlex_info_source_list",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "fl_2_suspc_cntpty_mule_mlex_resolution_list",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "fl_3_sml_gmbl_cr_cnt",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "fl_3_gmbl_kw_list",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "fl_5_fgn_cr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "fl_5_frgn_cr_thrsh",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "br6_dly_clean_cr_thrsh",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_6_yrly_cr_thrsh",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_6_yrly_clean_cr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "fl_6_yrly_clean_dr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "fl_6_yrly_dr_cr_ratio",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "fl_6_yrly_passthrough_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_6_anl_adb",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "fl_6_n_days_hit",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "fl_6_t10_hit_days_list",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "fl_6_t10_hit_clean_cr_list",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "fl_6_t10_hit_clean_dr_list",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "fl_6_t10_hit_dr_cr_ratio_list",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "fl_7_yrly_clean_cr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "fl_7_yrly_dr_amt",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "fl_7_days_incorporated",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_7_sngl_cp_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "fl_8_new_inc_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_8_new_acct_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_8_new_acct_30d_end_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "fl_8_30d_clean_cr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "fl_9_hit_cash_dep_amt_list",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "fl_9_hit_months_list",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "fl_9_mo_cash_dep_thrsh",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_10_n_days_hit",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "fl_10_t10_hit_days_list",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "fl_10_t10_hit_clean_cr_list",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "fl_10_t10_hit_clean_dr_list",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "fl_10_t10_hit_dr_cr_ratio_list",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "fl_10_cash_wdrw_cnt",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "fl_oos_ln_bal_cr_lmt_reduc_pct",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "fl_oos_ln_cr_lmt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "fl_busn_rule_acct_1_yes",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_busn_rule_acct_1_no",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_busn_rule_acct_2_yes",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_busn_rule_acct_2_no",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_busn_rule_acct_3_yes",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_busn_rule_acct_3_no",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_busn_rule_acct_5_profit_yes",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_busn_rule_acct_5_nonprofit_yes",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_busn_rule_acct_5_no",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_busn_rule_acct_6_yes",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_busn_rule_acct_6_no",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_busn_rule_acct_7_yes",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_busn_rule_acct_7_no",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_busn_rule_acct_8_yes",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_busn_rule_acct_8_no",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_busn_rule_acct_9_yes",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_busn_rule_acct_9_no",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_busn_rule_acct_10_yes",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_busn_rule_acct_10_no",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_oos_suspc_fd_yes",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_oos_suspc_ln_hp_yes",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_oos_suspc_ln_hp_no",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_oos_suspc_cc_yes",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_oos_suspc_cc_no",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_whitelst_1_no_txn_acct",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_whitelst_2_min_txn_acct",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_whitelst_3_bank_init_txn_acct",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fl_final_whitelist_acct",
+                       "type":  "int"
+                   }
+               ]
+}

@@ -1,0 +1,112 @@
+{
+    "name":  "si943008_cddc_shareholder_company",
+    "zone":  "Source Table - REDW",
+    "original_file":  "aar_entities/production/datasets/si943008_cddc_shareholder_company.json",
+    "type":  "hiveserver2",
+    "managed":  false,
+    "format":  null,
+    "connection":  "@virtual(hive-jdbc):my_eprd_tb_si",
+    "database":  "my_eprd_tb_si",
+    "table":  "si943008_cddc_shareholder_company",
+    "path":  null,
+    "mode":  "table",
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "v_ucif_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "registration_no",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "new_reg_no",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "shareholder_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "shareholder_nric",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "shareholder_old_ic",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "shareholder_id_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "no_of_share",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "perc_of_shares",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "shareholder_address",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "update_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "ctl_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "file_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "record_deleted_flag",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "start_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "end_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "end_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "update_process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "update_process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "year",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "month",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "day",
+                       "type":  "string"
+                   }
+               ]
+}

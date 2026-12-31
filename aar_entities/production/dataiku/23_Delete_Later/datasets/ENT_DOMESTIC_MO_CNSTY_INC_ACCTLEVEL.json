@@ -1,0 +1,35 @@
+{
+    "name":  "ENT_DOMESTIC_MO_CNSTY_INC_ACCTLEVEL",
+    "zone":  "Delete Later",
+    "original_file":  "aar_entities/production/datasets/ENT_DOMESTIC_MO_CNSTY_INC_ACCTLEVEL.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_domestic_monthly_consistent_ind_acctlevel",
+    "path":  "/${projectKey}/domestic_monthly_consistent_ind_acctlevel",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/%{year}/%{month}/%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "acct_num",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gcif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "domestic_no_monthly_outlier_ind",
+                       "type":  "int"
+                   }
+               ]
+}

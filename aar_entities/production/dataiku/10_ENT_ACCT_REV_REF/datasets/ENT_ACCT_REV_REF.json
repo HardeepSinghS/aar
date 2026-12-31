@@ -1,0 +1,63 @@
+{
+    "name":  "ENT_ACCT_REV_REF",
+    "zone":  "ENT_ACCT_REV_REF",
+    "original_file":  "aar_entities/production/datasets/ENT_ACCT_REV_REF.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_ENT_ACCT_REV_REF",
+    "path":  "/${projectKey}/ENT_ACCT_REV_REF",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/year=%{year}/month=%{month}/day=%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "cal_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gcif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wrkf_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rview_prd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "acct_num",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rview_mo",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "txn_yr",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "txn_mo",
+                       "type":  "string"
+                   }
+               ]
+}

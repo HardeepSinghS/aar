@@ -1,0 +1,21 @@
+{
+    "pipeline_run_dt":  "2026-12-09",
+    "pipeline_run_year":  "2026",
+    "pipeline_run_month":  "12",
+    "pipeline_run_day":  "09",
+    "trt_party_table_day_key":  "2026-07-31",
+    "fcc_txn_start_year":  "2025",
+    "fcc_txn_start_month":  "08",
+    "fcc_txn_start_day":  "01",
+    "fcc_txn_start_date":  "2025-08-01",
+    "fcc_txn_end_year":  "2026",
+    "fcc_txn_end_month":  "07",
+    "fcc_txn_end_day":  "31",
+    "fcc_txn_end_date":  "2026-07-31",
+    "cdd_mo_bal_latest_partition":  "2026-07-31",
+    "p12m_fcc_txn_start_date":  "2024-08-01",
+    "p12m_fcc_txn_start_year":  "2024",
+    "p12m_fcc_txn_start_month":  "08",
+    "p12m_fcc_txn_start_day":  "01",
+    "p12m_fcc_txn_end_date":  "2025-07-31"
+}

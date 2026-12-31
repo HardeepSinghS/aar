@@ -1,0 +1,148 @@
+{
+    "name":  "prod_mo_snap",
+    "zone":  "Source Table - REDW",
+    "original_file":  "aar_entities/production/datasets/prod_mo_snap.json",
+    "type":  "hiveserver2",
+    "managed":  false,
+    "format":  null,
+    "connection":  "@virtual(hive-jdbc):my_eprd_td_hdp_transit",
+    "database":  "my_eprd_td_hdp_transit",
+    "table":  "prod_mo_snap",
+    "path":  null,
+    "mode":  "table",
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "me_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "prod_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "hiery_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prod_cd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prod_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prod_level8_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prod_cd_level8",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prod_level7_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prod_cd_level7",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prod_level6_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prod_cd_level6",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prod_level5_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prod_cd_level5",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prod_level4_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prod_cd_level4",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prod_level3_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prod_cd_level3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prod_level2_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prod_cd_level2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prod_level1_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prod_cd_level1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prod_level0_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prod_cd_level0",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "start_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "end_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "start_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "end_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "record_deleted_flag",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ctl_id",
+                       "type":  "smallint"
+                   },
+                   {
+                       "name":  "process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "update_process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "update_process_id",
+                       "type":  "int"
+                   }
+               ]
+}

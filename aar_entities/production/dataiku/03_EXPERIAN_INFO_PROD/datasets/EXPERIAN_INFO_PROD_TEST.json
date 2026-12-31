@@ -1,0 +1,76 @@
+{
+    "name":  "EXPERIAN_INFO_PROD_TEST",
+    "zone":  "EXPERIAN_INFO_PROD",
+    "original_file":  "aar_entities/production/datasets/EXPERIAN_INFO_PROD_TEST.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_EXPERIAN_INFO_PROD_TEST",
+    "path":  "/${projectKey}/EXPERIAN_INFO_PROD_TEST",
+    "mode":  null,
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "cal_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "incorp_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "expiry_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "update_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "status",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "nature_of_business",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "n_directors",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "sole_director_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "shareholder_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "shareholder_shares_perc",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "financial_year_end",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "revenue",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "paidup_capital",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "single_cp_ind",
+                       "type":  "int"
+                   }
+               ]
+}

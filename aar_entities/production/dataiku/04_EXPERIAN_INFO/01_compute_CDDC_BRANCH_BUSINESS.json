@@ -1,0 +1,26 @@
+{
+    "name":  "compute_CDDC_BRANCH_BUSINESS",
+    "zone":  "EXPERIAN_INFO",
+    "execution_order_in_zone":  1,
+    "global_dag_level":  0,
+    "type":  "sync",
+    "engine":  null,
+    "inputs":  [
+                   "CDDC_BRANCH_BUSINESS_20261028"
+               ],
+    "outputs":  [
+                    "CDDC_BRANCH_BUSINESS"
+                ],
+    "upstream_recipes":  [
+
+                         ],
+    "downstream_recipes":  [
+                               "compute_experian_info"
+                           ],
+    "variables_referenced":  [
+
+                             ],
+    "code_file":  "01_compute_CDDC_BRANCH_BUSINESS.sync",
+    "original_config_file":  "aar_entities/production/recipes/compute_CDDC_BRANCH_BUSINESS.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_CDDC_BRANCH_BUSINESS.sync"
+}

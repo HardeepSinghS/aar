@@ -1,0 +1,41 @@
+{
+    "name":  "compute_ENT_REMT_TXN_DTL",
+    "zone":  "Consistency Zone - KIV",
+    "execution_order_in_zone":  1,
+    "global_dag_level":  7,
+    "type":  "hive",
+    "engine":  "HIVESERVER2",
+    "inputs":  [
+                   "si115002_remt_fttext",
+                   "si115004_remt_iwttext",
+                   "country_list_hive",
+                   "CUST_ACCT_REL_DLY_SNAP",
+                   "CUST_PRFL_DLY_SNAP"
+               ],
+    "outputs":  [
+                    "ENT_REMT_TXN_DTL"
+                ],
+    "upstream_recipes":  [
+                             "compute_country_list_hive",
+                             "compute_CUST_ACCT_REL_DLY_SNAP",
+                             "compute_CUST_PRFL_DLY_SNAP"
+                         ],
+    "downstream_recipes":  [
+                               "compute_ENT_MO_DOM_TXN_SUM",
+                               "compute_ENT_MO_DOMESTIC_CA_TXN_SUM",
+                               "compute_ENT_MO_DOMESTIC_SA_TXN_SUM",
+                               "compute_ENT_REMT_CTRY_CNSTY",
+                               "compute_ENT_REMT_CTRY_DIST_CNSTY"
+                           ],
+    "variables_referenced":  [
+                                 "fcc_txn_end_date",
+                                 "p12m_fcc_txn_start_date",
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year",
+                                 "projectKey"
+                             ],
+    "code_file":  "01_compute_ENT_REMT_TXN_DTL.sql",
+    "original_config_file":  "aar_entities/production/recipes/compute_ENT_REMT_TXN_DTL.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_ENT_REMT_TXN_DTL.hive"
+}

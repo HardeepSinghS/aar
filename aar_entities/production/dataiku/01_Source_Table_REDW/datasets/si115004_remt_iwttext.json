@@ -1,0 +1,704 @@
+{
+    "name":  "si115004_remt_iwttext",
+    "zone":  "Source Table - REDW",
+    "original_file":  "aar_entities/production/datasets/si115004_remt_iwttext.json",
+    "type":  "hiveserver2",
+    "managed":  false,
+    "format":  null,
+    "connection":  "@virtual(hive-jdbc):my_eprd_vr_si",
+    "database":  "my_eprd_vr_si",
+    "table":  "si115004_remt_iwttext",
+    "path":  null,
+    "mode":  "table",
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "tran_ref_id",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "tran_src_cd_id",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "beneacc_key",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "src_beneacc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "payref",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "txns_code",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "msgtyp",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "paymode",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "exec_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "exec_time",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "pymtamt1myr",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "pymtamt2myr",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "rtrfi",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "crdesc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "drdesc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tag20",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tag21",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "odrcusname",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "odrcusacc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "odrcusadd1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "odrcusadd2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "odrcusadd3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "foreignamt1",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "foreignamt2",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "pymtccy",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "benename",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "beneadd1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "beneadd2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "beneadd3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "beneacc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "benenewic",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "beneoldic",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "benepassport",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "trackid",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "seqno",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "sender",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "sendername",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "benebkbic",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "benebkname",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "benebkadd1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "benebkadd2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "benebkadd3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "instrccy",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "instramt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "instrvdate",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "exrate1",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "exrate1quotemethod",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ratetype1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "treasuryref1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dealername1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "purposecode1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "pymtamt1",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "exrate2",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "exrate2quotemethod",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ratetype2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "treasuryref2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dealername2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "purposecode2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "pymtamt2",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "grossamt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "nettamt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "ccyratebase",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ccyratebase2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "usdrevalrate",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "fcarevalrate",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "sellratebase",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "instrrevalrate",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "instrbuyttrate",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "fcabuyttrate",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "buyratebase",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "chargemode",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "chargemodeind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "chargeccy",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "service",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "incomm",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "cablecost",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "actionind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dracct",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dracctname",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dramount",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "drrefno",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cracct",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cracctname",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cramount",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "crrefno",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "bcdetail",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "bcrfi1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "bcrfi2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "bcbenename",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "girocode",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "girocusttype",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rttrn",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rtben1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rtben2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rtben3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rtben4",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rtbyorder1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rtbyorder2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rtbyorder3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rtbyorder4",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rtpymtdt1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rtpymtdt2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rtpymtdt3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rtpymtdt4",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rtm2minfo1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rtm2minfo2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rtm2minfo3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rtm2minfo4",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "reminfo1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "reminfo2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "reminfo3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "reminfo4",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "sndr2rcvr1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "sndr2rcvr2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "sndr2rcvr3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "sndr2rcvr4",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "sndr2rcvr5",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "sndr2rcvr6",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "banker",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "bankertype",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "bankercode",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "bankermicrcode",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "hostrefno",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "applrefno",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "branch",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "source",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "owner",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "txntype",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "lastexecdate",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "interstatus",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "respcode",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "pymbranch",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dtcreated",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dtlastmtn",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "space",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "chargebearer",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "debtor_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "debtor_town",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "debtor_country",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "debtoragent_bic",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "debtoragent_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "instructingagent_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "creditor_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "creditor_townname",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "creditor_country",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ultimatedebtor_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ultimatedebtor_bic",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ultimatedebtor_country",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "purposecode",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "purposeproprietary",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "regreporting_country",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "regreporting_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "regreporting_info1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "regreporting_info2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "regreporting_info3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ultimatecreditorname",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ultimatecreditorbic",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ultimatecreditorcountry",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "filler",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ctl_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "file_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "record_deleted_flag",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "start_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "end_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "end_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "update_process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "update_process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "year",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "month",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "day",
+                       "type":  "string"
+                   }
+               ]
+}

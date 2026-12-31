@@ -1,0 +1,204 @@
+{
+    "name":  "acct_mo_snap",
+    "zone":  "Source Table - REDW",
+    "original_file":  "aar_entities/production/datasets/acct_mo_snap.json",
+    "type":  "hiveserver2",
+    "managed":  false,
+    "format":  null,
+    "connection":  "@virtual(hive-jdbc):my_eprd_td_hdp_transit",
+    "database":  "my_eprd_td_hdp_transit",
+    "table":  "acct_mo_snap",
+    "path":  null,
+    "mode":  "table",
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "me_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "acct_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "acct_sts",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prod_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "prmry_cust_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "acct_clsd_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "staff_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tnur",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "tnur_tm_per_cd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cur_grs_rt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "orig_cntc_grs_rt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "int_type_cd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "aa_aprvd_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "acct_clsd_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "acct_cury_cd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_num",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_opnd_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "acct_opng_brnch_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "acct_sub_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "busn_segmt_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ent_cd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "fincg_type_cd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ln_of_bus_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "maturity_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "mult_tier_rt_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "parnt_acct_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "rpsia_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prod_lob",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cms_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "sal_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jnt_acct_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "int_indx_cd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "lcs_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "finance_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "facility_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acrll_bss",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "start_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "end_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "start_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "end_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "record_deleted_flag",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ctl_id",
+                       "type":  "smallint"
+                   },
+                   {
+                       "name":  "process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "update_process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "update_process_id",
+                       "type":  "int"
+                   }
+               ]
+}

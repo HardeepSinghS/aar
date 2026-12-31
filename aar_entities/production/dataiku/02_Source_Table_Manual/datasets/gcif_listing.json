@@ -1,0 +1,55 @@
+{
+    "name":  "gcif_listing",
+    "zone":  "Source Table - Manual",
+    "original_file":  "aar_entities/production/datasets/gcif_listing.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_gcif_listing",
+    "path":  "/${projectKey}/gcif_listing",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/%{year}/%{month}/%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "V_UCIF_ID",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "V_CUST_CIF_ID",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "V_PARTY_CLASS",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "WORKFLOW_ID",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "V_WORKFLOW_TYPE",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "WORKFLOW_CREATE_DT",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "TRAN_START_DT",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "TRAN_END_DT",
+                       "type":  "string"
+                   }
+               ]
+}

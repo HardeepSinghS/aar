@@ -1,0 +1,142 @@
+{
+    "zone_folder":  "18_FINAL_OUTPUT",
+    "zone_name":  "FINAL_OUTPUT",
+    "category":  "Core Pipeline (Presentation \u0026 Comments)",
+    "original_zone_file":  "aar_entities/production/zones/groRnDr.json",
+    "dag_level_range":  "L9–L15",
+    "upstream_zones":  [
+                           "02_Source_Table_Manual",
+                           "08_CUST_PRFL_DLY_SNAP",
+                           "10_ENT_ACCT_REV_REF",
+                           "14_TXN_Zone",
+                           "16_ENT_ACCT_RISK_PRFL",
+                           "17_END_CUST_RISK_PRFL",
+                           "23_Delete_Later"
+                       ],
+    "downstream_zones":  [
+                             "19_Output_folder"
+                         ],
+    "variables_referenced":  [
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year"
+                             ],
+    "recipe_count":  7,
+    "dataset_count":  7,
+    "recipes":  [
+                    {
+                        "order":  1,
+                        "global_dag_level":  9,
+                        "name":  "compute_ENT_MO_ACCT_ACTV_SUM",
+                        "type":  "hive",
+                        "code_file":  "01_compute_ENT_MO_ACCT_ACTV_SUM.sql",
+                        "config_file":  "01_compute_ENT_MO_ACCT_ACTV_SUM.json",
+                        "inputs":  [
+                                       "ENT_DV_TXN_DTL",
+                                       "ENT_ACCT_REV_REF"
+                                   ],
+                        "outputs":  [
+                                        "ENT_MO_ACCT_ACTV_SUM"
+                                    ]
+                    },
+                    {
+                        "order":  2,
+                        "global_dag_level":  12,
+                        "name":  "compute_ENT_GENERATED_RULE",
+                        "type":  "hive",
+                        "code_file":  "02_compute_ENT_GENERATED_RULE.sql",
+                        "config_file":  "02_compute_ENT_GENERATED_RULE.json",
+                        "inputs":  [
+                                       "ENT_ACCT_RISK_PRFL",
+                                       "WRTUP_REF_COPY"
+                                   ],
+                        "outputs":  [
+                                        "ENT_GENERATED_RULE"
+                                    ]
+                    },
+                    {
+                        "order":  3,
+                        "global_dag_level":  13,
+                        "name":  "compute_AAR_ENT_CUST_PROFILE",
+                        "type":  "hive",
+                        "code_file":  "03_compute_AAR_ENT_CUST_PROFILE.sql",
+                        "config_file":  "03_compute_AAR_ENT_CUST_PROFILE.json",
+                        "inputs":  [
+                                       "CUST_PRFL_DLY_SNAP",
+                                       "ENT_CUST_RISK_PRFL",
+                                       "ENT_YR_REV_CUST_MTRC"
+                                   ],
+                        "outputs":  [
+                                        "AAR_ENT_CUST_PROFILE"
+                                    ]
+                    },
+                    {
+                        "order":  4,
+                        "global_dag_level":  13,
+                        "name":  "compute_CUST_TAGLEVEL_COMMENT",
+                        "type":  "hive",
+                        "code_file":  "04_compute_CUST_TAGLEVEL_COMMENT.sql",
+                        "config_file":  "04_compute_CUST_TAGLEVEL_COMMENT.json",
+                        "inputs":  [
+                                       "ENT_CUST_RISK_PRFL",
+                                       "WRTUP_REF_COPY"
+                                   ],
+                        "outputs":  [
+                                        "CUST_TAGLEVEL_COMMENT"
+                                    ]
+                    },
+                    {
+                        "order":  5,
+                        "global_dag_level":  13,
+                        "name":  "compute_ENT_RULE_PIECE",
+                        "type":  "hive",
+                        "code_file":  "05_compute_ENT_RULE_PIECE.sql",
+                        "config_file":  "05_compute_ENT_RULE_PIECE.json",
+                        "inputs":  [
+                                       "ENT_GENERATED_RULE"
+                                   ],
+                        "outputs":  [
+                                        "ENT_RULE_PIECE"
+                                    ]
+                    },
+                    {
+                        "order":  6,
+                        "global_dag_level":  14,
+                        "name":  "compute_ENT_ACCT_COMMENT",
+                        "type":  "hive",
+                        "code_file":  "06_compute_ENT_ACCT_COMMENT.sql",
+                        "config_file":  "06_compute_ENT_ACCT_COMMENT.json",
+                        "inputs":  [
+                                       "ENT_RULE_PIECE"
+                                   ],
+                        "outputs":  [
+                                        "ENT_ACCT_COMMENT"
+                                    ]
+                    },
+                    {
+                        "order":  7,
+                        "global_dag_level":  15,
+                        "name":  "compute_AAR_CUST_REVIEW_SUMMARY",
+                        "type":  "hive",
+                        "code_file":  "07_compute_AAR_CUST_REVIEW_SUMMARY.sql",
+                        "config_file":  "07_compute_AAR_CUST_REVIEW_SUMMARY.json",
+                        "inputs":  [
+                                       "CUST_TAGLEVEL_COMMENT",
+                                       "ENT_ACCT_COMMENT",
+                                       "ENT_CUST_RISK_PRFL"
+                                   ],
+                        "outputs":  [
+                                        "AAR_CUST_REVIEW_SUMMARY"
+                                    ]
+                    }
+                ],
+    "datasets":  [
+                     "AAR_CUST_REVIEW_SUMMARY.json",
+                     "AAR_ENT_CUST_PROFILE.json",
+                     "CUST_TAGLEVEL_COMMENT.json",
+                     "ENT_ACCT_COMMENT.json",
+                     "ENT_GENERATED_RULE.json",
+                     "ENT_MO_ACCT_ACTV_SUM.json",
+                     "ENT_RULE_PIECE.json"
+                 ]
+}

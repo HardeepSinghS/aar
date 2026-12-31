@@ -1,0 +1,59 @@
+{
+    "name":  "AAR_CUST_REVIEW_SUMMARY",
+    "zone":  "FINAL_OUTPUT",
+    "original_file":  "aar_entities/production/datasets/AAR_CUST_REVIEW_SUMMARY.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_AAR_CUST_REVIEW_SUMMARY",
+    "path":  "/${projectKey}/AAR_CUST_REVIEW_SUMMARY",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/%{year}/%{month}/%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "wrkf_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cust_info",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ta_comt_cmbn",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gos_rsn_cmbn",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cncld",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "fl_writeup",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "fnl_sts",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_inst_cd",
+                       "type":  "string"
+                   }
+               ]
+}

@@ -1,0 +1,37 @@
+{
+    "name":  "compute_DV_TXN_DTL_CA_MOD",
+    "zone":  "SM -TEST",
+    "execution_order_in_zone":  1,
+    "global_dag_level":  7,
+    "type":  "hive",
+    "engine":  "HIVESERVER2",
+    "inputs":  [
+                   "si100001_cbs_medtl",
+                   "tran_ref_core",
+                   "CUST_ACCT_REL_DLY_SNAP",
+                   "si943004_ref_fcc_sensitive_kw",
+                   "si943001_ref_fcc_bank_origin_txn_code"
+               ],
+    "outputs":  [
+                    "DV_TXN_DTL_CA_MOD"
+                ],
+    "upstream_recipes":  [
+                             "compute_CUST_ACCT_REL_DLY_SNAP"
+                         ],
+    "downstream_recipes":  [
+
+                           ],
+    "variables_referenced":  [
+                                 "fcc_txn_end_month",
+                                 "fcc_txn_end_year",
+                                 "fcc_txn_start_date",
+                                 "fcc_txn_start_month",
+                                 "fcc_txn_start_year",
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year"
+                             ],
+    "code_file":  "01_compute_DV_TXN_DTL_CA_MOD.sql",
+    "original_config_file":  "aar_entities/production/recipes/compute_DV_TXN_DTL_CA_MOD.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_DV_TXN_DTL_CA_MOD.hive"
+}

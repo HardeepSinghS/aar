@@ -1,0 +1,30 @@
+{
+    "name":  "compute_ENT_YR_DOMESTIC_CNSTY",
+    "zone":  "Delete Later",
+    "execution_order_in_zone":  13,
+    "global_dag_level":  11,
+    "type":  "hive",
+    "engine":  "HIVESERVER2",
+    "inputs":  [
+                   "ENT_MO_DOMESTIC_TXN_SUM",
+                   "historical_estr_custlvl"
+               ],
+    "outputs":  [
+                    "ENT_YR_DOMESTIC_CNSTY"
+                ],
+    "upstream_recipes":  [
+                             "compute_ENT_MO_DOMESTIC_TXN_SUM",
+                             "compute_historical_estr_custlvl"
+                         ],
+    "downstream_recipes":  [
+
+                           ],
+    "variables_referenced":  [
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year"
+                             ],
+    "code_file":  "13_compute_ENT_YR_DOMESTIC_CNSTY.sql",
+    "original_config_file":  "aar_entities/production/recipes/compute_ENT_YR_DOMESTIC_CNSTY.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_ENT_YR_DOMESTIC_CNSTY.hive"
+}

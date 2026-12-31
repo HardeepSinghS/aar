@@ -1,0 +1,71 @@
+{
+    "name":  "ENT_GENERATED_RULE",
+    "zone":  "FINAL_OUTPUT",
+    "original_file":  "aar_entities/production/datasets/ENT_GENERATED_RULE.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_ENT_GENERATED_RULE",
+    "path":  "/${projectKey}/ENT_GENERATED_RULE",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/%{year}/%{month}/%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "gcif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wrkf_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_num",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rview_prd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prod_level4_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prod_level5_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prod_hldng_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "comment_tag",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tag_priority",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "trigr_col",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "piece_text",
+                       "type":  "string"
+                   }
+               ]
+}

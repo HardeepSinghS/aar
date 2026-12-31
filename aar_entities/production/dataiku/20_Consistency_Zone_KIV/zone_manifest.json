@@ -1,0 +1,132 @@
+{
+    "zone_folder":  "20_Consistency_Zone_KIV",
+    "zone_name":  "Consistency Zone - KIV",
+    "category":  "Deferred / KIV (WL4 Consistency)",
+    "original_zone_file":  "aar_entities/production/zones/a1svzp6.json",
+    "dag_level_range":  "L7–L10",
+    "upstream_zones":  [
+                           "02_Source_Table_Manual",
+                           "05_ESTR_MANUAL_TMP",
+                           "08_CUST_PRFL_DLY_SNAP",
+                           "09_CUST_ACCT_REL_DLY_SNAP",
+                           "10_ENT_ACCT_REV_REF",
+                           "23_Delete_Later"
+                       ],
+    "downstream_zones":  [
+                             "23_Delete_Later"
+                         ],
+    "variables_referenced":  [
+                                 "fcc_txn_end_date",
+                                 "p12m_fcc_txn_start_date",
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year",
+                                 "projectKey"
+                             ],
+    "recipe_count":  6,
+    "dataset_count":  6,
+    "recipes":  [
+                    {
+                        "order":  1,
+                        "global_dag_level":  7,
+                        "name":  "compute_ENT_REMT_TXN_DTL",
+                        "type":  "hive",
+                        "code_file":  "01_compute_ENT_REMT_TXN_DTL.sql",
+                        "config_file":  "01_compute_ENT_REMT_TXN_DTL.json",
+                        "inputs":  [
+                                       "si115002_remt_fttext",
+                                       "si115004_remt_iwttext",
+                                       "country_list_hive",
+                                       "CUST_ACCT_REL_DLY_SNAP",
+                                       "CUST_PRFL_DLY_SNAP"
+                                   ],
+                        "outputs":  [
+                                        "ENT_REMT_TXN_DTL"
+                                    ]
+                    },
+                    {
+                        "order":  2,
+                        "global_dag_level":  8,
+                        "name":  "compute_ENT_REMT_CTRY_CNSTY",
+                        "type":  "hive",
+                        "code_file":  "02_compute_ENT_REMT_CTRY_CNSTY.sql",
+                        "config_file":  "02_compute_ENT_REMT_CTRY_CNSTY.json",
+                        "inputs":  [
+                                       "ENT_REMT_TXN_DTL",
+                                       "historical_estr_custlvl"
+                                   ],
+                        "outputs":  [
+                                        "ENT_REMT_CTRY_CNSTY"
+                                    ]
+                    },
+                    {
+                        "order":  3,
+                        "global_dag_level":  8,
+                        "name":  "compute_ENT_REMT_CTRY_DIST_CNSTY",
+                        "type":  "hive",
+                        "code_file":  "03_compute_ENT_REMT_CTRY_DIST_CNSTY.sql",
+                        "config_file":  "03_compute_ENT_REMT_CTRY_DIST_CNSTY.json",
+                        "inputs":  [
+                                       "ENT_REMT_TXN_DTL",
+                                       "CUST_PRFL_DLY_SNAP"
+                                   ],
+                        "outputs":  [
+                                        "ENT_REMT_CTRY_DIST_CNSTY"
+                                    ]
+                    },
+                    {
+                        "order":  4,
+                        "global_dag_level":  9,
+                        "name":  "compute_ENT_MO_DOM_TXN_SUM",
+                        "type":  "hive",
+                        "code_file":  "04_compute_ENT_MO_DOM_TXN_SUM.sql",
+                        "config_file":  "04_compute_ENT_MO_DOM_TXN_SUM.json",
+                        "inputs":  [
+                                       "ENT_DV_TXN_DTL",
+                                       "ENT_REMT_TXN_DTL"
+                                   ],
+                        "outputs":  [
+                                        "ENT_MO_DOM_TXN_SUM"
+                                    ]
+                    },
+                    {
+                        "order":  5,
+                        "global_dag_level":  10,
+                        "name":  "compute_ENT_MO_DOM_CNSTY",
+                        "type":  "hive",
+                        "code_file":  "05_compute_ENT_MO_DOM_CNSTY.sql",
+                        "config_file":  "05_compute_ENT_MO_DOM_CNSTY.json",
+                        "inputs":  [
+                                       "ENT_MO_DOM_TXN_SUM",
+                                       "ENT_ACCT_REV_REF",
+                                       "CUST_PRFL_DLY_SNAP"
+                                   ],
+                        "outputs":  [
+                                        "ENT_MO_DOM_CNSTY"
+                                    ]
+                    },
+                    {
+                        "order":  6,
+                        "global_dag_level":  10,
+                        "name":  "compute_ENT_YR_DOM_CNSTY",
+                        "type":  "hive",
+                        "code_file":  "06_compute_ENT_YR_DOM_CNSTY.sql",
+                        "config_file":  "06_compute_ENT_YR_DOM_CNSTY.json",
+                        "inputs":  [
+                                       "ENT_MO_DOM_TXN_SUM",
+                                       "CUST_PRFL_DLY_SNAP"
+                                   ],
+                        "outputs":  [
+                                        "ENT_YR_DOM_CNSTY"
+                                    ]
+                    }
+                ],
+    "datasets":  [
+                     "ENT_MO_DOM_CNSTY.json",
+                     "ENT_MO_DOM_TXN_SUM.json",
+                     "ENT_REMT_CTRY_CNSTY.json",
+                     "ENT_REMT_CTRY_DIST_CNSTY.json",
+                     "ENT_REMT_TXN_DTL.json",
+                     "ENT_YR_DOM_CNSTY.json"
+                 ]
+}

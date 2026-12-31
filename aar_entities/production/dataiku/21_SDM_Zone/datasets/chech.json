@@ -1,0 +1,39 @@
+{
+    "name":  "chech",
+    "zone":  "SDM Zone",
+    "original_file":  "aar_entities/production/datasets/chech.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_chech",
+    "path":  "/${projectKey}/chech",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/%{year}/%{month}/%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "total_records",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "non_null_txn_ids",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "null_txn_ids",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "distinct_account_txn_ids",
+                       "type":  "bigint"
+                   }
+               ]
+}

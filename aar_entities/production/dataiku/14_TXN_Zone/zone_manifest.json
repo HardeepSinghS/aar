@@ -1,0 +1,107 @@
+{
+    "zone_folder":  "14_TXN_Zone",
+    "zone_name":  "TXN Zone",
+    "category":  "Core Pipeline (Daily/Monthly/Yearly Metrics)",
+    "original_zone_file":  "aar_entities/production/zones/vmgjAjK.json",
+    "dag_level_range":  "L9–L11",
+    "upstream_zones":  [
+                           "08_CUST_PRFL_DLY_SNAP",
+                           "10_ENT_ACCT_REV_REF",
+                           "23_Delete_Later"
+                       ],
+    "downstream_zones":  [
+                             "16_ENT_ACCT_RISK_PRFL",
+                             "17_END_CUST_RISK_PRFL",
+                             "18_FINAL_OUTPUT"
+                         ],
+    "variables_referenced":  [
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year"
+                             ],
+    "recipe_count":  5,
+    "dataset_count":  5,
+    "recipes":  [
+                    {
+                        "order":  1,
+                        "global_dag_level":  9,
+                        "name":  "compute_ENT_DLY_ACCT_TXN_SUM",
+                        "type":  "hive",
+                        "code_file":  "01_compute_ENT_DLY_ACCT_TXN_SUM.sql",
+                        "config_file":  "01_compute_ENT_DLY_ACCT_TXN_SUM.json",
+                        "inputs":  [
+                                       "ENT_DV_TXN_DTL",
+                                       "CUST_PRFL_DLY_SNAP"
+                                   ],
+                        "outputs":  [
+                                        "ENT_DLY_ACCT_TXN_SUM"
+                                    ]
+                    },
+                    {
+                        "order":  2,
+                        "global_dag_level":  9,
+                        "name":  "compute_ENT_MO_REV_ACCT_MTRC",
+                        "type":  "hive",
+                        "code_file":  "02_compute_ENT_MO_REV_ACCT_MTRC.sql",
+                        "config_file":  "02_compute_ENT_MO_REV_ACCT_MTRC.json",
+                        "inputs":  [
+                                       "ENT_ACCT_REV_REF",
+                                       "ENT_DV_TXN_DTL",
+                                       "CUST_PRFL_DLY_SNAP"
+                                   ],
+                        "outputs":  [
+                                        "ENT_MO_REV_ACCT_MTRC"
+                                    ]
+                    },
+                    {
+                        "order":  3,
+                        "global_dag_level":  10,
+                        "name":  "compute_ENT_DLY_CUST_TXN_SUM",
+                        "type":  "hive",
+                        "code_file":  "03_compute_ENT_DLY_CUST_TXN_SUM.sql",
+                        "config_file":  "03_compute_ENT_DLY_CUST_TXN_SUM.json",
+                        "inputs":  [
+                                       "ENT_DLY_ACCT_TXN_SUM"
+                                   ],
+                        "outputs":  [
+                                        "ENT_DLY_CUST_TXN_SUM"
+                                    ]
+                    },
+                    {
+                        "order":  4,
+                        "global_dag_level":  10,
+                        "name":  "compute_ENT_YR_REV_ACCT_MTRC",
+                        "type":  "hive",
+                        "code_file":  "04_compute_ENT_YR_REV_ACCT_MTRC.sql",
+                        "config_file":  "04_compute_ENT_YR_REV_ACCT_MTRC.json",
+                        "inputs":  [
+                                       "ENT_MO_REV_ACCT_MTRC"
+                                   ],
+                        "outputs":  [
+                                        "ENT_YR_REV_ACCT_MTRC"
+                                    ]
+                    },
+                    {
+                        "order":  5,
+                        "global_dag_level":  11,
+                        "name":  "compute_ENT_YR_REV_CUST_MTRC",
+                        "type":  "hive",
+                        "code_file":  "05_compute_ENT_YR_REV_CUST_MTRC.sql",
+                        "config_file":  "05_compute_ENT_YR_REV_CUST_MTRC.json",
+                        "inputs":  [
+                                       "ENT_YR_REV_ACCT_MTRC",
+                                       "CUST_PRFL_DLY_SNAP"
+                                   ],
+                        "outputs":  [
+                                        "ENT_YR_REV_CUST_MTRC"
+                                    ]
+                    }
+                ],
+    "datasets":  [
+                     "ENT_DLY_ACCT_TXN_SUM.json",
+                     "ENT_DLY_CUST_TXN_SUM.json",
+                     "ENT_MO_REV_ACCT_MTRC.json",
+                     "ENT_YR_REV_ACCT_MTRC.json",
+                     "ENT_YR_REV_CUST_MTRC.json"
+                 ]
+}

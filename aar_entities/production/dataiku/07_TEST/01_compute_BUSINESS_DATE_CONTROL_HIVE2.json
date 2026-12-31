@@ -1,0 +1,26 @@
+{
+    "name":  "compute_BUSINESS_DATE_CONTROL_HIVE2",
+    "zone":  "TEST",
+    "execution_order_in_zone":  1,
+    "global_dag_level":  0,
+    "type":  "sync",
+    "engine":  null,
+    "inputs":  [
+                   "BUSINESS_DATE_CONTROL"
+               ],
+    "outputs":  [
+                    "BUSINESS_DATE_CONTROL_HIVE"
+                ],
+    "upstream_recipes":  [
+
+                         ],
+    "downstream_recipes":  [
+                               "compute_CUST_PRFL_DLY_SNAP"
+                           ],
+    "variables_referenced":  [
+
+                             ],
+    "code_file":  "01_compute_BUSINESS_DATE_CONTROL_HIVE2.sync",
+    "original_config_file":  "aar_entities/production/recipes/compute_BUSINESS_DATE_CONTROL_HIVE2.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_BUSINESS_DATE_CONTROL_HIVE2.sync"
+}

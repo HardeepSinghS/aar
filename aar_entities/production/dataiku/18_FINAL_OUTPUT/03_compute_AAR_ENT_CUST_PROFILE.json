@@ -1,0 +1,32 @@
+{
+    "name":  "compute_AAR_ENT_CUST_PROFILE",
+    "zone":  "FINAL_OUTPUT",
+    "execution_order_in_zone":  3,
+    "global_dag_level":  13,
+    "type":  "hive",
+    "engine":  "HIVESERVER2",
+    "inputs":  [
+                   "CUST_PRFL_DLY_SNAP",
+                   "ENT_CUST_RISK_PRFL",
+                   "ENT_YR_REV_CUST_MTRC"
+               ],
+    "outputs":  [
+                    "AAR_ENT_CUST_PROFILE"
+                ],
+    "upstream_recipes":  [
+                             "compute_CUST_PRFL_DLY_SNAP",
+                             "compute_ENT_CUST_RISK_PRFL",
+                             "compute_ENT_YR_REV_CUST_MTRC"
+                         ],
+    "downstream_recipes":  [
+                               "compute_AneValXv"
+                           ],
+    "variables_referenced":  [
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year"
+                             ],
+    "code_file":  "03_compute_AAR_ENT_CUST_PROFILE.sql",
+    "original_config_file":  "aar_entities/production/recipes/compute_AAR_ENT_CUST_PROFILE.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_AAR_ENT_CUST_PROFILE.hive"
+}

@@ -1,0 +1,160 @@
+{
+    "name":  "si640012_d_cpdstmt",
+    "zone":  "Source Table - REDW",
+    "original_file":  "aar_entities/production/datasets/si640012_d_cpdstmt.json",
+    "type":  "hiveserver2",
+    "managed":  false,
+    "format":  null,
+    "connection":  "@virtual(hive-jdbc):my_eprd_tb_si",
+    "database":  "my_eprd_tb_si",
+    "table":  "si640012_d_cpdstmt",
+    "path":  null,
+    "mode":  "table",
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "tran_src_cd_id",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "tran_ref_id",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "col_cust_org_col_cust_nbr_key",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "col_cardno_key",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "src_col_cust_org_col_cust_nbr",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "col_cardno",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "col_post_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "col_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "col_trn_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "col_trn_amount",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "col_trn_amount_sign",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "col_intrchg_ref_no",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "col_reimb_att",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "col_merch_category",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "col_tran_jdate",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "col_country_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "col_stmt_bal",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "col_cust_org",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "col_cust_nbr",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "col_tx_pos_mode",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "col_stmt_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "col_pymt_due_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "filler_",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ctl_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "file_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "record_deleted_flag",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "start_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "end_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "end_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "update_process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "update_process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "year",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "month",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "day",
+                       "type":  "string"
+                   }
+               ]
+}

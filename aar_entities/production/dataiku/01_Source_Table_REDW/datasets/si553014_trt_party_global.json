@@ -1,0 +1,256 @@
+{
+    "name":  "si553014_trt_party_global",
+    "zone":  "Source Table - REDW",
+    "original_file":  "aar_entities/production/datasets/si553014_trt_party_global.json",
+    "type":  "hiveserver2",
+    "managed":  false,
+    "format":  null,
+    "connection":  "@virtual(hive-jdbc):sg_eprd_tb_si",
+    "database":  "sg_eprd_tb_si",
+    "table":  "si553014_trt_party_global",
+    "path":  null,
+    "mode":  "table",
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "v_ucif_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_party_class",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_party_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_regd_party_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_alias_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_gender",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_name_format",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_party_first_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_party_mid_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_party_lst_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_preferred_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_previous_name_immediate",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_previous_name_1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_previous_name_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "d_dob",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "d_deceased_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "f_deceased_flag",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "f_staff_flag",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_inter_company_entity_tag",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "d_incorporation_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "v_country_of_birth",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_country_of_incorp",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_relationship_operator",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_relation_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_fathers_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_mothers_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_channel_type_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_least_favorable_rating",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_country_lfr",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_created_by",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "d_created_dtm",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "v_updated_by",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "d_updated_dtm",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "f_delete_flag",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "f_update_flag",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_legal_structure",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "f_pep_status",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "f_fmly_pep_status",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_pep_biography",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_pep_relationship",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_pep_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_pep_relationship_oth_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_first_branch_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_mgisc_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "f_disaggregation_entity",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ctl_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "file_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "record_deleted_flag",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "start_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "end_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "start_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "end_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "update_process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "update_process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "v_workplus_status",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "year",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "month",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "day",
+                       "type":  "string"
+                   }
+               ]
+}

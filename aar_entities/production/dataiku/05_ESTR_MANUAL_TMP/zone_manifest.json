@@ -1,0 +1,59 @@
+{
+    "zone_folder":  "05_ESTR_MANUAL_TMP",
+    "zone_name":  "ESTR MANUAL TMP",
+    "category":  "Legacy eSTR Staging",
+    "original_zone_file":  "aar_entities/production/zones/bzL4sWJ.json",
+    "dag_level_range":  "L0–L1",
+    "upstream_zones":  [
+
+                       ],
+    "downstream_zones":  [
+                             "08_CUST_PRFL_DLY_SNAP",
+                             "20_Consistency_Zone_KIV",
+                             "23_Delete_Later"
+                         ],
+    "variables_referenced":  [
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year"
+                             ],
+    "recipe_count":  2,
+    "dataset_count":  5,
+    "recipes":  [
+                    {
+                        "order":  1,
+                        "global_dag_level":  0,
+                        "name":  "compute_eSTR_tagging_copy",
+                        "type":  "sync",
+                        "code_file":  "01_compute_eSTR_tagging_copy.sync",
+                        "config_file":  "01_compute_eSTR_tagging_copy.json",
+                        "inputs":  [
+                                       "eSTR_tagging"
+                                   ],
+                        "outputs":  [
+                                        "eSTR_tagging_copy"
+                                    ]
+                    },
+                    {
+                        "order":  2,
+                        "global_dag_level":  1,
+                        "name":  "compute_historical_estr_custlvl",
+                        "type":  "hive",
+                        "code_file":  "02_compute_historical_estr_custlvl.sql",
+                        "config_file":  "02_compute_historical_estr_custlvl.json",
+                        "inputs":  [
+                                       "eSTR_tagging_copy"
+                                   ],
+                        "outputs":  [
+                                        "historical_estr_custlvl"
+                                    ]
+                    }
+                ],
+    "datasets":  [
+                     "crr_risk_rating_approval.json",
+                     "eSTR_tagging.json",
+                     "eSTR_tagging_copy.json",
+                     "historical_estr_custlvl.json",
+                     "workflow_instance_mgr.json"
+                 ]
+}

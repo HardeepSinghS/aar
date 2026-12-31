@@ -1,0 +1,72 @@
+{
+    "name":  "acct_mo_snap_hive_uat",
+    "zone":  "SOURCE TABLES TMP - UAT",
+    "original_file":  "aar_entities/production/datasets/acct_mo_snap_hive_uat.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_acct_mo_snap_hive_uat",
+    "path":  "/${projectKey}/acct_mo_snap_hive_uat",
+    "mode":  null,
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "ACCT_ID",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "ACCT_STS",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "PROD_ID",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "PRMRY_CUST_ID",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "ACCT_OPND_DT",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "ACCT_CLSD_DT",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "ACCT_CLSD_IND",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ACCT_NUM",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ACCT_TYPE",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ACCT_SUB_TYPE",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "BUSN_SEGMT_ID",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "START_TS",
+                       "type":  "datetimenotz"
+                   },
+                   {
+                       "name":  "START_DATE",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "CTL_ID",
+                       "type":  "smallint"
+                   }
+               ]
+}

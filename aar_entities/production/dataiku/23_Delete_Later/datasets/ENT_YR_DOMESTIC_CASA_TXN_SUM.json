@@ -1,0 +1,131 @@
+{
+    "name":  "ENT_YR_DOMESTIC_CASA_TXN_SUM",
+    "zone":  "Delete Later",
+    "original_file":  "aar_entities/production/datasets/ENT_YR_DOMESTIC_CASA_TXN_SUM.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_ENT_YR_DOMESTIC_CASA_TXN_SUM",
+    "path":  "/${projectKey}/ENT_YR_DOMESTIC_CASA_TXN_SUM",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/%{year}/%{month}/%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "acct_num",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gcif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wrkf_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cust_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rview_prd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "txn_strt_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "txn_end_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "p12m_txn_strt_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "p12m_txn_end_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_opnd_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "account_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prior_12m_dr_tot",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "current_12m_dr_tot",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "prior_12m_cr_tot",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "current_12m_cr_tot",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "prior_12m_dr_avg",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "current_12m_dr_avg",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "prior_12m_cr_avg",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "current_12m_cr_avg",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "avg_dr_var",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "avg_cr_var",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "dr_diff_perc",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "cr_diff_perc",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "whitelist_dr_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "whitelist_cr_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "domestic_whitelist_ind",
+                       "type":  "int"
+                   }
+               ]
+}

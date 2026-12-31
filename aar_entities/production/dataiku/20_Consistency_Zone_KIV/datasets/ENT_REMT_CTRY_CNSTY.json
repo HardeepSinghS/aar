@@ -1,0 +1,79 @@
+{
+    "name":  "ENT_REMT_CTRY_CNSTY",
+    "zone":  "Consistency Zone - KIV",
+    "original_file":  "aar_entities/production/datasets/ENT_REMT_CTRY_CNSTY.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_ENT_REMT_CTRY_CNSTY",
+    "path":  "/${projectKey}/ENT_REMT_CTRY_CNSTY",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/year=%{year}/month=%{month}/day=%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "cal_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wrkf_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gcif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_num",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prior_12_mo_cr_ctry",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "cur_12_mo_cr_ctry",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "prior_12_mo_dr_ctry",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "cur_12_mo_dr_ctry",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "cr_ctry_cnsty_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "dr_ctry_cnsty_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "estr_raised_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "unid_ctry_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "whitelist_frgn_ctry_cnsty_ind",
+                       "type":  "int"
+                   }
+               ]
+}

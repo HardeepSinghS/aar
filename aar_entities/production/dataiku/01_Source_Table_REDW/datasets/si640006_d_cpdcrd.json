@@ -1,0 +1,884 @@
+{
+    "name":  "si640006_d_cpdcrd",
+    "zone":  "Source Table - REDW",
+    "original_file":  "aar_entities/production/datasets/si640006_d_cpdcrd.json",
+    "type":  "hiveserver2",
+    "managed":  false,
+    "format":  null,
+    "connection":  "@virtual(hive-jdbc):my_eprd_tb_si",
+    "database":  "my_eprd_tb_si",
+    "table":  "si640006_d_cpdcrd",
+    "path":  null,
+    "mode":  "table",
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "i_org",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_ptype",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_cardholder",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_gcif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_pcardno",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_custnbr",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_scustnbr",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_crlimit",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_billcyc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_blkcode",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_expiry",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_status",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_posting",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_date_open",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_date_closed",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_date_block",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_user_code1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_stmt_flag",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_curr_minamt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_past_delqamt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_30days_delqamt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_60days_delqamt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_90days_delqamt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_120days_delqamt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_150days_delqamt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_180days_delqamt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_210days_delqamt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_past_delqitm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_30days_delqitm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_60days_delqitm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_90days_delqitm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_120days_delqitm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_150days_delqitm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_180days_delqitm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_210days_delqitm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_delq_data1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_delq_data2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_delq_data3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_delq_data4",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_delq_data5",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_delq_data6",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_delq_data7",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_delq_data8",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_delq_data9",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_delq_data10",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_delq_data11",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_delq_data12",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_delq_data13",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_delq_data14",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_delq_data15",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_delq_data16",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_delq_data17",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_delq_data18",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_delq_data19",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_delq_data20",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_delq_data21",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_delq_data22",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_delq_data23",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_delq_data24",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_reage_req",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_last_reage",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_w_retail_int",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_w_cash_int",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_w_late_charge",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_w_late_notice",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_w_annual_fee",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_w_overlimit_chrg",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_w_svc_chrg",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_w_prepay",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_w_join_fee",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_ret_base_rate",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_rtl_int_curr",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_cash_int_curr",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_cash_base_rate",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_rtl_int_prv",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_cash_int_prv",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_charge_off",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_date_stat_chg",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_prdt_offer",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_insr_maint_1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_insr_maint_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_insr_maint_3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_insr_maint_4",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_insr_maint_5",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_insr_maint_6",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_trnsf_date",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_hi_bal",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_hi_bal_date",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_purch_date",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_cashadv_date",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_pymt_date",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_crlimit_date",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_cr_limit",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_lstcr_limit_dte",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_last_cr_limit",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_pin_on_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_pin_on_date",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_curr_bal",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_ret_bal",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_cash_bal",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_crlimit_temp",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_crlimit_t_effdte",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_crlimit_t_expdte",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_plastic_data",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_brnch",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_user_data",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_pp_ic",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_sp_ic",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_system_date",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_old_tierr",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_new_tierr",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_new_tierr_date",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_amt_last_purch",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_amt_last_purch_s",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_amt_last_pymt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_amt_last_pymt_s",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_ori_charge_off",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_ori_charge_off_s",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_curr_charge_off",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_curr_chge_off_s",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_collector_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_cash_line",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_avail_credit",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_alt_blkcode",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_date_alt_block",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_n_npl_acct",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_cash_ytd_intr_bill",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_user_code_3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_user_acct",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_ins_product",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_ins_rate_state",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_afg_akpk_date",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_stmt_balance",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_agent_chg_date",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_card_class",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_short_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_embosser_name_1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_embosser_name_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_embosser_name_3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_embosser_name_4",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_xfr_acct_nmbr",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_dte_xfer_effect",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_ins_status_1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_ins_status_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_ins_status_3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_ins_status_4",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_ins_status_5",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_ins_status_6",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_alpha_key",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_dte_pymt_due",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_pymt_bucket_1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_pymt_bucket_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_pymt_bucket_3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_pymt_bucket_4",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_pymt_bucket_5",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_pymt_bucket_6",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_pymt_bucket_7",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_pymt_bucket_8",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_pymt_bucket_9",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_card_fee_dte",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_cash_amnt_db",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_cash_amnt_cr",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_cash_beg_balance",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_dte_lst_maint",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_ol_amt_due",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_amnt_outst_auth",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_total_amnt_due",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_history",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_cash_accrued_intr",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_rtl_accrued_intr",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_dte_lst_rtl_pymt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_amnt_prepaid",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_dte_into_collection",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_grace_days",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_rtl_beg_balance",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_csh_adv_lim",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_amnt_auth_tdy",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_cycle_due",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_dte_lst_sts_chged",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_liability_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_post_flg_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "l_days_past_due",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_staff_director",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_first_usg_flg",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_cash_adv_flag",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_dte_lst_delq",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_dte_prior_delq",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_dte_lst_active",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_dte_lst_cash_pymt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_dte_lst_stmt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_dte_nxt_stmt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_months_balance",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_months_purchase",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_chgoff_rsn_cd_1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_chgoff_rsn_cd_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_rtl_misc_fees",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_annual_fee",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_si_cash_status",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_waive_int_flag",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_instl_limit",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_instl_bal",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_cash_adv_os_auth",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "i_filler",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ctl_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "file_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "record_deleted_flag",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "start_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "end_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "end_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "update_process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "update_process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "year",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "month",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "day",
+                       "type":  "string"
+                   }
+               ]
+}

@@ -1,0 +1,44 @@
+{
+    "name":  "compute_ENT_ACCT_RISK_PRFL",
+    "zone":  "ENT_ACCT_RISK_PRFL",
+    "execution_order_in_zone":  1,
+    "global_dag_level":  11,
+    "type":  "hive",
+    "engine":  "HIVESERVER2",
+    "inputs":  [
+                   "CUST_PRFL_DLY_SNAP",
+                   "CUST_ACCT_REL_DLY_SNAP",
+                   "ENT_YR_REV_ACCT_MTRC",
+                   "ENT_DLY_ACCT_TXN_SUM",
+                   "ENT_MO_REV_ACCT_MTRC",
+                   "ENT_MO_SUSPC_CC_ASES",
+                   "ENT_MO_SUSPC_LN_HP_ASES",
+                   "ENT_YR_REV_ACCT_CNTPTY_CR_RNK"
+               ],
+    "outputs":  [
+                    "ENT_ACCT_RISK_PRFL"
+                ],
+    "upstream_recipes":  [
+                             "compute_CUST_ACCT_REL_DLY_SNAP",
+                             "compute_CUST_PRFL_DLY_SNAP",
+                             "compute_ENT_DLY_ACCT_TXN_SUM",
+                             "compute_ENT_MO_REV_ACCT_MTRC",
+                             "compute_ENT_MO_SUSPC_CARD_ASES",
+                             "compute_ENT_MO_SUSPC_LN_HP_ASES",
+                             "compute_ENT_YR_REV_ACCT_MTRC",
+                             "compute_ENT_YR_REV_CNTPTY_CR_RNK"
+                         ],
+    "downstream_recipes":  [
+                               "compute_ENT_CUST_RISK_PRFL",
+                               "compute_ENT_GENERATED_RULE"
+                           ],
+    "variables_referenced":  [
+                                 "fcc_txn_end_date",
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year"
+                             ],
+    "code_file":  "01_compute_ENT_ACCT_RISK_PRFL.sql",
+    "original_config_file":  "aar_entities/production/recipes/compute_ENT_ACCT_RISK_PRFL.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_ENT_ACCT_RISK_PRFL.hive"
+}

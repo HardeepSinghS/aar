@@ -1,0 +1,72 @@
+{
+    "name":  "CDDC_OWNER_BUSINESS_20261028",
+    "zone":  "EXPERIAN_INFO",
+    "original_file":  "aar_entities/production/datasets/CDDC_OWNER_BUSINESS_20261028.json",
+    "type":  "UploadedFiles",
+    "managed":  false,
+    "format":  "csv",
+    "connection":  "HDFS_WRITE",
+    "database":  null,
+    "table":  null,
+    "path":  null,
+    "mode":  null,
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "V_UCIF_ID",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "REGISTRATION_NO",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "NEW_REG_NO",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "OWNER_NAME",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "OWNER_NRIC",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "OWNER_ALT_ID_NO",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "OWNER_GENDER",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "OWNER_ADDRESS",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "OWNER_DOB",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "OWNER_NATIONALITY",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "OWNER_POSITION",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "OWNER_ENTRY_DATE",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "OWNER_WITHDRAWN_DATE",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "UPDATE_DATE",
+                       "type":  "string"
+                   }
+               ]
+}

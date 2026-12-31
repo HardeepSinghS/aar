@@ -1,0 +1,30 @@
+{
+    "name":  "compute_ENT_MO_ACCT_ACTV_SUM",
+    "zone":  "FINAL_OUTPUT",
+    "execution_order_in_zone":  1,
+    "global_dag_level":  9,
+    "type":  "hive",
+    "engine":  "HIVESERVER2",
+    "inputs":  [
+                   "ENT_DV_TXN_DTL",
+                   "ENT_ACCT_REV_REF"
+               ],
+    "outputs":  [
+                    "ENT_MO_ACCT_ACTV_SUM"
+                ],
+    "upstream_recipes":  [
+                             "compute_ENT_ACCT_REV_REF",
+                             "compute_ENT_DV_TXN_DTL"
+                         ],
+    "downstream_recipes":  [
+                               "compute_AneValXv"
+                           ],
+    "variables_referenced":  [
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year"
+                             ],
+    "code_file":  "01_compute_ENT_MO_ACCT_ACTV_SUM.sql",
+    "original_config_file":  "aar_entities/production/recipes/compute_ENT_MO_ACCT_ACTV_SUM.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_ENT_MO_ACCT_ACTV_SUM.hive"
+}

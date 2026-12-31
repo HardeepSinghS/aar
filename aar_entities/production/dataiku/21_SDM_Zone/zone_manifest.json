@@ -1,0 +1,195 @@
+{
+    "zone_folder":  "21_SDM_Zone",
+    "zone_name":  "SDM Zone",
+    "category":  "Diagnostic / Ad-hoc Testing",
+    "original_zone_file":  "aar_entities/production/zones/puxrhPx.json",
+    "dag_level_range":  "L7",
+    "upstream_zones":  [
+                           "08_CUST_PRFL_DLY_SNAP",
+                           "09_CUST_ACCT_REL_DLY_SNAP"
+                       ],
+    "downstream_zones":  [
+
+                         ],
+    "variables_referenced":  [
+                                 "DKU_PARTITION_FILTER_CUST_ACCT_REL_DLY_SNAP",
+                                 "fcc_txn_end_month",
+                                 "fcc_txn_end_year",
+                                 "p12m_fcc_txn_start_month",
+                                 "p12m_fcc_txn_start_year",
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year"
+                             ],
+    "recipe_count":  9,
+    "dataset_count":  9,
+    "recipes":  [
+                    {
+                        "order":  1,
+                        "global_dag_level":  7,
+                        "name":  "compute_CA",
+                        "type":  "hive",
+                        "code_file":  "01_compute_CA.sql",
+                        "config_file":  "01_compute_CA.json",
+                        "inputs":  [
+                                       "si100001_cbs_medtl",
+                                       "tran_ref_core",
+                                       "si943001_ref_fcc_bank_origin_txn_code",
+                                       "CUST_ACCT_REL_DLY_SNAP",
+                                       "si943004_ref_fcc_sensitive_kw"
+                                   ],
+                        "outputs":  [
+                                        "CA"
+                                    ]
+                    },
+                    {
+                        "order":  2,
+                        "global_dag_level":  7,
+                        "name":  "compute_CA_12",
+                        "type":  "hive",
+                        "code_file":  "02_compute_CA_12.sql",
+                        "config_file":  "02_compute_CA_12.json",
+                        "inputs":  [
+                                       "si100001_cbs_medtl",
+                                       "tran_ref_core",
+                                       "si943001_ref_fcc_bank_origin_txn_code",
+                                       "CUST_ACCT_REL_DLY_SNAP",
+                                       "si943004_ref_fcc_sensitive_kw"
+                                   ],
+                        "outputs":  [
+                                        "CA_12"
+                                    ]
+                    },
+                    {
+                        "order":  3,
+                        "global_dag_level":  7,
+                        "name":  "compute_CA_3",
+                        "type":  "hive",
+                        "code_file":  "03_compute_CA_3.sql",
+                        "config_file":  "03_compute_CA_3.json",
+                        "inputs":  [
+                                       "si100001_cbs_medtl",
+                                       "tran_ref_core",
+                                       "si943001_ref_fcc_bank_origin_txn_code",
+                                       "CUST_ACCT_REL_DLY_SNAP",
+                                       "si943004_ref_fcc_sensitive_kw"
+                                   ],
+                        "outputs":  [
+                                        "CA_3"
+                                    ]
+                    },
+                    {
+                        "order":  4,
+                        "global_dag_level":  7,
+                        "name":  "compute_CA2",
+                        "type":  "hive",
+                        "code_file":  "04_compute_CA2.sql",
+                        "config_file":  "04_compute_CA2.json",
+                        "inputs":  [
+                                       "si100001_cbs_medtl",
+                                       "tran_ref_core",
+                                       "si943001_ref_fcc_bank_origin_txn_code",
+                                       "CUST_ACCT_REL_DLY_SNAP",
+                                       "si943004_ref_fcc_sensitive_kw"
+                                   ],
+                        "outputs":  [
+                                        "CA2"
+                                    ]
+                    },
+                    {
+                        "order":  5,
+                        "global_dag_level":  7,
+                        "name":  "compute_chech",
+                        "type":  "hive",
+                        "code_file":  "05_compute_chech.sql",
+                        "config_file":  "05_compute_chech.json",
+                        "inputs":  [
+                                       "si100001_cbs_medtl",
+                                       "tran_ref_core",
+                                       "si943001_ref_fcc_bank_origin_txn_code",
+                                       "CUST_ACCT_REL_DLY_SNAP",
+                                       "si943004_ref_fcc_sensitive_kw"
+                                   ],
+                        "outputs":  [
+                                        "chech"
+                                    ]
+                    },
+                    {
+                        "order":  6,
+                        "global_dag_level":  7,
+                        "name":  "compute_MISSING_CA_TXN",
+                        "type":  "hive",
+                        "code_file":  "06_compute_MISSING_CA_TXN.sql",
+                        "config_file":  "06_compute_MISSING_CA_TXN.json",
+                        "inputs":  [
+                                       "CUST_ACCT_REL_DLY_SNAP"
+                                   ],
+                        "outputs":  [
+                                        "MISSING_CA_TXN"
+                                    ]
+                    },
+                    {
+                        "order":  7,
+                        "global_dag_level":  7,
+                        "name":  "compute_SA1_Test",
+                        "type":  "hive",
+                        "code_file":  "07_compute_SA1_Test.sql",
+                        "config_file":  "07_compute_SA1_Test.json",
+                        "inputs":  [
+                                       "CUST_ACCT_REL_DLY_SNAP",
+                                       "si106006_svg_safjrn",
+                                       "si943004_ref_fcc_sensitive_kw",
+                                       "si943001_ref_fcc_bank_origin_txn_code"
+                                   ],
+                        "outputs":  [
+                                        "SA1_Test"
+                                    ]
+                    },
+                    {
+                        "order":  8,
+                        "global_dag_level":  7,
+                        "name":  "compute_SA2_Test",
+                        "type":  "hive",
+                        "code_file":  "08_compute_SA2_Test.sql",
+                        "config_file":  "08_compute_SA2_Test.json",
+                        "inputs":  [
+                                       "si943001_ref_fcc_bank_origin_txn_code",
+                                       "si943004_ref_fcc_sensitive_kw",
+                                       "si106006_svg_safjrn",
+                                       "CUST_PRFL_DLY_SNAP",
+                                       "CUST_ACCT_REL_DLY_SNAP"
+                                   ],
+                        "outputs":  [
+                                        "SA2_Test"
+                                    ]
+                    },
+                    {
+                        "order":  9,
+                        "global_dag_level":  7,
+                        "name":  "compute_SA3_Test",
+                        "type":  "hive",
+                        "code_file":  "09_compute_SA3_Test.sql",
+                        "config_file":  "09_compute_SA3_Test.json",
+                        "inputs":  [
+                                       "CUST_ACCT_REL_DLY_SNAP",
+                                       "si943004_ref_fcc_sensitive_kw",
+                                       "si943001_ref_fcc_bank_origin_txn_code",
+                                       "si106006_svg_safjrn"
+                                   ],
+                        "outputs":  [
+                                        "SA3_Test"
+                                    ]
+                    }
+                ],
+    "datasets":  [
+                     "CA.json",
+                     "CA_12.json",
+                     "CA_3.json",
+                     "CA2.json",
+                     "chech.json",
+                     "MISSING_CA_TXN.json",
+                     "SA1_Test.json",
+                     "SA2_Test.json",
+                     "SA3_Test.json"
+                 ]
+}

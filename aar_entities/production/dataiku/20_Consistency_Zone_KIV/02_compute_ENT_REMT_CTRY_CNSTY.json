@@ -1,0 +1,31 @@
+{
+    "name":  "compute_ENT_REMT_CTRY_CNSTY",
+    "zone":  "Consistency Zone - KIV",
+    "execution_order_in_zone":  2,
+    "global_dag_level":  8,
+    "type":  "hive",
+    "engine":  "HIVESERVER2",
+    "inputs":  [
+                   "ENT_REMT_TXN_DTL",
+                   "historical_estr_custlvl"
+               ],
+    "outputs":  [
+                    "ENT_REMT_CTRY_CNSTY"
+                ],
+    "upstream_recipes":  [
+                             "compute_ENT_REMT_TXN_DTL",
+                             "compute_historical_estr_custlvl"
+                         ],
+    "downstream_recipes":  [
+
+                           ],
+    "variables_referenced":  [
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year",
+                                 "projectKey"
+                             ],
+    "code_file":  "02_compute_ENT_REMT_CTRY_CNSTY.sql",
+    "original_config_file":  "aar_entities/production/recipes/compute_ENT_REMT_CTRY_CNSTY.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_ENT_REMT_CTRY_CNSTY.hive"
+}

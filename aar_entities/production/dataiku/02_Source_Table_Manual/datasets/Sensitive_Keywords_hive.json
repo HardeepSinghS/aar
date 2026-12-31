@@ -1,0 +1,43 @@
+{
+    "name":  "Sensitive_Keywords_hive",
+    "zone":  "Source Table - Manual",
+    "original_file":  "aar_entities/production/datasets/Sensitive_Keywords_hive.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_Sensitive_Keywords_hive",
+    "path":  "/${projectKey}/Sensitive_Keywords_hive",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/%{year}/%{month}/%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "category",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "sensitive_keywords",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_party_class",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "col_3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "col_4",
+                       "type":  "string"
+                   }
+               ]
+}

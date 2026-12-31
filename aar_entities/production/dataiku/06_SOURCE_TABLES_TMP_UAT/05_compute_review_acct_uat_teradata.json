@@ -1,0 +1,26 @@
+{
+    "name":  "compute_review_acct_uat_teradata",
+    "zone":  "SOURCE TABLES TMP - UAT",
+    "execution_order_in_zone":  5,
+    "global_dag_level":  4,
+    "type":  "python",
+    "engine":  null,
+    "inputs":  [
+                   "review_acct_uat"
+               ],
+    "outputs":  [
+                    "review_acct_uat_teradata"
+                ],
+    "upstream_recipes":  [
+                             "compute_review_acct_uat"
+                         ],
+    "downstream_recipes":  [
+                               "compute_annual_adb_uat"
+                           ],
+    "variables_referenced":  [
+
+                             ],
+    "code_file":  "05_compute_review_acct_uat_teradata.py",
+    "original_config_file":  "aar_entities/production/recipes/compute_review_acct_uat_teradata.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_review_acct_uat_teradata.py"
+}

@@ -1,0 +1,37 @@
+{
+    "name":  "compute_ENT_MO_SUSPC_CARD_ASES",
+    "zone":  "ENT_MO_SUSPC_CARD_ASES",
+    "execution_order_in_zone":  1,
+    "global_dag_level":  7,
+    "type":  "hive",
+    "engine":  "HIVESERVER2",
+    "inputs":  [
+                   "CUST_ACCT_REL_DLY_SNAP",
+                   "si640012_d_cpdstmt",
+                   "si640006_d_cpdcrd"
+               ],
+    "outputs":  [
+                    "ENT_MO_SUSPC_CC_ASES"
+                ],
+    "upstream_recipes":  [
+                             "compute_CUST_ACCT_REL_DLY_SNAP"
+                         ],
+    "downstream_recipes":  [
+                               "compute_ENT_ACCT_RISK_PRFL"
+                           ],
+    "variables_referenced":  [
+                                 "fcc_txn_end_date",
+                                 "fcc_txn_end_day",
+                                 "fcc_txn_end_month",
+                                 "fcc_txn_end_year",
+                                 "fcc_txn_start_date",
+                                 "fcc_txn_start_month",
+                                 "fcc_txn_start_year",
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year"
+                             ],
+    "code_file":  "01_compute_ENT_MO_SUSPC_CARD_ASES.sql",
+    "original_config_file":  "aar_entities/production/recipes/compute_ENT_MO_SUSPC_CARD_ASES.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_ENT_MO_SUSPC_CARD_ASES.hive"
+}

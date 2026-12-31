@@ -1,0 +1,444 @@
+{
+    "name":  "si106006_svg_safjrn",
+    "zone":  "Source Table - REDW",
+    "original_file":  "aar_entities/production/datasets/si106006_svg_safjrn.json",
+    "type":  "hiveserver2",
+    "managed":  false,
+    "format":  null,
+    "connection":  "@virtual(hive-jdbc):my_eprd_tb_si",
+    "database":  "my_eprd_tb_si",
+    "table":  "si106006_svg_safjrn",
+    "path":  null,
+    "mode":  "table",
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "tran_src_cd_id",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "tran_ref_id",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "jacct_brnch_key",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "src_jacct_brnch",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jacct_key",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "jident",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jacct",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "joldbal",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "jfloat",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jabtelor",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jdateor",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jtamt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "jcode",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jterm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jabtel",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jnum",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jdate",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jtime",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jabtel1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jlastj",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jlastt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jlate",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jcid",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jmne",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jledbal",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "jtrnbr",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jclrcode",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jscentre",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jfree1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jtermch",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jcodech",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jdvtyp",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jcardno",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jaccsta",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jtxacct",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jglinfo",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jatmloc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jatmfc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jtamtb",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "jtamtc",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "jtamtd",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "jxrate",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "jfrcode",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jframt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "jdesc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jbop",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jtermloc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jabtelc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jabtel1c",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jttinadr",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jttouadr",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jtaskno",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "jbrcode",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jseqno",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jtcdesc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jdcdevic",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jesaind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jfxdate",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jbatind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jpurcod",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jreason",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jframt1",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "jfree2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jabtel_b1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jabtel_b2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jabtel_b3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jabtel_b4",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jabtel_b5",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jabtel_b6",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jabtel_b7",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jabtel_b8",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jabtel1_b1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jabtel1_b2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jabtel1_b3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jabtel1_b4",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jabtel1_b5",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jabtel1_b6",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jabtel1_b7",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jabtel1_b8",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jgstype",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jgstamt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "ctl_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "file_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "record_deleted_flag",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "start_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "end_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "end_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "update_process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "update_process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "jind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jhomebr",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jtrnfind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jpymtdtl",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jsdrname",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jcustref",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jtamte",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "jtamtf",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "jtamtg",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "jtamth",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "j24post",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jchrgin",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "jnewbal",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "year",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "month",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "day",
+                       "type":  "string"
+                   }
+               ]
+}

@@ -1,0 +1,36 @@
+{
+    "name":  "compute_CA_3",
+    "zone":  "SDM Zone",
+    "execution_order_in_zone":  3,
+    "global_dag_level":  7,
+    "type":  "hive",
+    "engine":  "HIVESERVER2",
+    "inputs":  [
+                   "si100001_cbs_medtl",
+                   "tran_ref_core",
+                   "si943001_ref_fcc_bank_origin_txn_code",
+                   "CUST_ACCT_REL_DLY_SNAP",
+                   "si943004_ref_fcc_sensitive_kw"
+               ],
+    "outputs":  [
+                    "CA_3"
+                ],
+    "upstream_recipes":  [
+                             "compute_CUST_ACCT_REL_DLY_SNAP"
+                         ],
+    "downstream_recipes":  [
+
+                           ],
+    "variables_referenced":  [
+                                 "fcc_txn_end_month",
+                                 "fcc_txn_end_year",
+                                 "p12m_fcc_txn_start_month",
+                                 "p12m_fcc_txn_start_year",
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year"
+                             ],
+    "code_file":  "03_compute_CA_3.sql",
+    "original_config_file":  "aar_entities/production/recipes/compute_CA_3.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_CA_3.hive"
+}

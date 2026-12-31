@@ -1,0 +1,32 @@
+{
+    "name":  "compute_AAR_CUST_REVIEW_SUMMARY",
+    "zone":  "FINAL_OUTPUT",
+    "execution_order_in_zone":  7,
+    "global_dag_level":  15,
+    "type":  "hive",
+    "engine":  "HIVESERVER2",
+    "inputs":  [
+                   "CUST_TAGLEVEL_COMMENT",
+                   "ENT_ACCT_COMMENT",
+                   "ENT_CUST_RISK_PRFL"
+               ],
+    "outputs":  [
+                    "AAR_CUST_REVIEW_SUMMARY"
+                ],
+    "upstream_recipes":  [
+                             "compute_CUST_TAGLEVEL_COMMENT",
+                             "compute_ENT_ACCT_COMMENT",
+                             "compute_ENT_CUST_RISK_PRFL"
+                         ],
+    "downstream_recipes":  [
+                               "compute_AneValXv"
+                           ],
+    "variables_referenced":  [
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year"
+                             ],
+    "code_file":  "07_compute_AAR_CUST_REVIEW_SUMMARY.sql",
+    "original_config_file":  "aar_entities/production/recipes/compute_AAR_CUST_REVIEW_SUMMARY.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_AAR_CUST_REVIEW_SUMMARY.hive"
+}

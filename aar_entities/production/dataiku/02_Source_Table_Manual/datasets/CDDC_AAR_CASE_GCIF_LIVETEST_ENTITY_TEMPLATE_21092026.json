@@ -1,0 +1,48 @@
+{
+    "name":  "CDDC_AAR_CASE_GCIF_LIVETEST_ENTITY_TEMPLATE_21092026",
+    "zone":  "Source Table - Manual",
+    "original_file":  "aar_entities/production/datasets/CDDC_AAR_CASE_GCIF_LIVETEST_ENTITY_TEMPLATE_21092026.json",
+    "type":  "UploadedFiles",
+    "managed":  false,
+    "format":  "excel",
+    "connection":  "HDFS_WRITE",
+    "database":  null,
+    "table":  null,
+    "path":  null,
+    "mode":  null,
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "V_UCIF_ID",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "V_CUST_CIF_ID",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "V_PARTY_CLASS",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "WORKFLOW_ID",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "V_WORKFLOW_TYPE",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "WORKFLOW_CREATE_DT",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "TRAN_START_DT",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "TRAN_END_DT",
+                       "type":  "string"
+                   }
+               ]
+}

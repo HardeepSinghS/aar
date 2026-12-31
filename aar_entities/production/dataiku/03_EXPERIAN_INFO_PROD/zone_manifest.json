@@ -1,0 +1,41 @@
+{
+    "zone_folder":  "03_EXPERIAN_INFO_PROD",
+    "zone_name":  "EXPERIAN_INFO_PROD",
+    "category":  "Core Pipeline (Base Staging)",
+    "original_zone_file":  "aar_entities/production/zones/Jk79qUK.json",
+    "dag_level_range":  "L0",
+    "upstream_zones":  [
+
+                       ],
+    "downstream_zones":  [
+
+                         ],
+    "variables_referenced":  [
+                                 "pipeline_run_dt"
+                             ],
+    "recipe_count":  1,
+    "dataset_count":  1,
+    "recipes":  [
+                    {
+                        "order":  1,
+                        "global_dag_level":  0,
+                        "name":  "compute_EXPERIAN_INFO_PROD_TEST",
+                        "type":  "hive",
+                        "code_file":  "01_compute_EXPERIAN_INFO_PROD_TEST.sql",
+                        "config_file":  "01_compute_EXPERIAN_INFO_PROD_TEST.json",
+                        "inputs":  [
+                                       "si943006_cddc_info_company",
+                                       "si943010_cddc_info_business",
+                                       "si943007_cddc_officer_company",
+                                       "si943008_cddc_shareholder_company",
+                                       "si943009_cddc_financial_company"
+                                   ],
+                        "outputs":  [
+                                        "EXPERIAN_INFO_PROD_TEST"
+                                    ]
+                    }
+                ],
+    "datasets":  [
+                     "EXPERIAN_INFO_PROD_TEST.json"
+                 ]
+}

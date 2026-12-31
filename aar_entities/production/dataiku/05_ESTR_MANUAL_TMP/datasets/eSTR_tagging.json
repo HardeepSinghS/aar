@@ -1,0 +1,36 @@
+{
+    "name":  "eSTR_tagging",
+    "zone":  "ESTR MANUAL TMP",
+    "original_file":  "aar_entities/production/datasets/eSTR_tagging.json",
+    "type":  "UploadedFiles",
+    "managed":  false,
+    "format":  "csv",
+    "connection":  "HDFS_WRITE",
+    "database":  null,
+    "table":  null,
+    "path":  null,
+    "mode":  null,
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "WORKFLOWID",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "GCIF",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "UCIF",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "RAISE_ESTR",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "DATE_1",
+                       "type":  "string"
+                   }
+               ]
+}

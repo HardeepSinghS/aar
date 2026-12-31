@@ -1,0 +1,104 @@
+{
+    "name":  "cust_mo_snap_hive_uat",
+    "zone":  "SOURCE TABLES TMP - UAT",
+    "original_file":  "aar_entities/production/datasets/cust_mo_snap_hive_uat.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_cust_mo_snap_hive_uat",
+    "path":  "/${projectKey}/cust_mo_snap_hive_uat",
+    "mode":  null,
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "CUST_ID",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "GCIF",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "CUST_TYPE",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "OTHER_ID",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "NEW_IC_NUM",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "OTHER_ID_TYPE",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "OTHER_ID_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "OTHER_ID_TYPE_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "SPL_MENTION_ACCT_IND",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "WATCH_LIST_IND",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "BNM_ASGN_NUM",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "CUST_CLAS",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "CUST_NM",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ACTIVE_IND",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "CUST_RLTNSHP_STRT_DT",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "MKT_SEGMT",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "SUB_MKT_SEGMT",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "SRVC_CD",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "CUST_SEGMT",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "START_TS",
+                       "type":  "datetimenotz"
+                   },
+                   {
+                       "name":  "START_DATE",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "CTL_ID",
+                       "type":  "smallint"
+                   }
+               ]
+}

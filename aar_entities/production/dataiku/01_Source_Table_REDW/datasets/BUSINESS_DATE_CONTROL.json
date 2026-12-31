@@ -1,0 +1,44 @@
+{
+    "name":  "BUSINESS_DATE_CONTROL",
+    "zone":  "Source Table - REDW",
+    "original_file":  "aar_entities/production/datasets/BUSINESS_DATE_CONTROL.json",
+    "type":  "Teradata",
+    "managed":  false,
+    "format":  null,
+    "connection":  "MBB_PRD_TD_CDOMY_UMSK",
+    "database":  "MY_EPRD2_VR_UTL",
+    "table":  "BUSINESS_DATE_CONTROL",
+    "path":  null,
+    "mode":  "table",
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "BUSINESS_DATE_KEY",
+                       "type":  "smallint"
+                   },
+                   {
+                       "name":  "BUSINESS_DATE_DESC",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "FREQUENCY",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "BUSINESS_DATE",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "UPDATE_TS",
+                       "type":  "datetimenotz"
+                   },
+                   {
+                       "name":  "TRANSFORM_COMPLETE_IND",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "USED_BY",
+                       "type":  "string"
+                   }
+               ]
+}

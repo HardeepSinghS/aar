@@ -1,0 +1,99 @@
+{
+    "name":  "ENT_YR_REV_CNTPTY_TXN_SUM",
+    "zone":  "CNTPTY TXN",
+    "original_file":  "aar_entities/production/datasets/ENT_YR_REV_CNTPTY_TXN_SUM.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_ENT_YR_REV_CNTPTY_TXN_SUM",
+    "path":  "/${projectKey}/ENT_YR_REV_CNTPTY_TXN_SUM",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/year=%{year}/month=%{month}/day=%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "cal_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gcif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wrkf_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_num",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cntpty",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "YRLY_CNTPTY_DR_AMT",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "YRLY_CNTPTY_DR_CNT",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "YRLY_CNTPTY_CR_AMT",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "YRLY_CNTPTY_CR_CNT",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "n_cntpty_nm_match",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "CNTPTY_CUST_NM_MATCH_IND",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "cntpty_ucif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "CNTPTY_GCIF",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "CNTPTY_IDSTRY_DESC",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "CNTPTY_FINAL_AL",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "CNTPTY_MULE_MLEX_INFO_SOURCE",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "CNTPTY_MULE_MLEX_RESOLUTION",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "FL_2_SUSPC_CNTPTY",
+                       "type":  "int"
+                   }
+               ]
+}

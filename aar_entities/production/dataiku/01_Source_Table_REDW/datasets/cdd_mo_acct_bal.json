@@ -1,0 +1,48 @@
+{
+    "name":  "cdd_mo_acct_bal",
+    "zone":  "Source Table - REDW",
+    "original_file":  "aar_entities/production/datasets/cdd_mo_acct_bal.json",
+    "type":  "hiveserver2",
+    "managed":  false,
+    "format":  null,
+    "connection":  "@virtual(hive-jdbc):my_eprd_vr_fcc_cdd",
+    "database":  "my_eprd_vr_fcc_cdd",
+    "table":  "cdd_mo_acct_bal",
+    "path":  null,
+    "mode":  "table",
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "me_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "acct_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "prmry_cust_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "bal_outst_globl_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "avg_bal_out_globl_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "year",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "month",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "day",
+                       "type":  "string"
+                   }
+               ]
+}

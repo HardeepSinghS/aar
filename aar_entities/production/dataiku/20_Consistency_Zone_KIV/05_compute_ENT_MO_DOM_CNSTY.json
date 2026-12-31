@@ -1,0 +1,32 @@
+{
+    "name":  "compute_ENT_MO_DOM_CNSTY",
+    "zone":  "Consistency Zone - KIV",
+    "execution_order_in_zone":  5,
+    "global_dag_level":  10,
+    "type":  "hive",
+    "engine":  "HIVESERVER2",
+    "inputs":  [
+                   "ENT_MO_DOM_TXN_SUM",
+                   "ENT_ACCT_REV_REF",
+                   "CUST_PRFL_DLY_SNAP"
+               ],
+    "outputs":  [
+                    "ENT_MO_DOM_CNSTY"
+                ],
+    "upstream_recipes":  [
+                             "compute_CUST_PRFL_DLY_SNAP",
+                             "compute_ENT_ACCT_REV_REF",
+                             "compute_ENT_MO_DOM_TXN_SUM"
+                         ],
+    "downstream_recipes":  [
+
+                           ],
+    "variables_referenced":  [
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year"
+                             ],
+    "code_file":  "05_compute_ENT_MO_DOM_CNSTY.sql",
+    "original_config_file":  "aar_entities/production/recipes/compute_ENT_MO_DOM_CNSTY.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_ENT_MO_DOM_CNSTY.hive"
+}

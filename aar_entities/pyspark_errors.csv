@@ -1,0 +1,21 @@
+Package ,Status,Error
+PKG_AAR_ACCT_ACTV_MO_SNAP,SUCCESS, 
+PKG_AAR_CUST_REVIEW_SUMMARY,FAILED,ParseException line 3:0 cannot recognize input near 'WITH' 'cust_acct' 'AS' in statement
+PKG_AAR_ENT_CUST_PRFL,FAILED,SemanticException [Error 10004]: line 7:9 Invalid table alias or column reference 'incorp_dt'
+PKG_ENT_ACCT_REV_REF,FAILED,SemanticException [Error 10011]: Invalid function SEQUENCE
+PKG_ENT_ACCT_RISK_PRFL,FAILED,"ParseException line 669:24 mismatched input ',' expecting ) near 'acct_num' in subquery source"
+PKG_ENT_CUST_ACCT_REL_DLY_SNAP,FAILED,SemanticException [Error 10002]: line 11:19 Invalid column reference 'v_prty_clas'
+PKG_ENT_CUST_PRFL_DLY_SNAP,FAILED,SemanticException [Error 10001]: line 307:9 Table not found 'si553048_trt_industry'
+PKG_ENT_CUST_RISK_PRFL,FAILED,ParseException line 2:0 cannot recognize input near 'WITH' 'cust_base' 'AS' in statement
+PKG_ENT_DLY_ACCT_TXN_SUM,FAILED,SemanticException [Error 10004]: line 131:12 Invalid table alias or column reference 'rview_prd'
+PKG_ENT_DLY_CUST_TXN_SUM,FAILED,SemanticException [Error 10004]: line 66:21 Invalid table alias or column reference 'sens_legal_gmbl_man_cntpty_ind'
+PKG_ENT_DV_TXN_DTL,FAILED,SemanticException [Error 10004]: line 66:21 Invalid table alias or column reference 'sens_legal_gmbl_man_cntpty_ind':
+PKG_ENT_MO_REV_ACCT_MTRC,FAILED,[Error 10004]: line 65:10 Invalid table alias or column reference 'prod_hldng_type'
+PKG_ENT_MO_SUSPC_CC_ASES,FAILED,[Error 10044]: line 2:23 Cannot insert into target table because column number/types are different 'day'
+PKG_ENT_MO_SUSPC_LN_HP_ASES,FAILED,[Error 10004]: line 82:19 Invalid table alias or column reference 'prod_level5_desc'
+PKG_ENT_YR_REV_ACCT_CNTPTY_CR_RNK,FAILED,FAILED: ParseException line 3:0 cannot recognize input near 'WITH' 'ranked' 'AS' in statement
+PKG_ENT_YR_REV_ACCT_CNTPTY_TXN_SUM,FAILED,[Error 10004]: line 81:8 Invalid table alias or column reference 'cust_id'
+PKG_ENT_YR_REV_ACCT_MTRC,FAILED,Error while compiling statement: FAILED: SemanticException [Error 10004]: line 82:12 Invalid table alias or column reference 'fl_5_frgn_cr_amt':
+PKG_ENT_YR_REV_CUST_CNTPTY_CR_RNK,FAILED,Error while compiling statement: FAILED: ParseException line 2:0 cannot recognize input near 'WITH' 'ranked' 'AS' in statement
+PKG_ENT_YR_REV_CUST_CNTPTY_TXN_SUM,FAILED,Error while compiling statement: FAILED: SemanticException [Error 10004]: line 80:8 Invalid table alias or column reference 'cust_id': 
+PKG_ENT_YR_REV_CUST_MTRC,FAILED,Error while compiling statement: FAILED: SemanticException [Error 10004]: line 56:8 Invalid table alias or column reference 'cust_id': 

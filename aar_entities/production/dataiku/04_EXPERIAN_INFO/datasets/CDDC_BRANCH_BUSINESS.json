@@ -1,0 +1,36 @@
+{
+    "name":  "CDDC_BRANCH_BUSINESS",
+    "zone":  "EXPERIAN_INFO",
+    "original_file":  "aar_entities/production/datasets/CDDC_BRANCH_BUSINESS.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_CDDC_BRANCH_BUSINESS",
+    "path":  "/${projectKey}/CDDC_BRANCH_BUSINESS",
+    "mode":  null,
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "V_UCIF_ID",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "REGISTRATION_NO",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "NEW_REG_NO",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "BRANCH_ADDRESS",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "UPDATE_DATE",
+                       "type":  "string"
+                   }
+               ]
+}

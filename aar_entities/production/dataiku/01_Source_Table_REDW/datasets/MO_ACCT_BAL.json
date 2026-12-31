@@ -1,0 +1,120 @@
+{
+    "name":  "MO_ACCT_BAL",
+    "zone":  "Source Table - REDW",
+    "original_file":  "aar_entities/production/datasets/MO_ACCT_BAL.json",
+    "type":  "Teradata",
+    "managed":  false,
+    "format":  null,
+    "connection":  "MBB_PRD_TD_CDOMY_UMSK",
+    "database":  "MY_EPRD2_VR_CDM",
+    "table":  "MO_ACCT_BAL",
+    "path":  null,
+    "mode":  "table",
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "ACCT_ID",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "ME_DT",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "BUSN_SEGMT_ID",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "LN_OF_BUS_ID",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "PROD_ID",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "CURY_CD",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "PRMRY_CUST_ID",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "BAL_OUTST_AMT",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "BAL_OUTST_GLOBL_AMT",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "AVG_BAL_OUT_AMT",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "AVG_BAL_OUT_AMT_CR",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "AVG_BAL_OUT_AMT_DR",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "AVG_BAL_OUT_GLOBL_AMT",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "AVG_BAL_OUT_GLOBL_AMT_CR",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "AVG_BAL_OUT_GLOBL_AMT_DR",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "DR_CR_IND",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "START_TS",
+                       "type":  "datetimenotz"
+                   },
+                   {
+                       "name":  "END_TS",
+                       "type":  "datetimenotz"
+                   },
+                   {
+                       "name":  "START_DATE",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "END_DATE",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "RECORD_DELETED_FLAG",
+                       "type":  "tinyint"
+                   },
+                   {
+                       "name":  "CTL_ID",
+                       "type":  "smallint"
+                   },
+                   {
+                       "name":  "PROCESS_NAME",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "PROCESS_ID",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "UPDATE_PROCESS_NAME",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "UPDATE_PROCESS_ID",
+                       "type":  "int"
+                   }
+               ]
+}

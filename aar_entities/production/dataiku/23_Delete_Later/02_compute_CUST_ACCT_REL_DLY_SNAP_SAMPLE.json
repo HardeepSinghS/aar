@@ -1,0 +1,30 @@
+{
+    "name":  "compute_CUST_ACCT_REL_DLY_SNAP_SAMPLE",
+    "zone":  "Delete Later",
+    "execution_order_in_zone":  2,
+    "global_dag_level":  7,
+    "type":  "hive",
+    "engine":  "HIVESERVER2",
+    "inputs":  [
+                   "cust_prfl_sample",
+                   "CUST_ACCT_REL_DLY_SNAP"
+               ],
+    "outputs":  [
+                    "CUST_ACCT_REL_DLY_SNAP_SAMPLE"
+                ],
+    "upstream_recipes":  [
+                             "compute_CUST_ACCT_REL_DLY_SNAP",
+                             "compute_cust_prfl_sample"
+                         ],
+    "downstream_recipes":  [
+
+                           ],
+    "variables_referenced":  [
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year"
+                             ],
+    "code_file":  "02_compute_CUST_ACCT_REL_DLY_SNAP_SAMPLE.sql",
+    "original_config_file":  "aar_entities/production/recipes/compute_CUST_ACCT_REL_DLY_SNAP_SAMPLE.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_CUST_ACCT_REL_DLY_SNAP_SAMPLE.hive"
+}

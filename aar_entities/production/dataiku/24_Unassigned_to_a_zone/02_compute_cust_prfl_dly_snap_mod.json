@@ -1,0 +1,26 @@
+{
+    "name":  "compute_cust_prfl_dly_snap_mod",
+    "zone":  "Unassigned to a zone",
+    "execution_order_in_zone":  2,
+    "global_dag_level":  0,
+    "type":  "hive",
+    "engine":  "HIVESERVER2",
+    "inputs":  [
+                   "AAR_INDI_TEST.TEST_CUST_PRFL_DLY_SNAP"
+               ],
+    "outputs":  [
+                    "cust_prfl_dly_snap_mod"
+                ],
+    "upstream_recipes":  [
+
+                         ],
+    "downstream_recipes":  [
+
+                           ],
+    "variables_referenced":  [
+
+                             ],
+    "code_file":  "02_compute_cust_prfl_dly_snap_mod.sql",
+    "original_config_file":  "aar_entities/production/recipes/compute_cust_prfl_dly_snap_mod.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_cust_prfl_dly_snap_mod.hive"
+}

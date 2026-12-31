@@ -1,0 +1,94 @@
+{
+    "zone_folder":  "15_CNTPTY_TXN",
+    "zone_name":  "CNTPTY TXN",
+    "category":  "Core Pipeline (Counterparty Metrics \u0026 Rank)",
+    "original_zone_file":  "aar_entities/production/zones/1H1Wrtr.json",
+    "dag_level_range":  "L9–L11",
+    "upstream_zones":  [
+                           "06_SOURCE_TABLES_TMP_UAT",
+                           "23_Delete_Later"
+                       ],
+    "downstream_zones":  [
+                             "16_ENT_ACCT_RISK_PRFL",
+                             "17_END_CUST_RISK_PRFL"
+                         ],
+    "variables_referenced":  [
+                                 "fcc_txn_end_day",
+                                 "fcc_txn_end_month",
+                                 "fcc_txn_end_year",
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year"
+                             ],
+    "recipe_count":  4,
+    "dataset_count":  4,
+    "recipes":  [
+                    {
+                        "order":  1,
+                        "global_dag_level":  9,
+                        "name":  "compute_ENT_YR_REV_CNTPTY_TXN_SUM",
+                        "type":  "hive",
+                        "code_file":  "01_compute_ENT_YR_REV_CNTPTY_TXN_SUM.sql",
+                        "config_file":  "01_compute_ENT_YR_REV_CNTPTY_TXN_SUM.json",
+                        "inputs":  [
+                                       "ENT_DV_TXN_DTL",
+                                       "cust_mo_snap",
+                                       "si553016_trt_party_local",
+                                       "si553048_trt_industry",
+                                       "si553022_trt_party_watchlist_match",
+                                       "cust_mo_snap_hive_uat"
+                                   ],
+                        "outputs":  [
+                                        "ENT_YR_REV_CNTPTY_TXN_SUM"
+                                    ]
+                    },
+                    {
+                        "order":  2,
+                        "global_dag_level":  10,
+                        "name":  "compute_ENT_YR_REV_CNTPTY_CR_RNK",
+                        "type":  "hive",
+                        "code_file":  "02_compute_ENT_YR_REV_CNTPTY_CR_RNK.sql",
+                        "config_file":  "02_compute_ENT_YR_REV_CNTPTY_CR_RNK.json",
+                        "inputs":  [
+                                       "ENT_YR_REV_CNTPTY_TXN_SUM"
+                                   ],
+                        "outputs":  [
+                                        "ENT_YR_REV_ACCT_CNTPTY_CR_RNK"
+                                    ]
+                    },
+                    {
+                        "order":  3,
+                        "global_dag_level":  10,
+                        "name":  "compute_ENTYR_REV_CNTPTY_TXN_SUM_CUSTLEVEL",
+                        "type":  "hive",
+                        "code_file":  "03_compute_ENTYR_REV_CNTPTY_TXN_SUM_CUSTLEVEL.sql",
+                        "config_file":  "03_compute_ENTYR_REV_CNTPTY_TXN_SUM_CUSTLEVEL.json",
+                        "inputs":  [
+                                       "ENT_YR_REV_CNTPTY_TXN_SUM"
+                                   ],
+                        "outputs":  [
+                                        "ENT_YR_REV_CUST_CNTPTY_TXN_SUM"
+                                    ]
+                    },
+                    {
+                        "order":  4,
+                        "global_dag_level":  11,
+                        "name":  "compute_ENT_YR_REV_CNTPTY_CR_RNK_CUSTLEVEL",
+                        "type":  "hive",
+                        "code_file":  "04_compute_ENT_YR_REV_CNTPTY_CR_RNK_CUSTLEVEL.sql",
+                        "config_file":  "04_compute_ENT_YR_REV_CNTPTY_CR_RNK_CUSTLEVEL.json",
+                        "inputs":  [
+                                       "ENT_YR_REV_CUST_CNTPTY_TXN_SUM"
+                                   ],
+                        "outputs":  [
+                                        "ENT_YR_REV_CUST_CNTPTY_CR_RNK"
+                                    ]
+                    }
+                ],
+    "datasets":  [
+                     "ENT_YR_REV_ACCT_CNTPTY_CR_RNK.json",
+                     "ENT_YR_REV_CNTPTY_TXN_SUM.json",
+                     "ENT_YR_REV_CUST_CNTPTY_CR_RNK.json",
+                     "ENT_YR_REV_CUST_CNTPTY_TXN_SUM.json"
+                 ]
+}

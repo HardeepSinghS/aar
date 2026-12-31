@@ -1,0 +1,139 @@
+{
+    "name":  "CUST_ACCT_REL_DLY_SNAP_SAMPLE",
+    "zone":  "Delete Later",
+    "original_file":  "aar_entities/production/datasets/CUST_ACCT_REL_DLY_SNAP_SAMPLE.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_CUST_ACCT_REL_DLY_SNAP_SAMPLE",
+    "path":  "/${projectKey}/CUST_ACCT_REL_DLY_SNAP_SAMPLE",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/%{year}/%{month}/%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "cal_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "me_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "gcif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wrkf_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cust_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rview_prd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "nm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_prty_clas",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "txn_strt_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "txn_end_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prior_12m_strt_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prior_12m_end_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "acct_num",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_sub_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_sts",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_clsd_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_clsd_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "acct_opnd_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "acct_age_days",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "prod_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "prod_level4_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prod_level5_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "bal_oust_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "anl_adb",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "prod_hldng_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_incl_ind",
+                       "type":  "int"
+                   }
+               ]
+}

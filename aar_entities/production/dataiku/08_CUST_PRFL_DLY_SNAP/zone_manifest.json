@@ -1,0 +1,68 @@
+{
+    "zone_folder":  "08_CUST_PRFL_DLY_SNAP",
+    "zone_name":  "CUST_PRFL_DLY_SNAP",
+    "category":  "Core Pipeline (Customer Profile)",
+    "original_zone_file":  "aar_entities/production/zones/SKF9jRF.json",
+    "dag_level_range":  "L2",
+    "upstream_zones":  [
+                           "02_Source_Table_Manual",
+                           "04_EXPERIAN_INFO",
+                           "05_ESTR_MANUAL_TMP",
+                           "06_SOURCE_TABLES_TMP_UAT",
+                           "07_TEST"
+                       ],
+    "downstream_zones":  [
+                             "06_SOURCE_TABLES_TMP_UAT",
+                             "09_CUST_ACCT_REL_DLY_SNAP",
+                             "14_TXN_Zone",
+                             "16_ENT_ACCT_RISK_PRFL",
+                             "17_END_CUST_RISK_PRFL",
+                             "18_FINAL_OUTPUT",
+                             "20_Consistency_Zone_KIV",
+                             "21_SDM_Zone",
+                             "23_Delete_Later"
+                         ],
+    "variables_referenced":  [
+                                 "pipeline_run_day",
+                                 "pipeline_run_dt",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year",
+                                 "projectKey",
+                                 "trt_party_table_day_key"
+                             ],
+    "recipe_count":  1,
+    "dataset_count":  2,
+    "recipes":  [
+                    {
+                        "order":  1,
+                        "global_dag_level":  2,
+                        "name":  "compute_CUST_PRFL_DLY_SNAP",
+                        "type":  "hive",
+                        "code_file":  "01_compute_CUST_PRFL_DLY_SNAP.sql",
+                        "config_file":  "01_compute_CUST_PRFL_DLY_SNAP.json",
+                        "inputs":  [
+                                       "si943002_cddc_aar_case_gcif",
+                                       "si553014_trt_party_global",
+                                       "si553016_trt_party_local",
+                                       "cust_mo_snap",
+                                       "BUSINESS_DATE_CONTROL_HIVE",
+                                       "si553048_trt_industry",
+                                       "si553004_trt_party_corp_profile",
+                                       "si553013_trt_party_financials",
+                                       "si553017_trt_party_party_relationship",
+                                       "experian_info",
+                                       "gcif_listing",
+                                       "cust_mo_snap_hive_uat",
+                                       "si943013_ref_cddc_industry_type",
+                                       "historical_estr_custlvl"
+                                   ],
+                        "outputs":  [
+                                        "CUST_PRFL_DLY_SNAP"
+                                    ]
+                    }
+                ],
+    "datasets":  [
+                     "CUST_PRFL_DLY_SNAP.json",
+                     "ENT_CUST_PRFL_DLY_SNAP.json"
+                 ]
+}

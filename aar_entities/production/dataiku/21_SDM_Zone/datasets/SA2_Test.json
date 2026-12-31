@@ -1,0 +1,195 @@
+{
+    "name":  "SA2_Test",
+    "zone":  "SDM Zone",
+    "original_file":  "aar_entities/production/datasets/SA2_Test.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_SA2_Test",
+    "path":  "/${projectKey}/SA2_Test",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/%{year}/%{month}/%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "cal_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rview_mo",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "txn_id",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "txn_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "txn_dttm",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "chnl",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gcif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cust_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wrkf_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "acct_num",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_age_days",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "acct_sub_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cntpty",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dr_cr_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "txn_cat",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "txn_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "txn_cd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "statutory_pay_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "qr_cash_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "amanah_saham_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "frgn_txn_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "sens_gmbl_man_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "sens_gmbl_kywd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "sens_legal_gmbl_man_cntpty_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "small_txn_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "bank_init_man_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "bank_init_man_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "reversal_cd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "reversal_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "monetary_txn_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "internal_transfers_desc_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "passthrough_txn_cat_incl_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "new_acct_cr_txn_cat_incl_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "util_dr_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "br10_dr_txn_cat_incl_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "cash_wdrw_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "cash_dep_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "br1_cr_txn_cat_incl_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "investment_desc_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "remt_join_key",
+                       "type":  "string"
+                   }
+               ]
+}

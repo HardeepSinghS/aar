@@ -1,0 +1,26 @@
+{
+    "name":  "compute_eSTR_tagging_copy",
+    "zone":  "ESTR MANUAL TMP",
+    "execution_order_in_zone":  1,
+    "global_dag_level":  0,
+    "type":  "sync",
+    "engine":  null,
+    "inputs":  [
+                   "eSTR_tagging"
+               ],
+    "outputs":  [
+                    "eSTR_tagging_copy"
+                ],
+    "upstream_recipes":  [
+
+                         ],
+    "downstream_recipes":  [
+                               "compute_historical_estr_custlvl"
+                           ],
+    "variables_referenced":  [
+
+                             ],
+    "code_file":  "01_compute_eSTR_tagging_copy.sync",
+    "original_config_file":  "aar_entities/production/recipes/compute_eSTR_tagging_copy.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_eSTR_tagging_copy.sync"
+}

@@ -1,0 +1,31 @@
+{
+    "name":  "compute_SA3_Test",
+    "zone":  "SDM Zone",
+    "execution_order_in_zone":  9,
+    "global_dag_level":  7,
+    "type":  "hive",
+    "engine":  "HIVESERVER2",
+    "inputs":  [
+                   "CUST_ACCT_REL_DLY_SNAP",
+                   "si943004_ref_fcc_sensitive_kw",
+                   "si943001_ref_fcc_bank_origin_txn_code",
+                   "si106006_svg_safjrn"
+               ],
+    "outputs":  [
+                    "SA3_Test"
+                ],
+    "upstream_recipes":  [
+                             "compute_CUST_ACCT_REL_DLY_SNAP"
+                         ],
+    "downstream_recipes":  [
+
+                           ],
+    "variables_referenced":  [
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year"
+                             ],
+    "code_file":  "09_compute_SA3_Test.sql",
+    "original_config_file":  "aar_entities/production/recipes/compute_SA3_Test.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_SA3_Test.hive"
+}

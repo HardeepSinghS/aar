@@ -1,0 +1,85 @@
+{
+    "zone_folder": "01_Source_Table_REDW",
+    "zone_name": "Source Table - REDW",
+    "category": "Core Pipeline (Sources)",
+    "original_zone_file": "aar_entities/production/zones/omFY1DV.json",
+    "dag_level_range": "L0",
+    "upstream_zones": [],
+    "downstream_zones": [
+        "09_CUST_ACCT_REL_DLY_SNAP",
+        "13_MO_SUSPC_LN_HP_ASES"
+    ],
+    "variables_referenced": [
+        "fcc_txn_end_date"
+    ],
+    "recipe_count": 2,
+    "dataset_count": 36,
+    "recipes": [
+        {
+            "order": 1,
+            "global_dag_level": 0,
+            "name": "compute_mo_acct_bal_hive",
+            "type": "sql_query",
+            "code_file": "01_compute_mo_acct_bal_hive.sql",
+            "config_file": "01_compute_mo_acct_bal_hive.json",
+            "inputs": [
+                "MO_ACCT_BAL"
+            ],
+            "outputs": [
+                "mo_acct_bal_hive"
+            ]
+        },
+        {
+            "order": 2,
+            "global_dag_level": 0,
+            "name": "compute_mo_acct_lmt_hive",
+            "type": "sql_query",
+            "code_file": "02_compute_mo_acct_lmt_hive.sql",
+            "config_file": "02_compute_mo_acct_lmt_hive.json",
+            "inputs": [
+                "MO_ACCT_LMT"
+            ],
+            "outputs": [
+                "mo_acct_lmt_hive"
+            ]
+        }
+    ],
+    "datasets": [
+        "acct_mo_snap.json",
+        "BUSINESS_DATE_CONTROL.json",
+        "cdd_mo_acct_bal.json",
+        "cust_mo_snap.json",
+        "MO_ACCT_BAL.json",
+        "mo_acct_bal_hive.json",
+        "mo_acct_bal_transit.json",
+        "MO_ACCT_LMT.json",
+        "mo_acct_lmt_hive.json",
+        "mo_acct_lmt_transit.json",
+        "prod_mo_snap.json",
+        "si100001_cbs_medtl.json",
+        "si106006_svg_safjrn.json",
+        "si109010_loan_ilaext.json",
+        "si109012_loan_lnsext.json",
+        "si115002_remt_fttext.json",
+        "si115004_remt_iwttext.json",
+        "si553001_trt_cross_reference.json",
+        "si553004_trt_party_corp_profile.json",
+        "si553013_trt_party_financials.json",
+        "si553014_trt_party_global.json",
+        "si553016_trt_party_local.json",
+        "si553017_trt_party_party_relationship.json",
+        "si553022_trt_party_watchlist_match.json",
+        "si553048_trt_industry.json",
+        "si640006_d_cpdcrd.json",
+        "si640012_d_cpdstmt.json",
+        "si943001_ref_fcc_bank_origin_txn_code_1.json",
+        "si943001_ref_fcc_bank_origin_txn_code_2.json",
+        "si943002_cddc_aar_case_gcif.json",
+        "si943004_ref_fcc_sensitive_kw.json",
+        "si943006_cddc_info_company.json",
+        "si943007_cddc_officer_company.json",
+        "si943008_cddc_shareholder_company.json",
+        "si943010_cddc_info_business.json",
+        "tran_ref_core.json"
+    ]
+}

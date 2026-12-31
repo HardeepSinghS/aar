@@ -1,0 +1,1780 @@
+{
+    "name":  "si115002_remt_fttext",
+    "zone":  "Source Table - REDW",
+    "original_file":  "aar_entities/production/datasets/si115002_remt_fttext.json",
+    "type":  "hiveserver2",
+    "managed":  false,
+    "format":  null,
+    "connection":  "@virtual(hive-jdbc):my_eprd_vr_si",
+    "database":  "my_eprd_vr_si",
+    "table":  "si115002_remt_fttext",
+    "path":  null,
+    "mode":  "table",
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "tran_ref_id",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "tran_src_cd_id",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "debit_account_no_key",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "branch_code_key",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "src_branch_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wi_dbkey1",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "wi_trans_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "tran_ref_no",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "reimbursing_bank",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "value_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "currency",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ordering_customer",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ordering_institution",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "sender_correspondent",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "receiver_correspondent",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "intermediary_bank",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "bank_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "inter_bank_chip_prefix",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "inter_bank_chip_uid",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "inter_bank_fed_prefix",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "inter_bank_fedaba",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "inter_bank_other_prefix",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "inter_bank_other_no",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "inter_bank_account_no",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "inter_bank_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "inter_bank_address_1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "inter_bank_address_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "inter_bank_address_3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "inter_bank_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_w_inst_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "account_with_institution",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_w_inst_bankname",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_w_inst_chip_prefix",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_w_inst_chip_uid",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_w_inst_fed_prefix",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_w_inst_fed_aba",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_w_inst_other_prefix",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_w_inst_other_no",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_w_inst_account_no",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_w_inst_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_w_inst_address_1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_w_inst_address_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_w_inst_address_3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ben_cust_account_no",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ben_cust_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ben_cust_address",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "payment_details_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "payment_details",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "details_of_charges",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "bank_to_bank_information_1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "bank_to_bank_information_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "bank_to_bank_information_3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "bank_to_bank_information_4",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "bank_to_bank_information_5",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "bank_to_bank_information_6",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "bop_information",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "nostro_account_no",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "agent_type",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "tt_status",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "exchange_rate_type",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "payment_mode",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "debit_account_no",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "cheque_no",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "rate",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "forward_contract_no",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dealer_chit_no",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ringgit_amount",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "rm_fixed_indicator",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cable_indicator",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cable_amount",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "commission_indicator",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "commission_amount",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "ringgit_amount_remitted",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "debit_tran_code",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "tt_tran_code",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "pymt_to_ben_mode",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "nstr_convr_flag",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "nostro_account_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "program_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "foreign_amount",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "branch_code",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "reimburse_bankname",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "klcpd_info",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "klcpd_approval",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "reimburse_bank_city",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "currency_indicator",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "sup_id_1",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "sup_id_2",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "trans_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "sup_id_3",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "sup_id_4",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "fil33",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "when_entered_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "when_entered_time",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "when_entered_employee",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "when_entered_terminal",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "last_maint_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "last_maint_time",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "last_maint_employee",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "last_maint_terminal",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "approved_date_1",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "approved_date_2",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "approved_time_1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "approved_time_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "approved_employee_1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "approved_employee_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "approved_terminal_1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "approved_terminal_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "reviewed_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "reviewed_time",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "reviewed_employee",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "reviewed_terminal",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "bank_opr_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "code_1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "slash_1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "description_1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "code_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "slash_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "description_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "code_3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "slash_3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "description_3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "code_4",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "slash_4",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "description_4",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tran_type_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "currency_33b",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "instructed_amount",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "exchange_rate",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "third_reimb_bank",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "currency_71f",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "s_charges",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "currency_71g",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "r_charges",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "ex_rate_36",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "create_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "tt_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "process_tran_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "sender_contact",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "sender_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tt_src",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "sfp_refno",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "sfp_cycle",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "ack_status",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "dest_country",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "nstr_chrgs_rate2",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "cross_curr",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "nstr_chrgs_fca2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "bop_remitter_status",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "bop_ben_status",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "bop_foreign_workers",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "bop_party",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "bop_relationship",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "bop_purpose_code",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "bop_purpose_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tag50_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "sender_idno",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "sender_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "issuer_ctry",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "bene_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "region_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "bene_code",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "beneid_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "beneid_no",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "sender_ctry",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "sender_post",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "sender_city",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "concept",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "settlement_acct",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "fill21",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gst_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gst_amount",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "mt_msg_type",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "charges_debit_acct",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "charges_debit_acct_ccy",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "currency_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tag77_regl_report_1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tag77_regl_report_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tag77_regl_report_3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "our_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "filler",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tag59_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "resend_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "org_tran_ref_no",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tag53_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tag53_account_no",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tag53_bank_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tag53_bank_address_1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tag53_bank_address_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tag53_bank_address_3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tag54_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tag54_account_no",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tag54_bank_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tag54_bank_address_1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tag54_bank_address_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tag54_bank_address_3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tag55_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tag55_account_no",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tag55_bank_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tag55_bank_address_1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tag55_bank_address_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tag55_bank_address_3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "bop_purpose_code_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "sender_occp_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "sender_occp_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "bene_occp_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "bene_occp_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "eutr_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "nostro_charges_fca",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "nostro_charges_myr",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "nostro_charges_rate",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "nstr_chrgs_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "nstr_chrgs_ccy",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "nstr_chrgs_gst_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "nstr_chrgs_gst_fcamt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "nstr_chrgs_gst_rmamt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "tot_nstr_chrgs_fcamt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "tot_nstr_chrgs_rmamt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "nstr_chrgs_gl_acno",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "nstr_chrgs_fca_trnno",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "svc_chrgs_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "svc_chrgs_ccy",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "svc_chrgs_fcamt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "svc_chrgs_rmamt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "svc_chrgs_rate",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "svc_chrgs_gst_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "svc_chrgs_gst_fcamt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "svc_chrgs_gst_rmamt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "tot_svc_chrgs_fcamt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "tot_svc_chrgs_rmamt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "svc_chrgs_gl_acno",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "svc_chrgs_fca_trnno",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cable_chrgs_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cable_chrgs_ccy",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cable_chrgs_fcamt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "cable_chrgs_rmamt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "cable_chrgs_rate",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "cable_chrgs_gst_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cable_chrgs_gst_fcamt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "cable_chrgs_gst_rmamt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "tot_cable_chrgs_fcamt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "tot_cable_chrgs_rmamt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "cable_chrgs_gl_acno",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cable_chrgs_fca_trnno",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "fca_currency",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "debit_fca_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "nstr_chrgs_rev_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "svc_chrgs_rev_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cable_chrgs_rev_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "mfca_reval_rate",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "deal_no",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "deal_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "multi_rate_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gst_invoice",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "nstr_dc_flag",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "nstr_chrgs_ccy_dr",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "nstr_chrgs_fc_dr",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "nstr_chrgs_rm_dr",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "nstr_chrgs_rate_dr",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "nstr_chrgs_gst_type_dr",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "nstr_chrgs_gst_fc_dr",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "nstr_chrgs_gst_rm_dr",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "tot_nstr_chrgs_fc_dr",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "tot_nstr_chrgs_rm_dr",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "global_ref",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "filler_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dbkey2",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "tt_ref2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rec_id2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "trans_date2",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "branch_code2",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "tag77_regl_report",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "end_to_end_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "instr_cdtr_agt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "purpose_prtry_cd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "purpose_prtry",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "instg_ragt_adr_bldgnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "instg_ragt_adr_twnnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "instg_ragt_adr_ctry",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "instd_ragt_adr_bldgnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "instd_ragt_adr_twnnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "instd_ragt_adr_ctry",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dbtr_adr_dept",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dbtr_adr_subdept",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dbtr_adr_strtnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dbtr_adr_bldgnb",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dbtr_adr_bldgnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dbtr_adr_flr",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dbtr_adr_pstbx",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dbtr_adr_room",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dbtr_adr_pstcd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dbtr_adr_twnnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dbtr_adr_twnlcnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dbtr_adr_dstrctnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dbtr_adr_ctry_sdv",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dbtr_adr_ctry",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dbtr_ctryofres",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dbtr_cityof_birth",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dbtr_ctryof_birth",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dbtr_id_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dbtr_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dbtr_oid_anybic",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtr_adr_dept",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtr_adr_subdept",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtr_adr_strtnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtr_adr_bldgnb",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtr_adr_bldgnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtr_adr_flr",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtr_adr_pstbx",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtr_adr_room",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtr_adr_pstcd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtr_adr_twnnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtr_adr_twnlcnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtr_adr_dstrctnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtr_adr_ctry_sdv",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtr_adr_ctry",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtr_ctryofres",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtr_id_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtr_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtr_oid_anybic",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtr_oid_lei",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtr_iban",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtragt_iban",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtragt_clr_sysid",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtragt_mmb_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtragt_adr_dept",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtragt_adr_subdept",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtragt_adr_strtnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtragt_adr_bldgnb",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtragt_adr_bldgnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtragt_adr_flr",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtragt_adr_pstbx",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtragt_adr_room",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtragt_adr_pstcd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtragt_adr_twnnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtragt_adr_twnlcnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtragt_adr_dstrctnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtragt_adr_ctry_sdv",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtragt_adr_ctry",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "udbtr_adr_dept",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "udbtr_adr_subdept",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "udbtr_adr_strtnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "udbtr_adr_bldgnb",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "udbtr_adr_bldgnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "udbtr_adr_flr",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "udbtr_adr_pstbx",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "udbtr_adr_room",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "udbtr_adr_pstcd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "udbtr_adr_twnnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "udbtr_adr_twnlcnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "udbtr_adr_dstrctnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "udbtr_adr_ctry_sdv",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "udbtr_adr_ctry",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "udbtr_ctryofres",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "udbtr_id_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "udbtr_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dbtr_agt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "filler3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dbkey3",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "tt_ref3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rec_id3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "trans_date3",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "branch_code3",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "udbtr_nm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "udbtr_oid_anybic",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "udbtr_oid_lei",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "intrmy_agt1_adr_dept",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "intrmy_agt1_adr_subdept",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "intrmy_agt1_adr_strtnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "intrmy_agt1_adr_bldgnb",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "intrmy_agt1_adr_bldgnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "intrmy_agt1_adr_flr",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "intrmy_agt1_adr_pstbx",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "intrmy_agt1_adr_room",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "intrmy_agt1_adr_pstcd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "intrmy_agt1_adr_twnnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "intrmy_agt1_adr_twnlcnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "intrmy_agt1_adr_dstrctnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "intrmy_agt1_adr_ctry_sdv",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "intrmy_agt1_adr_ctry",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "intrmy_agt1_iban",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "intrmy_agt1_clr_sysid",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "intrmy_agt1_mmb_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "initgpty_nm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "initgpty_id_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "initgpty_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "initgpty_oid_lei",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "initgpty_oid_anybic",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "initgpty_adr_dept",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "initgpty_adr_subdept",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "initgpty_adr_strtnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "initgpty_adr_bldgnb",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "initgpty_adr_bldgnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "initgpty_adr_flr",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "initgpty_adr_pstbx",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "initgpty_adr_room",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "initgpty_adr_pstcd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "initgpty_adr_twnnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "initgpty_adr_twnlcnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "initgpty_adr_dstrctnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "initgpty_adr_ctry_sdv",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "initgpty_adr_ctry",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "initgpty_ctryofres",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucdtr_nm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucdtr_id_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucdtr_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucdtr_oid_lei",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucdtr_oid_anybic",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucdtr_adr_dept",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucdtr_adr_subdept",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucdtr_adr_strtnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucdtr_adr_bldgnb",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucdtr_adr_bldgnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucdtr_adr_flr",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucdtr_adr_pstbx",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucdtr_adr_room",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucdtr_adr_pstcd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucdtr_adr_twnnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucdtr_adr_twnlcnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucdtr_adr_dstrctnm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucdtr_adr_ctry_sdv",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucdtr_adr_ctry",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucdtr_ctryofres",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dbtr_nm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtr_nm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cdtragt_nm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "intrmy_agt1_nm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "filler4",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ctl_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "file_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "record_deleted_flag",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "start_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "end_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "end_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "update_process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "update_process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "year",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "month",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "day",
+                       "type":  "string"
+                   }
+               ]
+}

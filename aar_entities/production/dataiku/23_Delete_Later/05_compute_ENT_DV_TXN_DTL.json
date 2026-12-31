@@ -1,0 +1,37 @@
+{
+    "name":  "compute_ENT_DV_TXN_DTL",
+    "zone":  "Delete Later",
+    "execution_order_in_zone":  5,
+    "global_dag_level":  8,
+    "type":  "hive",
+    "engine":  "HIVESERVER2",
+    "inputs":  [
+                   "ENT_DV_TXN_DTL_CA",
+                   "ENT_DV_TXN_DTL_SA",
+                   "CUST_PRFL_DLY_SNAP"
+               ],
+    "outputs":  [
+                    "ENT_DV_TXN_DTL"
+                ],
+    "upstream_recipes":  [
+                             "compute_CUST_PRFL_DLY_SNAP",
+                             "compute_ENT_DV_TXN_DTL_CA",
+                             "compute_ENT_DV_TXN_DTL_SA"
+                         ],
+    "downstream_recipes":  [
+                               "compute_ENT_DLY_ACCT_TXN_SUM",
+                               "compute_ENT_MO_ACCT_ACTV_SUM",
+                               "compute_ENT_MO_DOM_TXN_SUM",
+                               "compute_ENT_MO_DOMESTIC_CA_TXN_SUM",
+                               "compute_ENT_MO_REV_ACCT_MTRC",
+                               "compute_ENT_YR_REV_CNTPTY_TXN_SUM"
+                           ],
+    "variables_referenced":  [
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year"
+                             ],
+    "code_file":  "05_compute_ENT_DV_TXN_DTL.sql",
+    "original_config_file":  "aar_entities/production/recipes/compute_ENT_DV_TXN_DTL.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_ENT_DV_TXN_DTL.hive"
+}

@@ -1,0 +1,240 @@
+{
+    "name":  "cust_mo_snap",
+    "zone":  "Source Table - REDW",
+    "original_file":  "aar_entities/production/datasets/cust_mo_snap.json",
+    "type":  "hiveserver2",
+    "managed":  false,
+    "format":  null,
+    "connection":  "@virtual(hive-jdbc):my_eprd_td_hdp_transit",
+    "database":  "my_eprd_td_hdp_transit",
+    "table":  "cust_mo_snap",
+    "path":  null,
+    "mode":  "table",
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "cust_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "me_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "cust_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cntpty_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cust_clas",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cust_nm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gcif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cust_num",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cust_segmt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "borwg_cust_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cust_rltnshp_strt_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "mkt_segmt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "sub_mkt_segmt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "sub_sub_mkt_segmt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "srvc_cd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "new_ic_num",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "other_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "other_id_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "bumiputera_flg",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "home_brnch_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "regd_ctry_cd",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "perm_ctry_cd",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "cust_src_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "staff_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "active_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cust_shrt_nm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "fin_inst_grp_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "spl_mention_acct_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "watch_list_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "indrl_sectr_cd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "bnm_asgn_num",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "drctr_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "intco_cd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "bkrpt_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "other_id_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "other_id_type_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "islamic_wealth_management_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "customer_type_code",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "ucif_cust_num",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "mgisc_cd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rel_mgr_num",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rel_mgr_nm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "crs_status_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "fatca_status_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "pdpa_marketg_consent",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "workplus_status_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "start_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "end_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "start_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "end_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "record_deleted_flag",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ctl_id",
+                       "type":  "smallint"
+                   },
+                   {
+                       "name":  "process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "update_process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "update_process_id",
+                       "type":  "int"
+                   }
+               ]
+}

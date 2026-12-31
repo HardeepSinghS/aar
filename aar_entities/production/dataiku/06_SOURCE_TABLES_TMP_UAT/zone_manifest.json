@@ -1,0 +1,124 @@
+{
+    "zone_folder":  "06_SOURCE_TABLES_TMP_UAT",
+    "zone_name":  "SOURCE TABLES TMP - UAT",
+    "category":  "UAT Staging (Multi-Level L0-L5)",
+    "original_zone_file":  "aar_entities/production/zones/HTZannn.json",
+    "dag_level_range":  "L0–L5",
+    "upstream_zones":  [
+                           "08_CUST_PRFL_DLY_SNAP"
+                       ],
+    "downstream_zones":  [
+                             "08_CUST_PRFL_DLY_SNAP",
+                             "09_CUST_ACCT_REL_DLY_SNAP",
+                             "15_CNTPTY_TXN"
+                         ],
+    "variables_referenced":  [
+                                 "fcc_txn_end_date",
+                                 "fcc_txn_start_date",
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year",
+                                 "projectKey"
+                             ],
+    "recipe_count":  6,
+    "dataset_count":  9,
+    "recipes":  [
+                    {
+                        "order":  1,
+                        "global_dag_level":  0,
+                        "name":  "compute_acct_mo_snap_hive_uat",
+                        "type":  "sql_query",
+                        "code_file":  "01_compute_acct_mo_snap_hive_uat.sql",
+                        "config_file":  "01_compute_acct_mo_snap_hive_uat.json",
+                        "inputs":  [
+                                       "ACCT_MO_SNAP_UAT"
+                                   ],
+                        "outputs":  [
+                                        "acct_mo_snap_hive_uat"
+                                    ]
+                    },
+                    {
+                        "order":  2,
+                        "global_dag_level":  0,
+                        "name":  "compute_cust_mo_snap_hive_uat",
+                        "type":  "sql_query",
+                        "code_file":  "02_compute_cust_mo_snap_hive_uat.sql",
+                        "config_file":  "02_compute_cust_mo_snap_hive_uat.json",
+                        "inputs":  [
+                                       "CUST_MO_SNAP_UAT"
+                                   ],
+                        "outputs":  [
+                                        "cust_mo_snap_hive_uat"
+                                    ]
+                    },
+                    {
+                        "order":  3,
+                        "global_dag_level":  0,
+                        "name":  "compute_prod_mo_snap_hive_uat",
+                        "type":  "sql_query",
+                        "code_file":  "03_compute_prod_mo_snap_hive_uat.sql",
+                        "config_file":  "03_compute_prod_mo_snap_hive_uat.json",
+                        "inputs":  [
+                                       "PROD_MO_SNAP_UAT"
+                                   ],
+                        "outputs":  [
+                                        "prod_mo_snap_hive_uat"
+                                    ]
+                    },
+                    {
+                        "order":  4,
+                        "global_dag_level":  3,
+                        "name":  "compute_review_acct_uat",
+                        "type":  "hive",
+                        "code_file":  "04_compute_review_acct_uat.sql",
+                        "config_file":  "04_compute_review_acct_uat.json",
+                        "inputs":  [
+                                       "CUST_PRFL_DLY_SNAP",
+                                       "acct_mo_snap_hive_uat"
+                                   ],
+                        "outputs":  [
+                                        "review_acct_uat"
+                                    ]
+                    },
+                    {
+                        "order":  5,
+                        "global_dag_level":  4,
+                        "name":  "compute_review_acct_uat_teradata",
+                        "type":  "python",
+                        "code_file":  "05_compute_review_acct_uat_teradata.py",
+                        "config_file":  "05_compute_review_acct_uat_teradata.json",
+                        "inputs":  [
+                                       "review_acct_uat"
+                                   ],
+                        "outputs":  [
+                                        "review_acct_uat_teradata"
+                                    ]
+                    },
+                    {
+                        "order":  6,
+                        "global_dag_level":  5,
+                        "name":  "compute_annual_adb_uat",
+                        "type":  "sql_query",
+                        "code_file":  "06_compute_annual_adb_uat.sql",
+                        "config_file":  "06_compute_annual_adb_uat.json",
+                        "inputs":  [
+                                       "review_acct_uat_teradata",
+                                       "MO_ACCT_BAL"
+                                   ],
+                        "outputs":  [
+                                        "annual_adb_uat"
+                                    ]
+                    }
+                ],
+    "datasets":  [
+                     "acct_mo_snap_hive_uat.json",
+                     "ACCT_MO_SNAP_UAT.json",
+                     "annual_adb_uat.json",
+                     "cust_mo_snap_hive_uat.json",
+                     "CUST_MO_SNAP_UAT.json",
+                     "prod_mo_snap_hive_uat.json",
+                     "PROD_MO_SNAP_UAT.json",
+                     "review_acct_uat.json",
+                     "review_acct_uat_teradata.json"
+                 ]
+}

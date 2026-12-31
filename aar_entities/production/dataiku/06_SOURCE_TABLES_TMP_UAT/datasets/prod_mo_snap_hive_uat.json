@@ -1,0 +1,100 @@
+{
+    "name":  "prod_mo_snap_hive_uat",
+    "zone":  "SOURCE TABLES TMP - UAT",
+    "original_file":  "aar_entities/production/datasets/prod_mo_snap_hive_uat.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_prod_mo_snap_hive_uat",
+    "path":  "/${projectKey}/prod_mo_snap_hive_uat",
+    "mode":  null,
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "PROD_ID",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "HIERY_TYPE",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "PROD_CD",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "PROD_DESC",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "PROD_LEVEL5_DESC",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "PROD_CD_LEVEL5",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "PROD_LEVEL4_DESC",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "PROD_CD_LEVEL4",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "PROD_LEVEL3_DESC",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "PROD_CD_LEVEL3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "PROD_LEVEL2_DESC",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "PROD_CD_LEVEL2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "PROD_LEVEL1_DESC",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "PROD_CD_LEVEL1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "PROD_LEVEL0_DESC",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "PROD_CD_LEVEL0",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "START_TS",
+                       "type":  "datetimenotz"
+                   },
+                   {
+                       "name":  "END_TS",
+                       "type":  "datetimenotz"
+                   },
+                   {
+                       "name":  "START_DATE",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "END_DATE",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "RN",
+                       "type":  "bigint"
+                   }
+               ]
+}

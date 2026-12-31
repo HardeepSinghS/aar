@@ -1,0 +1,52 @@
+{
+    "name":  "annual_adb_uat",
+    "zone":  "SOURCE TABLES TMP - UAT",
+    "original_file":  "aar_entities/production/datasets/annual_adb_uat.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_annual_adb_uat",
+    "path":  "/${projectKey}/annual_adb_uat",
+    "mode":  null,
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "txn_strt_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "txn_end_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_num",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_id",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "acct_id_acct_bal",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "avg_annual_adb",
+                       "type":  "float"
+                   },
+                   {
+                       "name":  "n_months_data",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "acct_opnd_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "acct_clsd_dt",
+                       "type":  "dateonly"
+                   }
+               ]
+}

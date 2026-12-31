@@ -1,0 +1,51 @@
+{
+    "name":  "ENT_ACCT_COMMENT",
+    "zone":  "FINAL_OUTPUT",
+    "original_file":  "aar_entities/production/datasets/ENT_ACCT_COMMENT.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_ENT_ACCT_COMMENT",
+    "path":  "/${projectKey}/ENT_ACCT_COMMENT",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/year=%{year}/month=%{month}/day=%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "gcif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wrkf_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_num",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prod_hldng_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "flag_writeup",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_comment_block",
+                       "type":  "string"
+                   }
+               ]
+}

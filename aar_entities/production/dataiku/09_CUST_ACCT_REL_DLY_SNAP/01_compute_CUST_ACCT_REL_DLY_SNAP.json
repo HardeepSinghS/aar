@@ -1,0 +1,60 @@
+{
+    "name":  "compute_CUST_ACCT_REL_DLY_SNAP",
+    "zone":  "CUST_ACCT_REL_DLY_SNAP",
+    "execution_order_in_zone":  1,
+    "global_dag_level":  6,
+    "type":  "hive",
+    "engine":  "HIVESERVER2",
+    "inputs":  [
+                   "prod_mo_snap",
+                   "cdd_mo_acct_bal",
+                   "acct_mo_snap",
+                   "prod_mo_snap_hive_uat",
+                   "acct_mo_snap_hive_uat",
+                   "mo_acct_bal_hive",
+                   "annual_adb_uat",
+                   "CUST_PRFL_DLY_SNAP"
+               ],
+    "outputs":  [
+                    "CUST_ACCT_REL_DLY_SNAP"
+                ],
+    "upstream_recipes":  [
+                             "compute_acct_mo_snap_hive_uat",
+                             "compute_annual_adb_uat",
+                             "compute_CUST_PRFL_DLY_SNAP",
+                             "compute_mo_acct_bal_hive",
+                             "compute_prod_mo_snap_hive_uat"
+                         ],
+    "downstream_recipes":  [
+                               "compute_CA",
+                               "compute_CA_12",
+                               "compute_CA_3",
+                               "compute_CA2",
+                               "compute_chech",
+                               "compute_CUST_ACCT_REL_DLY_SNAP_SAMPLE",
+                               "compute_DV_TXN_DTL_CA_MOD",
+                               "compute_ENT_ACCT_REV_REF",
+                               "compute_ENT_ACCT_RISK_PRFL",
+                               "compute_ENT_DV_TXN_DTL_CA",
+                               "compute_ENT_DV_TXN_DTL_NEW",
+                               "compute_ENT_DV_TXN_DTL_SA",
+                               "compute_ENT_MO_DOMESTIC_CA_TXN_SUM",
+                               "compute_ENT_MO_DOMESTIC_SA_TXN_SUM",
+                               "compute_ENT_MO_SUSPC_CARD_ASES",
+                               "compute_ENT_MO_SUSPC_LN_HP_ASES",
+                               "compute_ENT_REMT_TXN_DTL",
+                               "compute_MISSING_CA_TXN",
+                               "compute_SA1_Test",
+                               "compute_SA2_Test",
+                               "compute_SA3_Test"
+                           ],
+    "variables_referenced":  [
+                                 "cdd_mo_bal_latest_partition",
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year"
+                             ],
+    "code_file":  "01_compute_CUST_ACCT_REL_DLY_SNAP.sql",
+    "original_config_file":  "aar_entities/production/recipes/compute_CUST_ACCT_REL_DLY_SNAP.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_CUST_ACCT_REL_DLY_SNAP.hive"
+}

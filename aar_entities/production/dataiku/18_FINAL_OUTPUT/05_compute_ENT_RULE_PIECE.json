@@ -1,0 +1,28 @@
+{
+    "name":  "compute_ENT_RULE_PIECE",
+    "zone":  "FINAL_OUTPUT",
+    "execution_order_in_zone":  5,
+    "global_dag_level":  13,
+    "type":  "hive",
+    "engine":  "HIVESERVER2",
+    "inputs":  [
+                   "ENT_GENERATED_RULE"
+               ],
+    "outputs":  [
+                    "ENT_RULE_PIECE"
+                ],
+    "upstream_recipes":  [
+                             "compute_ENT_GENERATED_RULE"
+                         ],
+    "downstream_recipes":  [
+                               "compute_ENT_ACCT_COMMENT"
+                           ],
+    "variables_referenced":  [
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year"
+                             ],
+    "code_file":  "05_compute_ENT_RULE_PIECE.sql",
+    "original_config_file":  "aar_entities/production/recipes/compute_ENT_RULE_PIECE.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_ENT_RULE_PIECE.hive"
+}

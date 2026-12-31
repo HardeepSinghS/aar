@@ -1,0 +1,53 @@
+{
+    "zone_folder":  "16_ENT_ACCT_RISK_PRFL",
+    "zone_name":  "ENT_ACCT_RISK_PRFL",
+    "category":  "Core Pipeline (Account Risk Profile)",
+    "original_zone_file":  "aar_entities/production/zones/paEAF0I.json",
+    "dag_level_range":  "L11",
+    "upstream_zones":  [
+                           "08_CUST_PRFL_DLY_SNAP",
+                           "09_CUST_ACCT_REL_DLY_SNAP",
+                           "12_ENT_MO_SUSPC_CARD_ASES",
+                           "13_MO_SUSPC_LN_HP_ASES",
+                           "14_TXN_Zone",
+                           "15_CNTPTY_TXN"
+                       ],
+    "downstream_zones":  [
+                             "17_END_CUST_RISK_PRFL",
+                             "18_FINAL_OUTPUT"
+                         ],
+    "variables_referenced":  [
+                                 "fcc_txn_end_date",
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year"
+                             ],
+    "recipe_count":  1,
+    "dataset_count":  1,
+    "recipes":  [
+                    {
+                        "order":  1,
+                        "global_dag_level":  11,
+                        "name":  "compute_ENT_ACCT_RISK_PRFL",
+                        "type":  "hive",
+                        "code_file":  "01_compute_ENT_ACCT_RISK_PRFL.sql",
+                        "config_file":  "01_compute_ENT_ACCT_RISK_PRFL.json",
+                        "inputs":  [
+                                       "CUST_PRFL_DLY_SNAP",
+                                       "CUST_ACCT_REL_DLY_SNAP",
+                                       "ENT_YR_REV_ACCT_MTRC",
+                                       "ENT_DLY_ACCT_TXN_SUM",
+                                       "ENT_MO_REV_ACCT_MTRC",
+                                       "ENT_MO_SUSPC_CC_ASES",
+                                       "ENT_MO_SUSPC_LN_HP_ASES",
+                                       "ENT_YR_REV_ACCT_CNTPTY_CR_RNK"
+                                   ],
+                        "outputs":  [
+                                        "ENT_ACCT_RISK_PRFL"
+                                    ]
+                    }
+                ],
+    "datasets":  [
+                     "ENT_ACCT_RISK_PRFL.json"
+                 ]
+}

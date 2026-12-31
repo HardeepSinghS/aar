@@ -1,0 +1,46 @@
+{
+    "zone_folder":  "13_MO_SUSPC_LN_HP_ASES",
+    "zone_name":  "MO_SUSPC_LN_HP_ASES",
+    "category":  "Core Pipeline (Non-CASA Loans/HP)",
+    "original_zone_file":  "aar_entities/production/zones/NEv2Bs4.json",
+    "dag_level_range":  "L7",
+    "upstream_zones":  [
+                           "01_Source_Table_REDW",
+                           "09_CUST_ACCT_REL_DLY_SNAP"
+                       ],
+    "downstream_zones":  [
+                             "16_ENT_ACCT_RISK_PRFL"
+                         ],
+    "variables_referenced":  [
+                                 "cdd_mo_bal_latest_partition",
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year"
+                             ],
+    "recipe_count":  1,
+    "dataset_count":  1,
+    "recipes":  [
+                    {
+                        "order":  1,
+                        "global_dag_level":  7,
+                        "name":  "compute_ENT_MO_SUSPC_LN_HP_ASES",
+                        "type":  "hive",
+                        "code_file":  "01_compute_ENT_MO_SUSPC_LN_HP_ASES.sql",
+                        "config_file":  "01_compute_ENT_MO_SUSPC_LN_HP_ASES.json",
+                        "inputs":  [
+                                       "mo_acct_bal_transit",
+                                       "mo_acct_lmt_transit",
+                                       "CUST_ACCT_REL_DLY_SNAP",
+                                       "mo_acct_bal_hive",
+                                       "mo_acct_lmt_hive",
+                                       "cdd_mo_acct_bal"
+                                   ],
+                        "outputs":  [
+                                        "ENT_MO_SUSPC_LN_HP_ASES"
+                                    ]
+                    }
+                ],
+    "datasets":  [
+                     "ENT_MO_SUSPC_LN_HP_ASES.json"
+                 ]
+}

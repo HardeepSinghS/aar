@@ -1,0 +1,1368 @@
+{
+    "name":  "si109010_loan_ilaext",
+    "zone":  "Source Table - REDW",
+    "original_file":  "aar_entities/production/datasets/si109010_loan_ilaext.json",
+    "type":  "hiveserver2",
+    "managed":  false,
+    "format":  null,
+    "connection":  "@virtual(hive-jdbc):my_eprd_tb_si",
+    "database":  "my_eprd_tb_si",
+    "table":  "si109010_loan_ilaext",
+    "path":  null,
+    "mode":  "table",
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "account_number",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "description_",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "inst_struc_number",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_status",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_type_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "customer_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "secondary_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "relationship_code_1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "relationship_code_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "relationship_code_3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "relationship_code_4",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "relationship_code_5",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "current_balance",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "frb_float",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "original_advance",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "remaining_advance",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "beginning_balance",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "credit_payin",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "accrual_amount",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "accrual_amount_ytd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "accrual_amount_ltd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rate",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "bal_acct_type_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "coupon_trans_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "federal_reserve_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "id_number",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "coupon_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "sic_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "term_of_account",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "date_opened",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "date_opened_europe",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "control_description",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "stmt_open_bal",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "work_date1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "date_created",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "current_process_date",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "date_today",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "all_floats",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "primary_cust",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "secondary_cust",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "guarantor_no",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "interest_amt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "accrual_start_date",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "accrcyc_start_date",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "last_activity_date",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "time_last_activity",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_legal",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_external",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_refsec",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_no_ibt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_no_debit",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_no_extcl",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_signature_different",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_collection",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_joint_account",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_staff",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_ntc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_home_account",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_account_payee_reject",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_collection_cheque",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_difficult_account",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_doubtful_account",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_arrears",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_safe_customer",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_mischk",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_misnochk",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_aps_stop",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_bankcrupt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_bkp_proc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_liquidation",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_receivership",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_mental",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_death",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_bnm_list",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_bad_customer",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_vip",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_notes",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_statement_to_branch",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_no_statement",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_no_atm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_lost_card",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_si_overdraft",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_warning",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_au_standing_instrction",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_od_call",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_od_oc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_private_banking_cust",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_statement_exempted",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_no_reminders",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_rescheduled",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_restructured",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_nochqbk",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_refclmc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_phone",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_pab",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id_pbb",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "primary_account_ctr",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "date_closed",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_class_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "hold_cd_other",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "hold_cd_earmark",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "hold_cd_lien_loan",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "hold_cd_liquidation",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "hold_cd_judgement",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "hold_cd_mental",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "hold_cd_lost_passbook",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "hold_cd_doubtful_account",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "hold_cd_legal_action",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "hold_cd_death",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "hold_cd_garnishment",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "hold_cd_special_mention_acc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "hold_cd_bancruptcy",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "hold_cd_refereal",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "hold_cd_legal_block",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "hold_cd_bacnruptcy_process",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "hold_cd_eftpos_hold",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "hold_cd_lien_others",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "hold_cd_reclassificy_reject",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "hold_cd_ins_tpd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "hold_cd_not_ibt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "hold_cd_lien_sma",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "hold_cd_sea_neg",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "hold_cd_extacneg",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "hold_cd_redemp_recd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "hold_cd_doubtful_trade_bill",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "hold_cd_bal_inq_reject",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "hold_cd_no_interest",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "hold_cd_no_penalty",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "hold_cd_smf_hold",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "date_entered",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "source_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "note_date",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "daily_accrual",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "iso_currency_alpha_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "employee_entered",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "hold_amount",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "stmt_to_guarantor",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "interest_method",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "interest_due_date",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "bicc_period",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "instalment_amt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "principal_pymt_freq",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "interest_pymt_freq",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "first_inst_date",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "principal_pymt_due_date",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "interest_pymt_due_date",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "date_last_advance",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "days_delayed",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "inst_in_arrears",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "months_inst_arrears",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "interest_in_arrears",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "months_interest_arrears",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "miscellaneous_charges",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "interest_in_suspense",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "original_gpp",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "outstanding_gpp",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "original_poc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "outstanding_poc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cushion_period_markup",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "monthly_int_amt1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "monthly_int_amt2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "monthly_int_amt3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "monthly_int_amt4",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "monthly_int_amt5",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "monthly_int_amt6",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "monthly_int_amt7",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "monthly_int_amt8",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "monthly_int_amt9",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "monthly_int_amt10",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "monthly_int_amt11",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "monthly_int_amt12",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "note_secured_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "marginal_amt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "fixed_payment_amount",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "total_pay_date",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "property_value",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "security_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "valuation_date",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "insurance_policy_number",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ins_due_date",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "insurance_amt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "buss_entp_loan_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "monthly_iis",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "iis_written_back",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "old_passbook_balance",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "commitment_decrease_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "effective_date",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "effective_date_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "effective_date_3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "effective_date_4",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "effective_date_5",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "interest_rate_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rate_1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rate_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rate_3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rate_4",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rate_5",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "interest_code_1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "interest_code_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "interest_code_3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "interest_code_4",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "interest_code_5",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "duration_1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "duration_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "duration_3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "duration_4",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "duration_5",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "selling_price_rate",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "blr_rate",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ceiling_margin_rate",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "progress_int_amt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "progress_int_ytd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "progress_int_ltd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "penalty_amount",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "penalty_amount_ytd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "penalty_amount_ltd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "misc_charges",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "misc_charges_ytd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "misc_charges_ltd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "interest_paid",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "interest_paid_ytd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "interest_paid_ltd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "interest_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "contract_number",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "int_paid_prior_year",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "facility_no",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "lis_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "int_start_date",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "security_type_bba",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "title_",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "title_number",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "property_lot_number",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "mukim",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "daerah",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "negeri",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "building_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "structure",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "number_of_storey",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "insurance_type_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "date_1st_release",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "facility_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "text_id2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "restruct_date",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "resched_date",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "curr_rollover",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "next_rollover",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "int_cap_freq",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "variance_rate",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "int_cap_date",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "original_dd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "compensating_balance",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gl_current_balance",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "interest_earned",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "recalc_paymnt_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "variable_si_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ins_co",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "default_clause_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "grs_instalment_date",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "grs_percentage",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "interest_earn",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "comm_charge_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "exit_penalty_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "hbt_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cso_pfno",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "lg_pfno",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "curr_rollover_rate",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "next_rollover_rate",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "outstanding_admin_chg",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "admin_charges_mth",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "admin_charges_ytd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "admin_charges_ltd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "months_admin_charges",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "repymt_option",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "corp_staff_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "repymt_percent",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "serv_int_yrs",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "maturity_date",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "amount_of_charges",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "default_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "default_rate",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "finance_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "total_asset_price",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "total_next_pay_date",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "excess_pymt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "commfees_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "expiry_avail_period",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "extended_avail_period",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "amount_to_write_back",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "nfc_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "nfc_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "vacant_poss_date",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "excess_pymt_penalty_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "excess_pymt_penalty_exp",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "no_instal_exempted",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "excess_pymt_penalty_mth",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "excess_pymt_penalty_ytd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "excess_pymt_penalty_ltd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "supress_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "outstanding_penalty",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rta_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "sub_market_segment",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "beginning_penalty",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "beginning_miscint",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "days_past_due",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "monthly_pymt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gst_outstanding",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gst_ytd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gst_ltd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "sold_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "current_1st_due_date",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "npl_date",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cust_req_stmt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "m2u_active_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "all_in_rate",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "filler",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rate_ptr",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cof_yr_1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cof_yr_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cof_yr_3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cof_yr_4",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cof_yr_5",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "curr_cof_yr",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cof_rate",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "first_instl_p_due_dd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "first_int_p_due_dd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ctl_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "file_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "record_deleted_flag",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "start_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "end_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "end_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "update_process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "update_process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "year",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "month",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "day",
+                       "type":  "string"
+                   }
+               ]
+}

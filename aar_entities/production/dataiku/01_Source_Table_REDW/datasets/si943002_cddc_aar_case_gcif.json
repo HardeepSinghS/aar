@@ -1,0 +1,100 @@
+{
+    "name":  "si943002_cddc_aar_case_gcif",
+    "zone":  "Source Table - REDW",
+    "original_file":  "aar_entities/production/datasets/si943002_cddc_aar_case_gcif.json",
+    "type":  "hiveserver2",
+    "managed":  false,
+    "format":  null,
+    "connection":  "@virtual(hive-jdbc):my_eprd_tb_si",
+    "database":  "my_eprd_tb_si",
+    "table":  "si943002_cddc_aar_case_gcif",
+    "path":  null,
+    "mode":  "table",
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "v_ucif_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_cust_cif_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_party_class",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "workflow_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_workflow_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "workflow_create_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "tran_start_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "tran_end_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "ctl_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "file_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "record_deleted_flag",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "start_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "end_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "end_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "update_process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "update_process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "year",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "month",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "day",
+                       "type":  "string"
+                   }
+               ]
+}

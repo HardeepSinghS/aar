@@ -1,0 +1,92 @@
+{
+    "name":  "tran_ref_core",
+    "zone":  "Source Table - REDW",
+    "original_file":  "aar_entities/production/datasets/tran_ref_core.json",
+    "type":  "hiveserver2",
+    "managed":  false,
+    "format":  null,
+    "connection":  "@virtual(hive-jdbc):my_eprd_tb_utl",
+    "database":  "my_eprd_tb_utl",
+    "table":  "tran_ref_core",
+    "path":  null,
+    "mode":  "table",
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "tran_src_cd_id",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "tran_cd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "src_ctl_id_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prod_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "src_chnl_cd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tran_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tran_hier_cd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ctl_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "file_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "record_deleted_flag",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "start_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "end_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "start_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "end_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "update_process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "update_process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "src_ctl_id",
+                       "type":  "int"
+                   }
+               ]
+}

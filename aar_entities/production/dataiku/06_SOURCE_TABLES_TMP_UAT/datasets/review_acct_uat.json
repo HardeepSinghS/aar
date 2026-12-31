@@ -1,0 +1,84 @@
+{
+    "name":  "review_acct_uat",
+    "zone":  "SOURCE TABLES TMP - UAT",
+    "original_file":  "aar_entities/production/datasets/review_acct_uat.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_review_acct_uat",
+    "path":  "/${projectKey}/review_acct_uat",
+    "mode":  null,
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "cal_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "txn_strt_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "txn_end_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gcif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cust_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "nm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "acct_num",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_sts",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_clsd_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_opnd_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "acct_clsd_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "acct_sub_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prmry_cust_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "prod_id",
+                       "type":  "int"
+                   }
+               ]
+}

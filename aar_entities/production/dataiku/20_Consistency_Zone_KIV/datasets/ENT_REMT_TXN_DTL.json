@@ -1,0 +1,71 @@
+{
+    "name":  "ENT_REMT_TXN_DTL",
+    "zone":  "Consistency Zone - KIV",
+    "original_file":  "aar_entities/production/datasets/ENT_REMT_TXN_DTL.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "csv",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_ENT_REMT_TXN_DTL",
+    "path":  "/${projectKey}/ENT_REMT_TXN_DTL",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/%{year}/%{month}/%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "cal_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wrkf_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gcif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_num",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "txn_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "txn_prd_lbl",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "txn_ref",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cury",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "ctry_cd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dr_cr_ind",
+                       "type":  "string"
+                   }
+               ]
+}

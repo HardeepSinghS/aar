@@ -1,0 +1,56 @@
+{
+    "zone_folder":  "24_Unassigned_to_a_zone",
+    "zone_name":  "Unassigned to a zone",
+    "category":  "Unassigned Objects",
+    "original_zone_file":  null,
+    "dag_level_range":  "L0",
+    "upstream_zones":  [
+
+                       ],
+    "downstream_zones":  [
+
+                         ],
+    "variables_referenced":  [
+                                 "trt_party_table_day_key"
+                             ],
+    "recipe_count":  2,
+    "dataset_count":  6,
+    "recipes":  [
+                    {
+                        "order":  1,
+                        "global_dag_level":  0,
+                        "name":  "compute_acct_mo_snap_hive",
+                        "type":  "sql_query",
+                        "code_file":  "01_compute_acct_mo_snap_hive.sql",
+                        "config_file":  "01_compute_acct_mo_snap_hive.json",
+                        "inputs":  [
+                                       "ACCT_MO_SNAP_MOD"
+                                   ],
+                        "outputs":  [
+                                        "acct_mo_snap_hive"
+                                    ]
+                    },
+                    {
+                        "order":  2,
+                        "global_dag_level":  0,
+                        "name":  "compute_cust_prfl_dly_snap_mod",
+                        "type":  "hive",
+                        "code_file":  "02_compute_cust_prfl_dly_snap_mod.sql",
+                        "config_file":  "02_compute_cust_prfl_dly_snap_mod.json",
+                        "inputs":  [
+                                       "AAR_INDI_TEST.TEST_CUST_PRFL_DLY_SNAP"
+                                   ],
+                        "outputs":  [
+                                        "cust_prfl_dly_snap_mod"
+                                    ]
+                    }
+                ],
+    "datasets":  [
+                     "acct_mo_snap_hive.json",
+                     "ACCT_MO_SNAP_MOD.json",
+                     "cust_prfl_dly_snap_mod.json",
+                     "si943001_ref_fcc_bank_origin_txn_code.json",
+                     "si943009_cddc_financial_company.json",
+                     "si943013_ref_cddc_industry_type.json"
+                 ]
+}

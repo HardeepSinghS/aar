@@ -1,0 +1,36 @@
+{
+    "name":  "Sensitive_Keywords",
+    "zone":  "Source Table - Manual",
+    "original_file":  "aar_entities/production/datasets/Sensitive_Keywords.json",
+    "type":  "UploadedFiles",
+    "managed":  false,
+    "format":  "excel",
+    "connection":  "HDFS_WRITE",
+    "database":  null,
+    "table":  null,
+    "path":  null,
+    "mode":  null,
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "category",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "sensitive_keywords",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_party_class",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "col_3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "col_4",
+                       "type":  "string"
+                   }
+               ]
+}

@@ -1,0 +1,30 @@
+{
+    "name":  "compute_domestic_monthly_consistent_ind_acctlevel",
+    "zone":  "Delete Later",
+    "execution_order_in_zone":  14,
+    "global_dag_level":  12,
+    "type":  "hive",
+    "engine":  "HIVESERVER2",
+    "inputs":  [
+                   "ENT_MO_DOMESTIC_CASA_TXN_THRESHOLD_ACCTLEVEL",
+                   "ENT_MO_DOMESTIC_CASA_TXN_SUM"
+               ],
+    "outputs":  [
+                    "ENT_DOMESTIC_MO_CNSTY_INC_ACCTLEVEL"
+                ],
+    "upstream_recipes":  [
+                             "compute_ENT_MO_DOMESTIC_CASA_TXN_SUM",
+                             "compute_ENT_MO_DOMESTIC_CASA_TXN_THRESHOLD_ACCTLEVEL"
+                         ],
+    "downstream_recipes":  [
+
+                           ],
+    "variables_referenced":  [
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year"
+                             ],
+    "code_file":  "14_compute_domestic_monthly_consistent_ind_acctlevel.sql",
+    "original_config_file":  "aar_entities/production/recipes/compute_domestic_monthly_consistent_ind_acctlevel.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_domestic_monthly_consistent_ind_acctlevel.hive"
+}

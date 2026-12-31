@@ -1,0 +1,84 @@
+{
+    "name":  "CDDC_INFO_BUSINESS_20261028",
+    "zone":  "EXPERIAN_INFO",
+    "original_file":  "aar_entities/production/datasets/CDDC_INFO_BUSINESS_20261028.json",
+    "type":  "UploadedFiles",
+    "managed":  false,
+    "format":  "csv",
+    "connection":  "HDFS_WRITE",
+    "database":  null,
+    "table":  null,
+    "path":  null,
+    "mode":  null,
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "V_UCIF_ID",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "REGISTRATION_NO",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "NEW_REG_NO",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "NAME_OF_COMPANY",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "BUSINESS_STATE",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "COMMENCEMENT_DATE",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "REGISTRATION_DATE",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "AMENDMENT_DATE",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "EXPIRY_DATE",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "CLOSING_DATE",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "STATUS",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "LEGAL_STRUCTURE",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "BUSINESS_ADDRESS",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "INDUSTRY",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "NATURE_OF_BUSINESS",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "MARKET_STANDING",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "UPDATE_DATE",
+                       "type":  "string"
+                   }
+               ]
+}

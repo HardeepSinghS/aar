@@ -1,0 +1,30 @@
+{
+    "name":  "compute_EXPERIAN_INFO_PROD_TEST",
+    "zone":  "EXPERIAN_INFO_PROD",
+    "execution_order_in_zone":  1,
+    "global_dag_level":  0,
+    "type":  "hive",
+    "engine":  "HIVESERVER2",
+    "inputs":  [
+                   "si943006_cddc_info_company",
+                   "si943010_cddc_info_business",
+                   "si943007_cddc_officer_company",
+                   "si943008_cddc_shareholder_company",
+                   "si943009_cddc_financial_company"
+               ],
+    "outputs":  [
+                    "EXPERIAN_INFO_PROD_TEST"
+                ],
+    "upstream_recipes":  [
+
+                         ],
+    "downstream_recipes":  [
+
+                           ],
+    "variables_referenced":  [
+                                 "pipeline_run_dt"
+                             ],
+    "code_file":  "01_compute_EXPERIAN_INFO_PROD_TEST.sql",
+    "original_config_file":  "aar_entities/production/recipes/compute_EXPERIAN_INFO_PROD_TEST.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_EXPERIAN_INFO_PROD_TEST.hive"
+}

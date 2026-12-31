@@ -1,0 +1,71 @@
+{
+    "name":  "ENT_YR_REV_CUST_CNTPTY_CR_RNK",
+    "zone":  "CNTPTY TXN",
+    "original_file":  "aar_entities/production/datasets/ENT_YR_REV_CUST_CNTPTY_CR_RNK.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_ENT_YR_REV_CUST_CNTPTY_CR_RNK",
+    "path":  "/${projectKey}/ENT_YR_REV_CUST_CNTPTY_CR_RNK",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/%{year}/%{month}/%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "cal_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gcif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wrkf_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cntpty_list",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "cntpty_dr_amt_list",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "cntpty_dr_cnt_list",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "cntpty_cr_amt_list",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "cntpty_cr_cnt_list",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "cntpty_final_al_list",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "cntpty_mule_mlex_info_source_list",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "cntpty_mule_mlex_resolution_list",
+                       "type":  "array"
+                   }
+               ]
+}

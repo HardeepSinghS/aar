@@ -1,0 +1,204 @@
+{
+    "name":  "ACCT_MO_SNAP_MOD",
+    "zone":  "Unassigned to a zone",
+    "original_file":  "aar_entities/production/datasets/ACCT_MO_SNAP_MOD.json",
+    "type":  "Teradata",
+    "managed":  false,
+    "format":  null,
+    "connection":  "MBB_PRD_TD_CDOMY_UMSK",
+    "database":  "MY_EPRD2_VR_CDM",
+    "table":  "ACCT_MO_SNAP",
+    "path":  null,
+    "mode":  "table",
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "ME_DT",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "ACCT_ID",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "ACCT_STS",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "PROD_ID",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "PRMRY_CUST_ID",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "ACCT_CLSD_IND",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "STAFF_IND",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "TNUR",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "TNUR_TM_PER_CD",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "CUR_GRS_RT",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "ORIG_CNTC_GRS_RT",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "INT_TYPE_CD",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "AA_APRVD_DT",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "ACCT_CLSD_DT",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "ACCT_CURY_CD",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ACCT_NUM",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ACCT_OPND_DT",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "ACCT_OPNG_BRNCH_ID",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "ACCT_SUB_TYPE",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ACCT_TYPE",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "BUSN_SEGMT_ID",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ENT_CD",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "FINCG_TYPE_CD",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "LN_OF_BUS_ID",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "MATURITY_DT",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "MULT_TIER_RT_IND",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "PARNT_ACCT_ID",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "RPSIA_IND",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "PROD_LOB",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "CMS_IND",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "SAL_IND",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "JNT_ACCT_IND",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "INT_INDX_CD",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "LCS_IND",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "FINANCE_TYPE",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "FACILITY_TYPE",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ACRLL_BSS",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "START_TS",
+                       "type":  "datetimenotz"
+                   },
+                   {
+                       "name":  "END_TS",
+                       "type":  "datetimenotz"
+                   },
+                   {
+                       "name":  "START_DATE",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "END_DATE",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "RECORD_DELETED_FLAG",
+                       "type":  "tinyint"
+                   },
+                   {
+                       "name":  "CTL_ID",
+                       "type":  "smallint"
+                   },
+                   {
+                       "name":  "PROCESS_NAME",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "PROCESS_ID",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "UPDATE_PROCESS_NAME",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "UPDATE_PROCESS_ID",
+                       "type":  "int"
+                   }
+               ]
+}

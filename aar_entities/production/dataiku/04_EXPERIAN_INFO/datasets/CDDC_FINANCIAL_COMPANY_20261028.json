@@ -1,0 +1,108 @@
+{
+    "name":  "CDDC_FINANCIAL_COMPANY_20261028",
+    "zone":  "EXPERIAN_INFO",
+    "original_file":  "aar_entities/production/datasets/CDDC_FINANCIAL_COMPANY_20261028.json",
+    "type":  "UploadedFiles",
+    "managed":  false,
+    "format":  "csv",
+    "connection":  "HDFS_WRITE",
+    "database":  null,
+    "table":  null,
+    "path":  null,
+    "mode":  null,
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "V_UCIF_ID",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "REGISTRATION_NO",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "NEW_REG_NO",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "FINANCIAL_YEAR_END",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "REVENUE",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "PAIDUP_CAPITAL",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "PBT",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "PAT",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "MINORITY_INTERESTS_PL",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "NET_DIVIDEND",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "NON_CURRENT_LIABILITIES",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "CURRENT_LIABILITIES",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "TOTAL_LIABILITIES",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "NON_CURRENT_ASSETS",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "CURRENT_ASSETS",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "TOTAL_ASSETS",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "PAIDUP_CAPITAL_BALANCE_SHEET",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "SHARE_APPLICATION_ACCOUNT",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "SHARE_PREMIUM_RESERVE",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ACC_PROFIT_CARRIED_FORWARD",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "MINORITY_INTERESTS",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "TOTAL_SHAREHOLDER_FUND",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "UPDATE_DATE",
+                       "type":  "string"
+                   }
+               ]
+}

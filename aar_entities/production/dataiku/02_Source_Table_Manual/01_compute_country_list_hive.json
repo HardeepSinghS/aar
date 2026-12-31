@@ -1,0 +1,26 @@
+{
+    "name":  "compute_country_list_hive",
+    "zone":  "Source Table - Manual",
+    "execution_order_in_zone":  1,
+    "global_dag_level":  0,
+    "type":  "sync",
+    "engine":  null,
+    "inputs":  [
+                   "country_list"
+               ],
+    "outputs":  [
+                    "country_list_hive"
+                ],
+    "upstream_recipes":  [
+
+                         ],
+    "downstream_recipes":  [
+                               "compute_ENT_REMT_TXN_DTL"
+                           ],
+    "variables_referenced":  [
+
+                             ],
+    "code_file":  "01_compute_country_list_hive.sync",
+    "original_config_file":  "aar_entities/production/recipes/compute_country_list_hive.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_country_list_hive.sync"
+}

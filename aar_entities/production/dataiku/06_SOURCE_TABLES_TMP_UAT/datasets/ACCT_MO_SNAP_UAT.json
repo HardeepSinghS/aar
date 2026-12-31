@@ -1,0 +1,17 @@
+{
+    "name":  "ACCT_MO_SNAP_UAT",
+    "zone":  "SOURCE TABLES TMP - UAT",
+    "original_file":  "aar_entities/production/datasets/ACCT_MO_SNAP_UAT.json",
+    "type":  "Teradata",
+    "managed":  false,
+    "format":  null,
+    "connection":  "MBB_PRD_TD_CDOMY_UMSK",
+    "database":  "MY_EPRD2_VR_CDM",
+    "table":  "ACCT_MO_SNAP",
+    "path":  null,
+    "mode":  "table",
+    "partitioning":  null,
+    "schema":  [
+
+               ]
+}

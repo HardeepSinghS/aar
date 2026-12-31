@@ -1,0 +1,36 @@
+{
+    "name":  "CDDC_BRANCH_BUSINESS_20261028",
+    "zone":  "EXPERIAN_INFO",
+    "original_file":  "aar_entities/production/datasets/CDDC_BRANCH_BUSINESS_20261028.json",
+    "type":  "UploadedFiles",
+    "managed":  false,
+    "format":  "csv",
+    "connection":  "HDFS_WRITE",
+    "database":  null,
+    "table":  null,
+    "path":  null,
+    "mode":  null,
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "V_UCIF_ID",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "REGISTRATION_NO",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "NEW_REG_NO",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "BRANCH_ADDRESS",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "UPDATE_DATE",
+                       "type":  "string"
+                   }
+               ]
+}

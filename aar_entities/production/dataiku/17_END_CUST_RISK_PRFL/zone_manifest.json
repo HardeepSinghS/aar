@@ -1,0 +1,46 @@
+{
+    "zone_folder":  "17_END_CUST_RISK_PRFL",
+    "zone_name":  "END_CUST_RISK_PRFL",
+    "category":  "Core Pipeline (Customer Risk Profile)",
+    "original_zone_file":  "aar_entities/production/zones/Ureh1P9.json",
+    "dag_level_range":  "L12",
+    "upstream_zones":  [
+                           "08_CUST_PRFL_DLY_SNAP",
+                           "14_TXN_Zone",
+                           "15_CNTPTY_TXN",
+                           "16_ENT_ACCT_RISK_PRFL"
+                       ],
+    "downstream_zones":  [
+                             "18_FINAL_OUTPUT"
+                         ],
+    "variables_referenced":  [
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year"
+                             ],
+    "recipe_count":  1,
+    "dataset_count":  1,
+    "recipes":  [
+                    {
+                        "order":  1,
+                        "global_dag_level":  12,
+                        "name":  "compute_ENT_CUST_RISK_PRFL",
+                        "type":  "hive",
+                        "code_file":  "01_compute_ENT_CUST_RISK_PRFL.sql",
+                        "config_file":  "01_compute_ENT_CUST_RISK_PRFL.json",
+                        "inputs":  [
+                                       "CUST_PRFL_DLY_SNAP",
+                                       "ENT_ACCT_RISK_PRFL",
+                                       "ENT_YR_REV_CUST_CNTPTY_CR_RNK",
+                                       "ENT_DLY_CUST_TXN_SUM",
+                                       "ENT_YR_REV_CUST_MTRC"
+                                   ],
+                        "outputs":  [
+                                        "ENT_CUST_RISK_PRFL"
+                                    ]
+                    }
+                ],
+    "datasets":  [
+                     "ENT_CUST_RISK_PRFL.json"
+                 ]
+}

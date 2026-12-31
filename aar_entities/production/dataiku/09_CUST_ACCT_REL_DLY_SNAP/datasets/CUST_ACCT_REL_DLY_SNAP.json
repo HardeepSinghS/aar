@@ -1,0 +1,119 @@
+{
+    "name":  "CUST_ACCT_REL_DLY_SNAP",
+    "zone":  "CUST_ACCT_REL_DLY_SNAP",
+    "original_file":  "aar_entities/production/datasets/CUST_ACCT_REL_DLY_SNAP.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_CUST_ACCT_REL_DLY_SNAP",
+    "path":  "/${projectKey}/CUST_ACCT_REL_DLY_SNAP",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/year=%{year}/month=%{month}/day=%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "cal_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "me_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "gcif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wrkf_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "RVIEW_PRD",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "TXN_STRT_DT",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "TXN_END_DT",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "acct_num",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_sub_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_sts",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_clsd_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_clsd_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "acct_opnd_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "acct_age_days",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "prod_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "PROD_LVL4_DESC",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "PROD_LVL5_DESC",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "CURR_BAL_AMT",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "anl_adb",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "prod_hldng_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_incl_ind",
+                       "type":  "int"
+                   }
+               ]
+}

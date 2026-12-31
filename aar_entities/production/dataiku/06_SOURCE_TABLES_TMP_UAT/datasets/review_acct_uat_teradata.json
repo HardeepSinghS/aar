@@ -1,0 +1,84 @@
+{
+    "name":  "review_acct_uat_teradata",
+    "zone":  "SOURCE TABLES TMP - UAT",
+    "original_file":  "aar_entities/production/datasets/review_acct_uat_teradata.json",
+    "type":  "Teradata",
+    "managed":  true,
+    "format":  null,
+    "connection":  "MBB_PRD_TD_CDOMY_UMSK",
+    "database":  "${db_td_out}",
+    "table":  "${projectKey}_review_acct_uat_teradata",
+    "path":  null,
+    "mode":  "table",
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "cal_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "txn_strt_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "txn_end_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gcif",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "ucif",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "cust_id",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "nm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_id",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "acct_num",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_sts",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_clsd_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_opnd_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "acct_clsd_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "acct_sub_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prmry_cust_id",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "prod_id",
+                       "type":  "double"
+                   }
+               ]
+}

@@ -1,0 +1,55 @@
+{
+    "name":  "ENT_RULE_PIECE",
+    "zone":  "FINAL_OUTPUT",
+    "original_file":  "aar_entities/production/datasets/ENT_RULE_PIECE.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_ENT_RULE_PIECE",
+    "path":  "/${projectKey}/ENT_RULE_PIECE",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/year=%{year}/month=%{month}/day=%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "gcif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wrkf_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_num",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "comment_tag",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tag_priority",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "prod_hldng_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "section_text",
+                       "type":  "string"
+                   }
+               ]
+}

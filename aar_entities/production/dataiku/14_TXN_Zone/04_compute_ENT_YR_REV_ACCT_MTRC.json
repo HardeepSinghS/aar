@@ -1,0 +1,29 @@
+{
+    "name":  "compute_ENT_YR_REV_ACCT_MTRC",
+    "zone":  "TXN Zone",
+    "execution_order_in_zone":  4,
+    "global_dag_level":  10,
+    "type":  "hive",
+    "engine":  "HIVESERVER2",
+    "inputs":  [
+                   "ENT_MO_REV_ACCT_MTRC"
+               ],
+    "outputs":  [
+                    "ENT_YR_REV_ACCT_MTRC"
+                ],
+    "upstream_recipes":  [
+                             "compute_ENT_MO_REV_ACCT_MTRC"
+                         ],
+    "downstream_recipes":  [
+                               "compute_ENT_ACCT_RISK_PRFL",
+                               "compute_ENT_YR_REV_CUST_MTRC"
+                           ],
+    "variables_referenced":  [
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year"
+                             ],
+    "code_file":  "04_compute_ENT_YR_REV_ACCT_MTRC.sql",
+    "original_config_file":  "aar_entities/production/recipes/compute_ENT_YR_REV_ACCT_MTRC.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_ENT_YR_REV_ACCT_MTRC.hive"
+}

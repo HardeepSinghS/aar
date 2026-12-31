@@ -1,0 +1,156 @@
+{
+    "zone_folder":  "04_EXPERIAN_INFO",
+    "zone_name":  "EXPERIAN_INFO",
+    "category":  "Legacy Experian Staging",
+    "original_zone_file":  "aar_entities/production/zones/QUfz3DD.json",
+    "dag_level_range":  "L0–L1",
+    "upstream_zones":  [
+
+                       ],
+    "downstream_zones":  [
+                             "08_CUST_PRFL_DLY_SNAP"
+                         ],
+    "variables_referenced":  [
+                                 "pipeline_run_dt",
+                                 "projectKey"
+                             ],
+    "recipe_count":  8,
+    "dataset_count":  15,
+    "recipes":  [
+                    {
+                        "order":  1,
+                        "global_dag_level":  0,
+                        "name":  "compute_CDDC_BRANCH_BUSINESS",
+                        "type":  "sync",
+                        "code_file":  "01_compute_CDDC_BRANCH_BUSINESS.sync",
+                        "config_file":  "01_compute_CDDC_BRANCH_BUSINESS.json",
+                        "inputs":  [
+                                       "CDDC_BRANCH_BUSINESS_20261028"
+                                   ],
+                        "outputs":  [
+                                        "CDDC_BRANCH_BUSINESS"
+                                    ]
+                    },
+                    {
+                        "order":  2,
+                        "global_dag_level":  0,
+                        "name":  "compute_CDDC_FINANCIAL_COMPANY",
+                        "type":  "sync",
+                        "code_file":  "02_compute_CDDC_FINANCIAL_COMPANY.sync",
+                        "config_file":  "02_compute_CDDC_FINANCIAL_COMPANY.json",
+                        "inputs":  [
+                                       "CDDC_FINANCIAL_COMPANY_20261028"
+                                   ],
+                        "outputs":  [
+                                        "CDDC_FINANCIAL_COMPANY"
+                                    ]
+                    },
+                    {
+                        "order":  3,
+                        "global_dag_level":  0,
+                        "name":  "compute_CDDC_INFO_BUSINESS",
+                        "type":  "sync",
+                        "code_file":  "03_compute_CDDC_INFO_BUSINESS.sync",
+                        "config_file":  "03_compute_CDDC_INFO_BUSINESS.json",
+                        "inputs":  [
+                                       "CDDC_INFO_BUSINESS_20261028"
+                                   ],
+                        "outputs":  [
+                                        "CDDC_INFO_BUSINESS"
+                                    ]
+                    },
+                    {
+                        "order":  4,
+                        "global_dag_level":  0,
+                        "name":  "compute_CDDC_INFO_COMPANY",
+                        "type":  "sync",
+                        "code_file":  "04_compute_CDDC_INFO_COMPANY.sync",
+                        "config_file":  "04_compute_CDDC_INFO_COMPANY.json",
+                        "inputs":  [
+                                       "CDDC_INFO_COMPANY_20261028"
+                                   ],
+                        "outputs":  [
+                                        "CDDC_INFO_COMPANY"
+                                    ]
+                    },
+                    {
+                        "order":  5,
+                        "global_dag_level":  0,
+                        "name":  "compute_CDDC_OFFICER_COMPANY",
+                        "type":  "sync",
+                        "code_file":  "05_compute_CDDC_OFFICER_COMPANY.sync",
+                        "config_file":  "05_compute_CDDC_OFFICER_COMPANY.json",
+                        "inputs":  [
+                                       "CDDC_OFFICER_COMPANY_20261028"
+                                   ],
+                        "outputs":  [
+                                        "CDDC_OFFICER_COMPANY"
+                                    ]
+                    },
+                    {
+                        "order":  6,
+                        "global_dag_level":  0,
+                        "name":  "compute_CDDC_OWNER_BUSINESS",
+                        "type":  "sync",
+                        "code_file":  "06_compute_CDDC_OWNER_BUSINESS.sync",
+                        "config_file":  "06_compute_CDDC_OWNER_BUSINESS.json",
+                        "inputs":  [
+                                       "CDDC_OWNER_BUSINESS_20261028"
+                                   ],
+                        "outputs":  [
+                                        "CDDC_OWNER_BUSINESS"
+                                    ]
+                    },
+                    {
+                        "order":  7,
+                        "global_dag_level":  0,
+                        "name":  "compute_CDDC_SHAREHOLDER_COMPANY",
+                        "type":  "sync",
+                        "code_file":  "07_compute_CDDC_SHAREHOLDER_COMPANY.sync",
+                        "config_file":  "07_compute_CDDC_SHAREHOLDER_COMPANY.json",
+                        "inputs":  [
+                                       "CDDC_SHAREHOLDER_COMPANY_20261028"
+                                   ],
+                        "outputs":  [
+                                        "CDDC_SHAREHOLDER_COMPANY"
+                                    ]
+                    },
+                    {
+                        "order":  8,
+                        "global_dag_level":  1,
+                        "name":  "compute_experian_info",
+                        "type":  "hive",
+                        "code_file":  "08_compute_experian_info.sql",
+                        "config_file":  "08_compute_experian_info.json",
+                        "inputs":  [
+                                       "CDDC_FINANCIAL_COMPANY",
+                                       "CDDC_INFO_COMPANY",
+                                       "CDDC_OFFICER_COMPANY",
+                                       "CDDC_SHAREHOLDER_COMPANY",
+                                       "CDDC_BRANCH_BUSINESS",
+                                       "CDDC_INFO_BUSINESS",
+                                       "CDDC_OWNER_BUSINESS"
+                                   ],
+                        "outputs":  [
+                                        "experian_info"
+                                    ]
+                    }
+                ],
+    "datasets":  [
+                     "CDDC_BRANCH_BUSINESS.json",
+                     "CDDC_BRANCH_BUSINESS_20261028.json",
+                     "CDDC_FINANCIAL_COMPANY.json",
+                     "CDDC_FINANCIAL_COMPANY_20261028.json",
+                     "CDDC_INFO_BUSINESS.json",
+                     "CDDC_INFO_BUSINESS_20261028.json",
+                     "CDDC_INFO_COMPANY.json",
+                     "CDDC_INFO_COMPANY_20261028.json",
+                     "CDDC_OFFICER_COMPANY.json",
+                     "CDDC_OFFICER_COMPANY_20261028.json",
+                     "CDDC_OWNER_BUSINESS.json",
+                     "CDDC_OWNER_BUSINESS_20261028.json",
+                     "CDDC_SHAREHOLDER_COMPANY.json",
+                     "CDDC_SHAREHOLDER_COMPANY_20261028.json",
+                     "experian_info.json"
+                 ]
+}

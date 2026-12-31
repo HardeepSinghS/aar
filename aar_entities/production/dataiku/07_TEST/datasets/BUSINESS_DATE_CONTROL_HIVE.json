@@ -1,0 +1,44 @@
+{
+    "name":  "BUSINESS_DATE_CONTROL_HIVE",
+    "zone":  "TEST",
+    "original_file":  "aar_entities/production/datasets/BUSINESS_DATE_CONTROL_HIVE.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_BUSINESS_DATE_CONTROL_HIVE2",
+    "path":  "/${projectKey}/BUSINESS_DATE_CONTROL_HIVE2",
+    "mode":  null,
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "BUSINESS_DATE_KEY",
+                       "type":  "smallint"
+                   },
+                   {
+                       "name":  "BUSINESS_DATE_DESC",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "FREQUENCY",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "BUSINESS_DATE",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "UPDATE_TS",
+                       "type":  "datetimenotz"
+                   },
+                   {
+                       "name":  "TRANSFORM_COMPLETE_IND",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "USED_BY",
+                       "type":  "string"
+                   }
+               ]
+}

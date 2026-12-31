@@ -1,0 +1,24 @@
+{
+    "zone_folder":  "26_Default",
+    "zone_name":  "Default",
+    "category":  "Empty Zone",
+    "original_zone_file":  "aar_entities/production/zones/default.json",
+    "dag_level_range":  "—",
+    "upstream_zones":  [
+
+                       ],
+    "downstream_zones":  [
+
+                         ],
+    "variables_referenced":  [
+
+                             ],
+    "recipe_count":  0,
+    "dataset_count":  0,
+    "recipes":  [
+
+                ],
+    "datasets":  [
+
+                 ]
+}

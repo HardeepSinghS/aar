@@ -1,0 +1,24 @@
+{
+    "name":  "cust_prfl_dly_snap_mod",
+    "zone":  "Unassigned to a zone",
+    "original_file":  "aar_entities/production/datasets/cust_prfl_dly_snap_mod.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_cust_prfl_dly_snap_mod",
+    "path":  "/${projectKey}/cust_prfl_dly_snap_mod",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/%{year}/%{month}/%{day}/.*"
+                     },
+    "schema":  [
+
+               ]
+}

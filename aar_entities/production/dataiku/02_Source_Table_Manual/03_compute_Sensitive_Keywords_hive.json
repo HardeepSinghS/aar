@@ -1,0 +1,26 @@
+{
+    "name":  "compute_Sensitive_Keywords_hive",
+    "zone":  "Source Table - Manual",
+    "execution_order_in_zone":  3,
+    "global_dag_level":  0,
+    "type":  "sync",
+    "engine":  null,
+    "inputs":  [
+                   "Sensitive_Keywords"
+               ],
+    "outputs":  [
+                    "Sensitive_Keywords_hive"
+                ],
+    "upstream_recipes":  [
+
+                         ],
+    "downstream_recipes":  [
+                               "compute_ENT_DV_TXN_DTL_SA"
+                           ],
+    "variables_referenced":  [
+
+                             ],
+    "code_file":  "03_compute_Sensitive_Keywords_hive.sync",
+    "original_config_file":  "aar_entities/production/recipes/compute_Sensitive_Keywords_hive.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_Sensitive_Keywords_hive.sync"
+}

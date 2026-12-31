@@ -1,0 +1,27 @@
+{
+    "name":  "compute_cust_mo_snap_hive_uat",
+    "zone":  "SOURCE TABLES TMP - UAT",
+    "execution_order_in_zone":  2,
+    "global_dag_level":  0,
+    "type":  "sql_query",
+    "engine":  null,
+    "inputs":  [
+                   "CUST_MO_SNAP_UAT"
+               ],
+    "outputs":  [
+                    "cust_mo_snap_hive_uat"
+                ],
+    "upstream_recipes":  [
+
+                         ],
+    "downstream_recipes":  [
+                               "compute_CUST_PRFL_DLY_SNAP",
+                               "compute_ENT_YR_REV_CNTPTY_TXN_SUM"
+                           ],
+    "variables_referenced":  [
+
+                             ],
+    "code_file":  "02_compute_cust_mo_snap_hive_uat.sql",
+    "original_config_file":  "aar_entities/production/recipes/compute_cust_mo_snap_hive_uat.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_cust_mo_snap_hive_uat.sql"
+}

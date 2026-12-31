@@ -1,0 +1,80 @@
+{
+    "name":  "WRTUP_REF",
+    "zone":  "Source Table - Manual",
+    "original_file":  "aar_entities/production/datasets/WRTUP_REF.json",
+    "type":  "UploadedFiles",
+    "managed":  false,
+    "format":  "excel",
+    "connection":  "BCG_SANDBOX",
+    "database":  null,
+    "table":  null,
+    "path":  null,
+    "mode":  null,
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "ID",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "CAT",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "GRNLT",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "PARAM_NO",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "PARAM_NM",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "FL",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "SUB_FL",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "BR_STRONG_PRDCT",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "TRIGR_COL",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "TRIGR_VAL",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "STS",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "SCRP",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "DEC_PLACE",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "FL_WRTUP",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "GOS",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "OOS_CNCLD",
+                       "type":  "string"
+                   }
+               ]
+}

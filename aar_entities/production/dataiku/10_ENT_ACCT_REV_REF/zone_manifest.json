@@ -1,0 +1,42 @@
+{
+    "zone_folder":  "10_ENT_ACCT_REV_REF",
+    "zone_name":  "ENT_ACCT_REV_REF",
+    "category":  "Core Pipeline (Review Month Spine)",
+    "original_zone_file":  "aar_entities/production/zones/Y04VBpe.json",
+    "dag_level_range":  "L7",
+    "upstream_zones":  [
+                           "09_CUST_ACCT_REL_DLY_SNAP"
+                       ],
+    "downstream_zones":  [
+                             "14_TXN_Zone",
+                             "18_FINAL_OUTPUT",
+                             "20_Consistency_Zone_KIV",
+                             "23_Delete_Later"
+                         ],
+    "variables_referenced":  [
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year"
+                             ],
+    "recipe_count":  1,
+    "dataset_count":  1,
+    "recipes":  [
+                    {
+                        "order":  1,
+                        "global_dag_level":  7,
+                        "name":  "compute_ENT_ACCT_REV_REF",
+                        "type":  "hive",
+                        "code_file":  "01_compute_ENT_ACCT_REV_REF.sql",
+                        "config_file":  "01_compute_ENT_ACCT_REV_REF.json",
+                        "inputs":  [
+                                       "CUST_ACCT_REL_DLY_SNAP"
+                                   ],
+                        "outputs":  [
+                                        "ENT_ACCT_REV_REF"
+                                    ]
+                    }
+                ],
+    "datasets":  [
+                     "ENT_ACCT_REV_REF.json"
+                 ]
+}

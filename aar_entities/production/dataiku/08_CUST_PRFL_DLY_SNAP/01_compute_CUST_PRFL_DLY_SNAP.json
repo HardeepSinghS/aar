@@ -1,0 +1,62 @@
+{
+    "name":  "compute_CUST_PRFL_DLY_SNAP",
+    "zone":  "CUST_PRFL_DLY_SNAP",
+    "execution_order_in_zone":  1,
+    "global_dag_level":  2,
+    "type":  "hive",
+    "engine":  "HIVESERVER2",
+    "inputs":  [
+                   "si943002_cddc_aar_case_gcif",
+                   "si553014_trt_party_global",
+                   "si553016_trt_party_local",
+                   "cust_mo_snap",
+                   "BUSINESS_DATE_CONTROL_HIVE",
+                   "si553048_trt_industry",
+                   "si553004_trt_party_corp_profile",
+                   "si553013_trt_party_financials",
+                   "si553017_trt_party_party_relationship",
+                   "experian_info",
+                   "gcif_listing",
+                   "cust_mo_snap_hive_uat",
+                   "si943013_ref_cddc_industry_type",
+                   "historical_estr_custlvl"
+               ],
+    "outputs":  [
+                    "CUST_PRFL_DLY_SNAP"
+                ],
+    "upstream_recipes":  [
+                             "compute_BUSINESS_DATE_CONTROL_HIVE2",
+                             "compute_cust_mo_snap_hive_uat",
+                             "compute_experian_info",
+                             "compute_gcif_listing",
+                             "compute_historical_estr_custlvl"
+                         ],
+    "downstream_recipes":  [
+                               "compute_AAR_ENT_CUST_PROFILE",
+                               "compute_CUST_ACCT_REL_DLY_SNAP",
+                               "compute_cust_prfl_sample",
+                               "compute_ENT_ACCT_RISK_PRFL",
+                               "compute_ENT_CUST_RISK_PRFL",
+                               "compute_ENT_DLY_ACCT_TXN_SUM",
+                               "compute_ENT_DV_TXN_DTL",
+                               "compute_ENT_MO_DOM_CNSTY",
+                               "compute_ENT_MO_REV_ACCT_MTRC",
+                               "compute_ENT_REMT_CTRY_DIST_CNSTY",
+                               "compute_ENT_REMT_TXN_DTL",
+                               "compute_ENT_YR_DOM_CNSTY",
+                               "compute_ENT_YR_REV_CUST_MTRC",
+                               "compute_review_acct_uat",
+                               "compute_SA2_Test"
+                           ],
+    "variables_referenced":  [
+                                 "pipeline_run_day",
+                                 "pipeline_run_dt",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year",
+                                 "projectKey",
+                                 "trt_party_table_day_key"
+                             ],
+    "code_file":  "01_compute_CUST_PRFL_DLY_SNAP.sql",
+    "original_config_file":  "aar_entities/production/recipes/compute_CUST_PRFL_DLY_SNAP.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_CUST_PRFL_DLY_SNAP.hive"
+}

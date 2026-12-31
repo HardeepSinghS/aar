@@ -1,0 +1,26 @@
+{
+    "name":  "compute_gcif_listing",
+    "zone":  "Source Table - Manual",
+    "execution_order_in_zone":  2,
+    "global_dag_level":  0,
+    "type":  "sync",
+    "engine":  null,
+    "inputs":  [
+                   "CDDC_AAR_CASE_GCIF_LIVETEST_ENTITY_TEMPLATE_21092026"
+               ],
+    "outputs":  [
+                    "gcif_listing"
+                ],
+    "upstream_recipes":  [
+
+                         ],
+    "downstream_recipes":  [
+                               "compute_CUST_PRFL_DLY_SNAP"
+                           ],
+    "variables_referenced":  [
+
+                             ],
+    "code_file":  "02_compute_gcif_listing.sync",
+    "original_config_file":  "aar_entities/production/recipes/compute_gcif_listing.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_gcif_listing.sync"
+}

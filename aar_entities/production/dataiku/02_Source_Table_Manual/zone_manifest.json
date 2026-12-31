@@ -1,0 +1,90 @@
+{
+    "zone_folder":  "02_Source_Table_Manual",
+    "zone_name":  "Source Table - Manual",
+    "category":  "Core Pipeline (Sources)",
+    "original_zone_file":  "aar_entities/production/zones/dTDuI1b.json",
+    "dag_level_range":  "L0",
+    "upstream_zones":  [
+
+                       ],
+    "downstream_zones":  [
+                             "08_CUST_PRFL_DLY_SNAP",
+                             "18_FINAL_OUTPUT",
+                             "20_Consistency_Zone_KIV",
+                             "23_Delete_Later"
+                         ],
+    "variables_referenced":  [
+
+                             ],
+    "recipe_count":  4,
+    "dataset_count":  9,
+    "recipes":  [
+                    {
+                        "order":  1,
+                        "global_dag_level":  0,
+                        "name":  "compute_country_list_hive",
+                        "type":  "sync",
+                        "code_file":  "01_compute_country_list_hive.sync",
+                        "config_file":  "01_compute_country_list_hive.json",
+                        "inputs":  [
+                                       "country_list"
+                                   ],
+                        "outputs":  [
+                                        "country_list_hive"
+                                    ]
+                    },
+                    {
+                        "order":  2,
+                        "global_dag_level":  0,
+                        "name":  "compute_gcif_listing",
+                        "type":  "sync",
+                        "code_file":  "02_compute_gcif_listing.sync",
+                        "config_file":  "02_compute_gcif_listing.json",
+                        "inputs":  [
+                                       "CDDC_AAR_CASE_GCIF_LIVETEST_ENTITY_TEMPLATE_21092026"
+                                   ],
+                        "outputs":  [
+                                        "gcif_listing"
+                                    ]
+                    },
+                    {
+                        "order":  3,
+                        "global_dag_level":  0,
+                        "name":  "compute_Sensitive_Keywords_hive",
+                        "type":  "sync",
+                        "code_file":  "03_compute_Sensitive_Keywords_hive.sync",
+                        "config_file":  "03_compute_Sensitive_Keywords_hive.json",
+                        "inputs":  [
+                                       "Sensitive_Keywords"
+                                   ],
+                        "outputs":  [
+                                        "Sensitive_Keywords_hive"
+                                    ]
+                    },
+                    {
+                        "order":  4,
+                        "global_dag_level":  0,
+                        "name":  "compute_WRTUP_REF_COPY",
+                        "type":  "sync",
+                        "code_file":  "04_compute_WRTUP_REF_COPY.sync",
+                        "config_file":  "04_compute_WRTUP_REF_COPY.json",
+                        "inputs":  [
+                                       "WRTUP_REF"
+                                   ],
+                        "outputs":  [
+                                        "WRTUP_REF_COPY"
+                                    ]
+                    }
+                ],
+    "datasets":  [
+                     "ACCT.json",
+                     "CDDC_AAR_CASE_GCIF_LIVETEST_ENTITY_TEMPLATE_21092026.json",
+                     "country_list.json",
+                     "country_list_hive.json",
+                     "gcif_listing.json",
+                     "Sensitive_Keywords.json",
+                     "Sensitive_Keywords_hive.json",
+                     "WRTUP_REF.json",
+                     "WRTUP_REF_COPY.json"
+                 ]
+}

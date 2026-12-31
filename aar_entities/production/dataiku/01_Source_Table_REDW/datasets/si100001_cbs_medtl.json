@@ -1,0 +1,376 @@
+{
+    "name":  "si100001_cbs_medtl",
+    "zone":  "Source Table - REDW",
+    "original_file":  "aar_entities/production/datasets/si100001_cbs_medtl.json",
+    "type":  "hiveserver2",
+    "managed":  false,
+    "format":  null,
+    "connection":  "@virtual(hive-jdbc):my_eprd_tb_si",
+    "database":  "my_eprd_tb_si",
+    "table":  "si100001_cbs_medtl",
+    "path":  null,
+    "mode":  "table",
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "customer_number_key",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "acct_number_key",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "tran_src_cd_id",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "tran_ref_id",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "src_acct_number",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "src_owner_frb_branch_no",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "src_acct_frb_branch_no",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "owner_frb_branch_no_key",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "acct_frb_branch_no_key",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "acct_number",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "product",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "external_trans_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "trans_source_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "trans_type_code",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "customer_number",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "customer_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "serial_number",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "employee_entered",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "owner_institution",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "beginning_balance",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "ending_balance",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "process_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "process_time",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "effective_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "expiration_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "old_passbook_balance",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "trn_institution_no",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "number_of_items",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "originator",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "reversal_code",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "desc_1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "amount",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "amount_a",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "amount_b",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "amount_c",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "amount_e",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "amount_j",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "owner_frb_branch_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "owner_frb_branch_no",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "owner_frb_ref_no",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "acct_frb_branch_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_frb_branch_no",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "acct_frb_ref_no",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "curr_process_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "run_number",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "relationship_code",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "value_control_number",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "stmt_print_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "passbook_code",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "sup_id",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "desc_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_group_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "pan",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "address_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gl_acct_number",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "related_acct_no",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "reason_code",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "gst_amount",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "gst_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gst_total_amount",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "gst_tax_invoice_no",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gst_amount_d",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "wo_gst_register_no",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wo_gst_supplier_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wo_float_exp_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "wo_owner_network_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wo_issuer_network_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wo_va_number",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "filler",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ctl_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "file_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "record_deleted_flag",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "start_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "end_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "end_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "update_process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "update_process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "wo_fe_number",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wo_lg_number",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wo_rgsotc_owind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wo_rgsotc_filler",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wo_epf_name2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "counterparty_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "recipient_ref",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "oth_pymt_dtls",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "year",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "month",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "day",
+                       "type":  "string"
+                   }
+               ]
+}

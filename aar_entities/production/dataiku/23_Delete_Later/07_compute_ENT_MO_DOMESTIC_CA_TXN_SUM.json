@@ -1,0 +1,33 @@
+{
+    "name":  "compute_ENT_MO_DOMESTIC_CA_TXN_SUM",
+    "zone":  "Delete Later",
+    "execution_order_in_zone":  7,
+    "global_dag_level":  9,
+    "type":  "hive",
+    "engine":  "HIVESERVER2",
+    "inputs":  [
+                   "ENT_REMT_TXN_DTL",
+                   "CUST_ACCT_REL_DLY_SNAP",
+                   "ENT_DV_TXN_DTL"
+               ],
+    "outputs":  [
+                    "ENT_MO_DOMESTIC_CA_TXN_SUM"
+                ],
+    "upstream_recipes":  [
+                             "compute_CUST_ACCT_REL_DLY_SNAP",
+                             "compute_ENT_DV_TXN_DTL",
+                             "compute_ENT_REMT_TXN_DTL"
+                         ],
+    "downstream_recipes":  [
+                               "compute_ENT_MO_DOMESTIC_CASA_TXN_SUM",
+                               "compute_ENT_MO_DOMESTIC_TXN_SUM"
+                           ],
+    "variables_referenced":  [
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year"
+                             ],
+    "code_file":  "07_compute_ENT_MO_DOMESTIC_CA_TXN_SUM.sql",
+    "original_config_file":  "aar_entities/production/recipes/compute_ENT_MO_DOMESTIC_CA_TXN_SUM.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_ENT_MO_DOMESTIC_CA_TXN_SUM.hive"
+}

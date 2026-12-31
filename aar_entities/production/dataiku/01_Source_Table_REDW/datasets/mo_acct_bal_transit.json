@@ -1,0 +1,120 @@
+{
+    "name":  "mo_acct_bal_transit",
+    "zone":  "Source Table - REDW",
+    "original_file":  "aar_entities/production/datasets/mo_acct_bal_transit.json",
+    "type":  "hiveserver2",
+    "managed":  false,
+    "format":  null,
+    "connection":  "@virtual(hive-jdbc):my_eprd_td_hdp_transit",
+    "database":  "my_eprd_td_hdp_transit",
+    "table":  "mo_acct_bal",
+    "path":  null,
+    "mode":  "table",
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "acct_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "me_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "busn_segmt_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ln_of_bus_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prod_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "cury_cd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prmry_cust_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "bal_outst_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "bal_outst_globl_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "avg_bal_out_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "avg_bal_out_amt_cr",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "avg_bal_out_amt_dr",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "avg_bal_out_globl_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "avg_bal_out_globl_amt_cr",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "avg_bal_out_globl_amt_dr",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "dr_cr_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "start_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "end_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "start_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "end_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "record_deleted_flag",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ctl_id",
+                       "type":  "smallint"
+                   },
+                   {
+                       "name":  "process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "update_process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "update_process_id",
+                       "type":  "int"
+                   }
+               ]
+}

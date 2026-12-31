@@ -1,0 +1,28 @@
+{
+    "name":  "compute_ENTYR_REV_CNTPTY_TXN_SUM_CUSTLEVEL",
+    "zone":  "CNTPTY TXN",
+    "execution_order_in_zone":  3,
+    "global_dag_level":  10,
+    "type":  "hive",
+    "engine":  "HIVESERVER2",
+    "inputs":  [
+                   "ENT_YR_REV_CNTPTY_TXN_SUM"
+               ],
+    "outputs":  [
+                    "ENT_YR_REV_CUST_CNTPTY_TXN_SUM"
+                ],
+    "upstream_recipes":  [
+                             "compute_ENT_YR_REV_CNTPTY_TXN_SUM"
+                         ],
+    "downstream_recipes":  [
+                               "compute_ENT_YR_REV_CNTPTY_CR_RNK_CUSTLEVEL"
+                           ],
+    "variables_referenced":  [
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year"
+                             ],
+    "code_file":  "03_compute_ENTYR_REV_CNTPTY_TXN_SUM_CUSTLEVEL.sql",
+    "original_config_file":  "aar_entities/production/recipes/compute_ENTYR_REV_CNTPTY_TXN_SUM_CUSTLEVEL.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_ENTYR_REV_CNTPTY_TXN_SUM_CUSTLEVEL.hive"
+}

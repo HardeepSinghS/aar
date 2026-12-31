@@ -1,0 +1,91 @@
+{
+    "name":  "ENT_MO_DOMESTIC_TXN_SUM",
+    "zone":  "Delete Later",
+    "original_file":  "aar_entities/production/datasets/ENT_MO_DOMESTIC_TXN_SUM.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_ENT_MO_DOMESTIC_TXN_SUM",
+    "path":  "/${projectKey}/ENT_MO_DOMESTIC_TXN_SUM",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/%{year}/%{month}/%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "cal_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wrkf_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gcif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_num",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rview_prd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "txn_strt_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "txn_end_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prior_12m_strt_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prior_12m_end_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_opnd_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "acct_age_days",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "chnl",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rview_mo",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "period_label",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "mo_dr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "mo_cr_amt",
+                       "type":  "double"
+                   }
+               ]
+}

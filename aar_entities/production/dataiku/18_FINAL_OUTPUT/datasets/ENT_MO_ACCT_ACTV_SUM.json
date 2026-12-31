@@ -1,0 +1,79 @@
+{
+    "name":  "ENT_MO_ACCT_ACTV_SUM",
+    "zone":  "FINAL_OUTPUT",
+    "original_file":  "aar_entities/production/datasets/ENT_MO_ACCT_ACTV_SUM.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_ENT_MO_ACCT_ACTV_SUM",
+    "path":  "/${projectKey}/ENT_MO_ACCT_ACTV_SUM",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/%{year}/%{month}/%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "wrkf_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gcif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_num",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rview_mo",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dep_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "dep_cnt",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "wdrw_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "wdrw_cnt",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "cntpty",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tot_cnt",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "tot_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "cat",
+                       "type":  "string"
+                   }
+               ]
+}

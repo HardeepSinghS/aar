@@ -1,0 +1,57 @@
+{
+    "zone_folder":  "09_CUST_ACCT_REL_DLY_SNAP",
+    "zone_name":  "CUST_ACCT_REL_DLY_SNAP",
+    "category":  "Core Pipeline (Customer-Account Spine)",
+    "original_zone_file":  "aar_entities/production/zones/HDWU9D9.json",
+    "dag_level_range":  "L6",
+    "upstream_zones":  [
+                           "01_Source_Table_REDW",
+                           "06_SOURCE_TABLES_TMP_UAT",
+                           "08_CUST_PRFL_DLY_SNAP"
+                       ],
+    "downstream_zones":  [
+                             "10_ENT_ACCT_REV_REF",
+                             "11_ENT_DV_TXN_DTL",
+                             "12_ENT_MO_SUSPC_CARD_ASES",
+                             "13_MO_SUSPC_LN_HP_ASES",
+                             "16_ENT_ACCT_RISK_PRFL",
+                             "20_Consistency_Zone_KIV",
+                             "21_SDM_Zone",
+                             "22_SM_TEST",
+                             "23_Delete_Later"
+                         ],
+    "variables_referenced":  [
+                                 "cdd_mo_bal_latest_partition",
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year"
+                             ],
+    "recipe_count":  1,
+    "dataset_count":  1,
+    "recipes":  [
+                    {
+                        "order":  1,
+                        "global_dag_level":  6,
+                        "name":  "compute_CUST_ACCT_REL_DLY_SNAP",
+                        "type":  "hive",
+                        "code_file":  "01_compute_CUST_ACCT_REL_DLY_SNAP.sql",
+                        "config_file":  "01_compute_CUST_ACCT_REL_DLY_SNAP.json",
+                        "inputs":  [
+                                       "prod_mo_snap",
+                                       "cdd_mo_acct_bal",
+                                       "acct_mo_snap",
+                                       "prod_mo_snap_hive_uat",
+                                       "acct_mo_snap_hive_uat",
+                                       "mo_acct_bal_hive",
+                                       "annual_adb_uat",
+                                       "CUST_PRFL_DLY_SNAP"
+                                   ],
+                        "outputs":  [
+                                        "CUST_ACCT_REL_DLY_SNAP"
+                                    ]
+                    }
+                ],
+    "datasets":  [
+                     "CUST_ACCT_REL_DLY_SNAP.json"
+                 ]
+}

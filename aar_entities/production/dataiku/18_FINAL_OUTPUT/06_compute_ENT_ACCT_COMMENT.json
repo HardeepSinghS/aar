@@ -1,0 +1,28 @@
+{
+    "name":  "compute_ENT_ACCT_COMMENT",
+    "zone":  "FINAL_OUTPUT",
+    "execution_order_in_zone":  6,
+    "global_dag_level":  14,
+    "type":  "hive",
+    "engine":  "HIVESERVER2",
+    "inputs":  [
+                   "ENT_RULE_PIECE"
+               ],
+    "outputs":  [
+                    "ENT_ACCT_COMMENT"
+                ],
+    "upstream_recipes":  [
+                             "compute_ENT_RULE_PIECE"
+                         ],
+    "downstream_recipes":  [
+                               "compute_AAR_CUST_REVIEW_SUMMARY"
+                           ],
+    "variables_referenced":  [
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year"
+                             ],
+    "code_file":  "06_compute_ENT_ACCT_COMMENT.sql",
+    "original_config_file":  "aar_entities/production/recipes/compute_ENT_ACCT_COMMENT.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_ENT_ACCT_COMMENT.hive"
+}

@@ -1,0 +1,123 @@
+{
+    "name":  "ENT_MO_REV_ACCT_MTRC",
+    "zone":  "TXN Zone",
+    "original_file":  "aar_entities/production/datasets/ENT_MO_REV_ACCT_MTRC.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_ENT_MO_REV_ACCT_MTRC",
+    "path":  "/${projectKey}/ENT_MO_REV_ACCT_MTRC",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/year=%{year}/month=%{month}/day=%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "cal_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gcif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wrkf_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_num",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rview_mo",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "idstry_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "legal_strc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "org_size",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "mo_bank_init_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "mo_non_bank_init_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "tot_mo_cr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "tot_mo_dr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "tot_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "tot_mo_cr_cnt",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "tot_mo_dr_cnt",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "tot_txn_cnt",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "fl_1_mo_clean_cr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "fl_5_mo_frgn_cr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "fl_6_mo_passthrough_cr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "fl_6_mo_passthrough_dr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "fl_7_mo_sngl_cp_cr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "fl_9_mo_cash_dep_thrsh",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "mo_cash_dep_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "mo_cash_wdrw_cnt",
+                       "type":  "bigint"
+                   }
+               ]
+}

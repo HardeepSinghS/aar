@@ -1,0 +1,95 @@
+{
+    "name":  "ENT_YR_REV_CUST_CNTPTY_TXN_SUM",
+    "zone":  "CNTPTY TXN",
+    "original_file":  "aar_entities/production/datasets/ENT_YR_REV_CUST_CNTPTY_TXN_SUM.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_ENT_YR_REV_CUST_CNTPTY_TXN_SUM",
+    "path":  "/${projectKey}/ENT_YR_REV_CUST_CNTPTY_TXN_SUM",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/%{year}/%{month}/%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "cal_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gcif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wrkf_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cntpty",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "yrly_cntpty_dr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "yrly_cntpty_dr_cnt",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "yrly_cntpty_cr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "yrly_cntpty_cr_cnt",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "n_cntpty_nm_match",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "cntpty_cust_nm_match_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "cntpty_ucif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cntpty_gcif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cntpty_idstry_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cntpty_final_al",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cntpty_mule_mlex_info_source",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cntpty_mule_mlex_resolution",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "fl_2_suspc_cntpty",
+                       "type":  "int"
+                   }
+               ]
+}

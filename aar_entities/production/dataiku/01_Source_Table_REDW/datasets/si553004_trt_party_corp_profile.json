@@ -1,0 +1,132 @@
+{
+    "name":  "si553004_trt_party_corp_profile",
+    "zone":  "Source Table - REDW",
+    "original_file":  "aar_entities/production/datasets/si553004_trt_party_corp_profile.json",
+    "type":  "hiveserver2",
+    "managed":  false,
+    "format":  null,
+    "connection":  "@virtual(hive-jdbc):sg_eprd_tb_si",
+    "database":  "sg_eprd_tb_si",
+    "table":  "si553004_trt_party_corp_profile",
+    "path":  null,
+    "mode":  "table",
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "v_ucif_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "n_no_of_full_time_emp",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "v_stock_exchange_listing_loc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_country_of_hq",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "d_mny_chngr_lcns_exp_date",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "v_created_by",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "d_created_dtm",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "v_updated_by",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "d_updated_dtm",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "f_delete_flag",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "f_update_flag",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_org_size",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_grp_cust_number",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "f_joint_venture_flag",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ctl_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "file_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "record_deleted_flag",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "start_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "end_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "start_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "end_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "update_process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "update_process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "v_lei_no",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "year",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "month",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "day",
+                       "type":  "string"
+                   }
+               ]
+}

@@ -1,0 +1,63 @@
+{
+    "name":  "ENT_MO_DOMESTIC_CASA_TXN_THRESHOLD_ACCTLEVEL",
+    "zone":  "Delete Later",
+    "original_file":  "aar_entities/production/datasets/ENT_MO_DOMESTIC_CASA_TXN_THRESHOLD_ACCTLEVEL.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_ENT_MO_DOMESTIC_CASA_TXN_THRESHOLD_ACCTLEVEL",
+    "path":  "/${projectKey}/ENT_MO_DOMESTIC_CASA_TXN_THRESHOLD_ACCTLEVEL",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/%{year}/%{month}/%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "acct_num",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gcif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "tot_domestic_cr_txn_amt_q1",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "tot_domestic_cr_txn_amt_q3",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "tot_domestic_cr_txn_amt_iqr",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "tot_domestic_dr_txn_amt_q1",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "tot_domestic_dr_txn_amt_q3",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "tot_domestic_dr_txn_amt_iqr",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "domestic_cr_mo_txn_amt_threshold",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "domestic_dr_mo_txn_amt_threshold",
+                       "type":  "double"
+                   }
+               ]
+}

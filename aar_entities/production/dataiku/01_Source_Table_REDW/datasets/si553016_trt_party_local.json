@@ -1,0 +1,376 @@
+{
+    "name":  "si553016_trt_party_local",
+    "zone":  "Source Table - REDW",
+    "original_file":  "aar_entities/production/datasets/si553016_trt_party_local.json",
+    "type":  "hiveserver2",
+    "managed":  false,
+    "format":  null,
+    "connection":  "@virtual(hive-jdbc):sg_eprd_vr_si",
+    "database":  "sg_eprd_vr_si",
+    "table":  "si553016_trt_party_local",
+    "path":  null,
+    "mode":  "table",
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "v_ucif_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_country_of_onboarding",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_party_group",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_bnm_assigned_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_citizenship",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_dual_citizenship",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_occ_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_occ_sector_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_industry_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_country_perm_res",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_screening_status",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_cust_risk_rating",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_adjusted_risk_rating",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_manual_risk_rating",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_provisional_risk_rating",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_sanctions_tagging",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_approval_status",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_onboarding_status",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_onboarding_channel",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_onboarding_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "f_consent_marketing",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "d_last_review_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "d_next_periodic_rating_date",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "v_assessment_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_screening_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "d_txn_pattern_review_date",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "v_email",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "f_email_vrfctn_flag",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "f_imp_exp_flag",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "f_crr_manual_override",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_model_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "f_m2u_flag",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_created_by",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "d_created_dtm",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "v_updated_by",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "d_updated_dtm",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "f_delete_flag",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "f_update_flag",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_lst_vist_branch_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_lst_vist_branch_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_final_al",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_branch_approval_status",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "n_screening_version",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "d_last_screening_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "n_monthly_income",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "v_orgn_branch_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "d_orgn_branch_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "n_total_financial_assets",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "v_potential_cust_segment_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_monthly_income_range",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_service_segment_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_employment_type_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "f_correspondent_bank_flag",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "f_large_co_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_job_title",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_employer_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "f_vip_flag",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_annual_income_range",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_race",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_party_class_legacy",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_party_prm_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_party_prm_pf_no",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_service_branch_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_preferred_language",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_resident_status",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_insider_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_title",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_title_oth_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_sst_no",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_occ_code_short",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_customer_tag",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "f_mnc_glc_mkd_soe_flag",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_previous_citizenship",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "f_bond_issuer",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "f_elp",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "f_elp_declaration",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ctl_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "file_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "record_deleted_flag",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "start_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "end_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "start_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "end_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "update_process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "update_process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "year",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "month",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "day",
+                       "type":  "string"
+                   }
+               ]
+}

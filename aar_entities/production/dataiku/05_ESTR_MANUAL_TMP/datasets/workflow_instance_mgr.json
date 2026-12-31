@@ -1,0 +1,108 @@
+{
+    "name":  "workflow_instance_mgr",
+    "zone":  "ESTR MANUAL TMP",
+    "original_file":  "aar_entities/production/datasets/workflow_instance_mgr.json",
+    "type":  "UploadedFiles",
+    "managed":  false,
+    "format":  "excel",
+    "connection":  "HDFS_WRITE",
+    "database":  null,
+    "table":  null,
+    "path":  null,
+    "mode":  null,
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "V_PRIMARY_ENTITY_ID",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "N_WORKFKLOW_INS_MGR_ID",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "V_WORKFLOW_TYPE",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "V_EXTERNAL_INSTANCE_ID",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "V_STATUS",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "V_EXTN_COLUMN_LONG_1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "V_EXTN_COLUMN_1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "V_EXTN_COLUMN_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "V_EXTN_COLUMN_3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "V_EXTN_COLUMN_4",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "V_EXTN_COLUMN_5",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "F_EXTN_FLAG_1",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "F_EXTN_FLAG_2",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "F_EXTN_FLAG_3",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "F_EXTN_FLAG_4",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "F_EXTN_FLAG_5",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "D_CREATED_DTM",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "D_UPDATED_DTM",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "V_COUNTRY_OF_ONBOARDING",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "F_IS_OUTBOUND_FEED_SENT",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "F_IS_LHDN_TIN_EXTRACTED",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "F_EXTN_FLAG_6",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "F_EXTN_FLAG_7",
+                       "type":  "string"
+                   }
+               ]
+}

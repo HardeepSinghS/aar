@@ -1,0 +1,28 @@
+{
+    "name":  "compute_annual_adb_uat",
+    "zone":  "SOURCE TABLES TMP - UAT",
+    "execution_order_in_zone":  6,
+    "global_dag_level":  5,
+    "type":  "sql_query",
+    "engine":  null,
+    "inputs":  [
+                   "review_acct_uat_teradata",
+                   "MO_ACCT_BAL"
+               ],
+    "outputs":  [
+                    "annual_adb_uat"
+                ],
+    "upstream_recipes":  [
+                             "compute_review_acct_uat_teradata"
+                         ],
+    "downstream_recipes":  [
+                               "compute_CUST_ACCT_REL_DLY_SNAP"
+                           ],
+    "variables_referenced":  [
+                                 "fcc_txn_end_date",
+                                 "fcc_txn_start_date"
+                             ],
+    "code_file":  "06_compute_annual_adb_uat.sql",
+    "original_config_file":  "aar_entities/production/recipes/compute_annual_adb_uat.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_annual_adb_uat.sql"
+}

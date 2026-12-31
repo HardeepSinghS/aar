@@ -1,0 +1,143 @@
+{
+    "name":  "ENT_YR_DOMESTIC_CNSTY",
+    "zone":  "Delete Later",
+    "original_file":  "aar_entities/production/datasets/ENT_YR_DOMESTIC_CNSTY.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_ENT_YR_DOMESTIC_CNSTY",
+    "path":  "/${projectKey}/ENT_YR_DOMESTIC_CNSTY",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/year=%{year}/month=%{month}/day=%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "cal_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wrkf_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gcif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_num",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rview_prd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "txn_strt_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "txn_end_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prior_12m_strt_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prior_12m_end_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_opnd_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "acct_age_days",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "prior_12m_dr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "current_12m_dr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "prior_12m_cr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "current_12m_cr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "prior_12m_dr_avg",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "current_12m_dr_avg",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "prior_12m_cr_avg",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "current_12m_cr_avg",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "avg_dr_amt_var",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "avg_cr_amt_var",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "avg_dr_var_perc",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "avg_cr_var_perc",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "review_dates_list",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "estr_tagging_list",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "estr_raised_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "whitelist_domestic_dr_cnsty_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "whitelist_domestic_cr_cnsty_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "whitelist_yrly_domestic_cnsty_ind",
+                       "type":  "int"
+                   }
+               ]
+}

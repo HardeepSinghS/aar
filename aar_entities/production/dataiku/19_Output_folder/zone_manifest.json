@@ -1,0 +1,39 @@
+{
+    "zone_folder":  "19_Output_folder",
+    "zone_name":  "Output folder",
+    "category":  "Core Pipeline (Export)",
+    "original_zone_file":  "aar_entities/production/zones/JvfIFu6.json",
+    "dag_level_range":  "L16",
+    "upstream_zones":  [
+                           "18_FINAL_OUTPUT"
+                       ],
+    "downstream_zones":  [
+
+                         ],
+    "variables_referenced":  [
+
+                             ],
+    "recipe_count":  1,
+    "dataset_count":  0,
+    "recipes":  [
+                    {
+                        "order":  1,
+                        "global_dag_level":  16,
+                        "name":  "compute_AneValXv",
+                        "type":  "python",
+                        "code_file":  "01_compute_AneValXv.py",
+                        "config_file":  "01_compute_AneValXv.json",
+                        "inputs":  [
+                                       "AAR_CUST_REVIEW_SUMMARY",
+                                       "AAR_ENT_CUST_PROFILE",
+                                       "ENT_MO_ACCT_ACTV_SUM"
+                                   ],
+                        "outputs":  [
+                                        "AneValXv"
+                                    ]
+                    }
+                ],
+    "datasets":  [
+
+                 ]
+}

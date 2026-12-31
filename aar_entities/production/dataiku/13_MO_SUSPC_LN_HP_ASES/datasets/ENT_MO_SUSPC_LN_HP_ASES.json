@@ -1,0 +1,67 @@
+{
+    "name":  "ENT_MO_SUSPC_LN_HP_ASES",
+    "zone":  "MO_SUSPC_LN_HP_ASES",
+    "original_file":  "aar_entities/production/datasets/ENT_MO_SUSPC_LN_HP_ASES.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_ENT_MO_SUSPC_LN_HP_ASES",
+    "path":  "/${projectKey}/ENT_MO_SUSPC_LN_HP_ASES",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/year=%{year}/month=%{month}/day=%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "cal_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gcif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wrkf_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_num",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_age_days",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "cr_lmt_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "curr_bal_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "var_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "bal_cr_lmt_reduc_pct",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "fl_oos_suspc_ln_hp",
+                       "type":  "int"
+                   }
+               ]
+}

@@ -1,0 +1,26 @@
+{
+    "name":  "compute_acct_mo_snap_hive",
+    "zone":  "Unassigned to a zone",
+    "execution_order_in_zone":  1,
+    "global_dag_level":  0,
+    "type":  "sql_query",
+    "engine":  null,
+    "inputs":  [
+                   "ACCT_MO_SNAP_MOD"
+               ],
+    "outputs":  [
+                    "acct_mo_snap_hive"
+                ],
+    "upstream_recipes":  [
+
+                         ],
+    "downstream_recipes":  [
+
+                           ],
+    "variables_referenced":  [
+                                 "trt_party_table_day_key"
+                             ],
+    "code_file":  "01_compute_acct_mo_snap_hive.sql",
+    "original_config_file":  "aar_entities/production/recipes/compute_acct_mo_snap_hive.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_acct_mo_snap_hive.sql"
+}

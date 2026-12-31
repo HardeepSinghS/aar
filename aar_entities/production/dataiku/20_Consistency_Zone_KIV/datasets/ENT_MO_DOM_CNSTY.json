@@ -1,0 +1,95 @@
+{
+    "name":  "ENT_MO_DOM_CNSTY",
+    "zone":  "Consistency Zone - KIV",
+    "original_file":  "aar_entities/production/datasets/ENT_MO_DOM_CNSTY.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_ENT_MO_DOM_CNSTY",
+    "path":  "/${projectKey}/ENT_MO_DOM_CNSTY",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/%{year}/%{month}/%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "cal_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wrkf_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gcif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_num",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rview_mo",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "mo_cr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "mo_dr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "mo_do_cr_amt_q1",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "mo_dom_cr_amt_q3",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "mo_dom_cr_amt_iqr",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "mo_dom_dr_amt_q1",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "mo_dom_dr_amt_q3",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "mo_dom_dr_amt_iqr",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "dom_mo_cr_amt_thrsh",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "dom_mo_dr_amt_thrsh",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "estr_raised_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "whitelist_dom_no_outlier_ind",
+                       "type":  "int"
+                   }
+               ]
+}

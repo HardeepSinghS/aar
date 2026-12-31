@@ -1,0 +1,83 @@
+{
+    "name":  "experian_info",
+    "zone":  "EXPERIAN_INFO",
+    "original_file":  "aar_entities/production/datasets/experian_info.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_experian_info",
+    "path":  "/${projectKey}/experian_info",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/%{year}/%{month}/%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "cal_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "incorp_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "expiry_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "update_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "status",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "nature_of_business",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "n_directors",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "sole_director_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "shareholder_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "shareholder_shares_perc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "financial_year_end",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "revenue",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "paidup_capital",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "single_cp_ind",
+                       "type":  "int"
+                   }
+               ]
+}

@@ -1,0 +1,31 @@
+{
+    "name":  "compute_ENT_REMT_CTRY_DIST_CNSTY",
+    "zone":  "Consistency Zone - KIV",
+    "execution_order_in_zone":  3,
+    "global_dag_level":  8,
+    "type":  "hive",
+    "engine":  "HIVESERVER2",
+    "inputs":  [
+                   "ENT_REMT_TXN_DTL",
+                   "CUST_PRFL_DLY_SNAP"
+               ],
+    "outputs":  [
+                    "ENT_REMT_CTRY_DIST_CNSTY"
+                ],
+    "upstream_recipes":  [
+                             "compute_CUST_PRFL_DLY_SNAP",
+                             "compute_ENT_REMT_TXN_DTL"
+                         ],
+    "downstream_recipes":  [
+
+                           ],
+    "variables_referenced":  [
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year",
+                                 "projectKey"
+                             ],
+    "code_file":  "03_compute_ENT_REMT_CTRY_DIST_CNSTY.sql",
+    "original_config_file":  "aar_entities/production/recipes/compute_ENT_REMT_CTRY_DIST_CNSTY.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_ENT_REMT_CTRY_DIST_CNSTY.hive"
+}

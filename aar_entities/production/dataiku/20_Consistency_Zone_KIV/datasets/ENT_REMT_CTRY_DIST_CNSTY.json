@@ -1,0 +1,91 @@
+{
+    "name":  "ENT_REMT_CTRY_DIST_CNSTY",
+    "zone":  "Consistency Zone - KIV",
+    "original_file":  "aar_entities/production/datasets/ENT_REMT_CTRY_DIST_CNSTY.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_ENT_REMT_CTRY_DIST_CNSTY",
+    "path":  "/${projectKey}/ENT_REMT_CTRY_DIST_CNSTY",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/year=%{year}/month=%{month}/day=%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "cal_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wrkf_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gcif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "acct_num",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dr_cr_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ctry_cd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prior_12_mo_ctry_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "prior_12_mo_ttl_txn_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "prior_12_mo_ctry_dist",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "cur_12_mo_ctry_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "cur_12_mo_ttl_txn_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "cur_12_mo_ctry_dist",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "estr_raised_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "unid_ctry_ind",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "ctry_dist_diff_pct",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "whitelist_frgn_ctry_dist_cnsty_ind",
+                       "type":  "int"
+                   }
+               ]
+}

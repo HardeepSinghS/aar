@@ -1,0 +1,179 @@
+{
+    "name":  "cust_prfl_sample",
+    "zone":  "Delete Later",
+    "original_file":  "aar_entities/production/datasets/cust_prfl_sample.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_cust_prfl_sample",
+    "path":  "/${projectKey}/cust_prfl_sample",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/%{year}/%{month}/%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "cal_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "txn_strt_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "txn_end_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rview_prd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prior_12m_start_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prior_12m_end_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "gcif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cust_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "nm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_prty_clas",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wrkf_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_wrkf_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wrkf_crt_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "last_review_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_industry_code",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_industry_desc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "industry_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_final_al",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_legal_structure",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_org_size",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "experian_incorp_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "redw_incorp_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "expiry_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "update_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "status",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "nature_of_business",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "financial_year_end",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "experian_ast",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "redw_ast",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "experian_paidup_capital",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "redw_paidup_capital",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "experian_n_directors",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "redw_n_directors",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "sole_director_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "shareholder_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "shareholder_shares_perc",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "redw_single_cp_ind",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "experian_single_cp_ind",
+                       "type":  "string"
+                   }
+               ]
+}

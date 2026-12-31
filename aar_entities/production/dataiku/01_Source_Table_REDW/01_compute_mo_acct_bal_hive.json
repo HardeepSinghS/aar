@@ -1,0 +1,25 @@
+{
+    "name": "compute_mo_acct_bal_hive",
+    "zone": "Source Table - REDW",
+    "execution_order_in_zone": 1,
+    "global_dag_level": 0,
+    "type": "sql_query",
+    "engine": null,
+    "inputs": [
+        "MO_ACCT_BAL"
+    ],
+    "outputs": [
+        "mo_acct_bal_hive"
+    ],
+    "upstream_recipes": [],
+    "downstream_recipes": [
+        "compute_CUST_ACCT_REL_DLY_SNAP",
+        "compute_ENT_MO_SUSPC_LN_HP_ASES"
+    ],
+    "variables_referenced": [
+        "fcc_txn_end_date"
+    ],
+    "code_file": "01_compute_mo_acct_bal_hive.sql",
+    "original_config_file": "aar_entities/production/recipes/compute_mo_acct_bal_hive.json",
+    "original_code_file": "aar_entities/production/recipes/compute_mo_acct_bal_hive.sql"
+}

@@ -1,0 +1,64 @@
+{
+    "name":  "mo_acct_bal_hive",
+    "zone":  "Source Table - REDW",
+    "original_file":  "aar_entities/production/datasets/mo_acct_bal_hive.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_mo_acct_bal_hive",
+    "path":  "/${projectKey}/mo_acct_bal_hive",
+    "mode":  null,
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "ME_DT",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "ACCT_ID",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "ME_DT_1",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "BUSN_SEGMT_ID",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "LN_OF_BUS_ID",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "PROD_ID",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "CURY_CD",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "PRMRY_CUST_ID",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "BAL_OUTST_AMT",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "BAL_OUTST_GLOBL_AMT",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "DR_CR_IND",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "RECORD_DELETED_FLAG",
+                       "type":  "tinyint"
+                   }
+               ]
+}

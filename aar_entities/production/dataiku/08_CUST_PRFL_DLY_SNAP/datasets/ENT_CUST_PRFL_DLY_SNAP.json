@@ -1,0 +1,135 @@
+{
+    "name":  "ENT_CUST_PRFL_DLY_SNAP",
+    "zone":  "CUST_PRFL_DLY_SNAP",
+    "original_file":  "aar_entities/production/datasets/ENT_CUST_PRFL_DLY_SNAP.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_ENT_CUST_PRFL_DLY_SNAP",
+    "path":  "/${projectKey}/ENT_CUST_PRFL_DLY_SNAP",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/%{year}/%{month}/%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "cal_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "TXN_STRT_DT",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "TXN_END_DT",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "RVIEW_PRD",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "GCIF",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "UCIF",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "cust_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "nm",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prty_clas",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wrkf_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wrkf_type",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wrkf_crt_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "IDSTRY_CD",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "IDSTRY_DESC",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "IDSTRY_TYPE",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "FINAL_AL",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "LEGAL_STRC",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ORG_SIZE",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "INC_DT",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "EXP_DT",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "EXP_DT_UPDT_DT",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "STS",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "NOB",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "FIN_YE",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "AST",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "PAIDUP_CAP",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "N_DRCTRS",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "SNGL_CP_IND",
+                       "type":  "string"
+                   }
+               ]
+}

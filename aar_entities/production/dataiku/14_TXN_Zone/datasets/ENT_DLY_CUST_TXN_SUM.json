@@ -1,0 +1,71 @@
+{
+    "name":  "ENT_DLY_CUST_TXN_SUM",
+    "zone":  "TXN Zone",
+    "original_file":  "aar_entities/production/datasets/ENT_DLY_CUST_TXN_SUM.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_ENT_DLY_CUST_TXN_SUM",
+    "path":  "/${projectKey}/ENT_DLY_CUST_TXN_SUM",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/year=%{year}/month=%{month}/day=%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "cal_dt",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "txn_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "gcif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wrkf_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "dly_cr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "dly_cr_cnt",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "dly_dr_amt",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "dly_dr_cnt",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "dly_small_gmbl_cr_cnt",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "sens_gmbl_kywd_list",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "dly_g10_gmbl_cr_ind",
+                       "type":  "int"
+                   }
+               ]
+}

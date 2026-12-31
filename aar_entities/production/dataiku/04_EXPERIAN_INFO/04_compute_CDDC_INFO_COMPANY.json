@@ -1,0 +1,26 @@
+{
+    "name":  "compute_CDDC_INFO_COMPANY",
+    "zone":  "EXPERIAN_INFO",
+    "execution_order_in_zone":  4,
+    "global_dag_level":  0,
+    "type":  "sync",
+    "engine":  null,
+    "inputs":  [
+                   "CDDC_INFO_COMPANY_20261028"
+               ],
+    "outputs":  [
+                    "CDDC_INFO_COMPANY"
+                ],
+    "upstream_recipes":  [
+
+                         ],
+    "downstream_recipes":  [
+                               "compute_experian_info"
+                           ],
+    "variables_referenced":  [
+
+                             ],
+    "code_file":  "04_compute_CDDC_INFO_COMPANY.sync",
+    "original_config_file":  "aar_entities/production/recipes/compute_CDDC_INFO_COMPANY.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_CDDC_INFO_COMPANY.sync"
+}

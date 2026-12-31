@@ -1,0 +1,84 @@
+{
+    "name":  "crr_risk_rating_approval",
+    "zone":  "ESTR MANUAL TMP",
+    "original_file":  "aar_entities/production/datasets/crr_risk_rating_approval.json",
+    "type":  "UploadedFiles",
+    "managed":  false,
+    "format":  "excel",
+    "connection":  "HDFS_WRITE",
+    "database":  null,
+    "table":  null,
+    "path":  null,
+    "mode":  null,
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "V_UCIF_ID",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "N_WORKFLOW_ID",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "N_TASK_ID",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "V_REASON_COD",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "V_RECOMMENDATION_COD",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "V_COMMENTS",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "F_ESTR_DOWNLOAD",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "V_CREATED_BY",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "V_UPDATED_BY",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "D_CREATED_DTM",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "D_UPDATED_DTM",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "V_WF_REVIEW_RATING",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "V_WF_REVIEW_AL",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "V_WF_RECLASSIFICATION",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "V_WF_PREVIOUS_RATING",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "V_COUNTRY_OF_ONBOARDING",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "V_WF_PREVIOUS_AL",
+                       "type":  "string"
+                   }
+               ]
+}

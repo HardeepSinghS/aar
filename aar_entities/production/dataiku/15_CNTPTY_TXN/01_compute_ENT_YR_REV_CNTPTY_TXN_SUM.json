@@ -1,0 +1,38 @@
+{
+    "name":  "compute_ENT_YR_REV_CNTPTY_TXN_SUM",
+    "zone":  "CNTPTY TXN",
+    "execution_order_in_zone":  1,
+    "global_dag_level":  9,
+    "type":  "hive",
+    "engine":  "HIVESERVER2",
+    "inputs":  [
+                   "ENT_DV_TXN_DTL",
+                   "cust_mo_snap",
+                   "si553016_trt_party_local",
+                   "si553048_trt_industry",
+                   "si553022_trt_party_watchlist_match",
+                   "cust_mo_snap_hive_uat"
+               ],
+    "outputs":  [
+                    "ENT_YR_REV_CNTPTY_TXN_SUM"
+                ],
+    "upstream_recipes":  [
+                             "compute_cust_mo_snap_hive_uat",
+                             "compute_ENT_DV_TXN_DTL"
+                         ],
+    "downstream_recipes":  [
+                               "compute_ENT_YR_REV_CNTPTY_CR_RNK",
+                               "compute_ENTYR_REV_CNTPTY_TXN_SUM_CUSTLEVEL"
+                           ],
+    "variables_referenced":  [
+                                 "fcc_txn_end_day",
+                                 "fcc_txn_end_month",
+                                 "fcc_txn_end_year",
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year"
+                             ],
+    "code_file":  "01_compute_ENT_YR_REV_CNTPTY_TXN_SUM.sql",
+    "original_config_file":  "aar_entities/production/recipes/compute_ENT_YR_REV_CNTPTY_TXN_SUM.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_ENT_YR_REV_CNTPTY_TXN_SUM.hive"
+}

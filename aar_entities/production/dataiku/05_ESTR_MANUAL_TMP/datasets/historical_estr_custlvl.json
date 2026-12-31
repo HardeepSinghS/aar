@@ -1,0 +1,47 @@
+{
+    "name":  "historical_estr_custlvl",
+    "zone":  "ESTR MANUAL TMP",
+    "original_file":  "aar_entities/production/datasets/historical_estr_custlvl.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_historical_estr_custlvl",
+    "path":  "/${projectKey}/historical_estr_custlvl",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/%{year}/%{month}/%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "gcif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "last_rview_dt",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "rview_dt_list",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "estr_tagging_list",
+                       "type":  "array"
+                   },
+                   {
+                       "name":  "estr_raised_ind",
+                       "type":  "int"
+                   }
+               ]
+}

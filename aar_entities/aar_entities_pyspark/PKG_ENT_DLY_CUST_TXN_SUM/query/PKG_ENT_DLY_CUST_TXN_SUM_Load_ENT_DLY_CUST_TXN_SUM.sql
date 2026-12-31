@@ -1,96 +1,108 @@
+WITH dly_acct AS (
+    SELECT
+        cal_dt,
+        txn_dt,
+        gcif,
+        ucif,
+        wrkf_id,
+        dly_cr_amt,
+        dly_cr_cnt,
+        dly_dr_amt,
+        dly_dr_cnt,
+        dly_small_gmbl_cr_cnt,
+        sens_gmbl_kywd_list
+    FROM getObjectName("L","ent_dly_acct_txn_sum","BDC_Hive.my_eprd_tb_fcc_cdd","D","HIVE")
+    WHERE year = '{REDW_3B.VAR_DAILY_PARTITION_YYYY_STD}'
+      AND month = '{REDW_3B.VAR_DAILY_PARTITION_MM_STD}'
+      AND day = '{REDW_3B.VAR_DAILY_PARTITION_DD_STD}'
+),
+
+cust_totals AS (
+    SELECT
+        cal_dt,
+        txn_dt,
+        gcif,
+        ucif,
+        wrkf_id,
+        SUM(dly_cr_amt)            AS dly_cr_amt,
+        SUM(dly_cr_cnt)            AS dly_cr_cnt,
+        SUM(dly_dr_amt)            AS dly_dr_amt,
+        SUM(dly_dr_cnt)            AS dly_dr_cnt,
+        SUM(dly_small_gmbl_cr_cnt) AS dly_small_gmbl_cr_cnt
+    FROM dly_acct
+    GROUP BY
+        cal_dt,
+        txn_dt,
+        gcif,
+        ucif,
+        wrkf_id
+),
+
+cust_keywords AS (
+    SELECT
+        cal_dt,
+        txn_dt,
+        gcif,
+        ucif,
+        wrkf_id,
+        (CASE WHEN CONCAT_WS(
+                ', ',
+                SORT_ARRAY(
+                    COLLECT_SET(
+                        CASE WHEN TRIM(kw.kywd) <> '' THEN TRIM(kw.kywd) ELSE NULL END
+                    )
+                )
+            ) = '' THEN NULL ELSE CONCAT_WS(
+                ', ',
+                SORT_ARRAY(
+                    COLLECT_SET(
+                        CASE WHEN TRIM(kw.kywd) <> '' THEN TRIM(kw.kywd) ELSE NULL END
+                    )
+                )
+            ) END) AS sens_gmbl_kywd_list
+    FROM dly_acct
+    LATERAL VIEW OUTER EXPLODE(SPLIT(COALESCE(sens_gmbl_kywd_list, ''), ',\\s*')) kw AS kywd
+    GROUP BY
+        cal_dt,
+        txn_dt,
+        gcif,
+        ucif,
+        wrkf_id
+)
 
 INSERT OVERWRITE TABLE getObjectName("L","ent_dly_cust_txn_sum","BDC_Hive.my_eprd_tb_fcc_cdd","D","HIVE") PARTITION (year, month, day) --DO NOT CHANGE
 SELECT
-    (TO_DATE('{REDW_3B.VAR_HDFS_Business_Date_STD}')) cal_dt, --DO NOT CHANGE
-    CAST(cust.rview_prd AS STRING) rview_prd,
-    CAST(dv_txn.rview_mo AS STRING) rview_mo,
-    (TO_DATE(dv_txn.txn_dt)) txn_dt,
-    CAST(cust.gcif AS STRING) gcif,
-    CAST(cust.ucif AS BIGINT) ucif,
-    CAST(cust.cust_id AS STRING) cust_id,
-    CAST(cust.wrkf_id AS STRING) wrkf_id,
-    CAST(dv_txn.dly_cr_amt AS DECIMAL(20,2)) dly_cr_amt,
-    CAST(dv_txn.dly_cr_cnt AS BIGINT) dly_cr_cnt,
-    CAST(dv_txn.dly_dr_amt AS DECIMAL(20,2)) dly_dr_amt,
-    CAST(dv_txn.dly_dr_cnt AS BIGINT) dly_dr_cnt,
-    CAST(dv_txn.dly_small_gmbl_cr_cnt_custlvl AS BIGINT) dly_small_gmbl_cr_cnt_custlvl,
-    CAST(dv_txn.sens_gmbl_kywd_list AS ARRAY<STRING>) sens_gmbl_kywd_list,
-    CAST(
-        CASE
-            WHEN dv_txn.dly_small_gmbl_cr_cnt_custlvl >= 10 THEN 1
-            ELSE 0
-        END AS TINYINT
-    ) dly_g10_gmbl_cr_ind_custlvl,
-	--PROCESS_RELATED_COLUMNS --DO NOT CHANGE
-	('{REDW_3B.VAR_Start_ts}')  start_ts ,
-	('{REDW_3B.VAR_End_ts}')  end_ts ,
-	(TO_DATE('{REDW_3B.VAR_HDFS_Business_Date_STD}'))  start_date ,
-	(TO_DATE('{REDW_3B.VAR_End_Date}'))  end_date ,
-	'0'  record_deleted_flag ,
-	NULL  ctl_id ,  
-	'PKG_ENT_DLY_CUST_TXN_SUM'  process_name ,
-	'{SESS_NO}'  process_id ,
-	NULL  update_process_name ,
-	NULL  update_process_id ,
-	date_format('{REDW_3B.VAR_HDFS_Business_Date_STD}','yyyy') year, --DO NOT CHANGE
-	date_format('{REDW_3B.VAR_HDFS_Business_Date_STD}','MM') month, --DO NOT CHANGE
-	date_format('{REDW_3B.VAR_HDFS_Business_Date_STD}','dd') day --DO NOT CHANGE
-FROM
-(
-    SELECT
-        cal_dt,
-        rview_prd,
-        gcif,
-        ucif,
-        cust_id,
-        wrkf_id
-    FROM getObjectName("L","ent_cust_prfl_dly_snap","BDC_Hive.my_eprd_tb_fcc_cdd","D","HIVE")
-    WHERE year = '{REDW_3B.VAR_DAILY_PARTITION_YYYY_STD}'
-      AND month = '{REDW_3B.VAR_DAILY_PARTITION_MM_STD}'
-      AND day = '{REDW_3B.VAR_DAILY_PARTITION_DD_STD}'
-) cust
-INNER JOIN
-(
-    SELECT
-        txn_dt,
-        rview_mo,
-        ucif,
-        SUM(CASE WHEN dr_cr_ind = 'C' THEN amt ELSE 0 END) AS dly_cr_amt,
-        SUM(CASE WHEN dr_cr_ind = 'C' THEN 1 ELSE 0 END) AS dly_cr_cnt,
-        SUM(CASE WHEN dr_cr_ind = 'D' THEN amt ELSE 0 END) AS dly_dr_amt,
-        SUM(CASE WHEN dr_cr_ind = 'D' THEN 1 ELSE 0 END) AS dly_dr_cnt,
-        SUM(
-            CASE
-                WHEN dr_cr_ind = 'C'
-                 AND small_txn_ind = 1
-                 AND sens_gmbl_man_ind = 1
-                 AND sens_legal_gmbl_man_cntpty_ind = 0
-                 AND TRIM(UPPER(txn_cat)) IN ('TRANSFER TO A/C', 'IBK FUND TRANSFER TO A/C', 'FUND TRANSFER TO A/C', 'CASH DEPOSIT', 'CDM CASH DEPOSIT')
-                    THEN 1
-                ELSE 0
-            END
-        ) AS dly_small_gmbl_cr_cnt_custlvl,
-        COLLECT_SET(
-            CASE
-                WHEN dr_cr_ind = 'C'
-                 AND small_txn_ind = 1
-                 AND sens_gmbl_man_ind = 1
-                 AND sens_legal_gmbl_man_cntpty_ind = 0
-                 AND TRIM(UPPER(txn_cat)) IN ('TRANSFER TO A/C', 'IBK FUND TRANSFER TO A/C', 'FUND TRANSFER TO A/C', 'CASH DEPOSIT', 'CDM CASH DEPOSIT')
-                    THEN sens_gmbl_kywd
-                ELSE NULL
-            END
-        ) AS sens_gmbl_kywd_list
-    FROM getObjectName("L","ent_dv_txn_dtl","BDC_Hive.my_eprd_tb_fcc_cdd","D","HIVE")
-    WHERE year = '{REDW_3B.VAR_DAILY_PARTITION_YYYY_STD}'
-      AND month = '{REDW_3B.VAR_DAILY_PARTITION_MM_STD}'
-      AND day = '{REDW_3B.VAR_DAILY_PARTITION_DD_STD}'
-      AND reversal_ind = 0
-      AND monetary_txn_ind = 1
-    GROUP BY
-        txn_dt,
-        rview_mo,
-        ucif
-) dv_txn
-    ON cust.ucif = dv_txn.ucif
-;
+    CAST(t.cal_dt AS DATE)                                             AS cal_dt,
+    CAST(t.txn_dt AS DATE)                                             AS txn_dt,
+    CAST(t.gcif AS STRING)                                             AS gcif,
+    CAST(t.ucif AS BIGINT)                                             AS ucif,
+    CAST(t.wrkf_id AS STRING)                                          AS wrkf_id,
+    CAST(t.dly_cr_amt AS DECIMAL(18,6))                                AS dly_cr_amt,
+    CAST(t.dly_cr_cnt AS INT)                                          AS dly_cr_cnt,
+    CAST(t.dly_dr_amt AS DECIMAL(18,6))                                AS dly_dr_amt,
+    CAST(t.dly_dr_cnt AS INT)                                          AS dly_dr_cnt,
+    CAST(t.dly_small_gmbl_cr_cnt AS INT)                               AS dly_small_gmbl_cr_cnt,
+    CAST(k.sens_gmbl_kywd_list AS STRING)                              AS sens_gmbl_kywd_list,
+    CAST(CASE WHEN t.dly_small_gmbl_cr_cnt > 10 THEN 1 ELSE 0 END AS TINYINT) AS dly_g10_gmbl_cr_ind,
+    --PROCESS_RELATED_COLUMNS --DO NOT CHANGE
+    ('{REDW_3B.VAR_Start_ts}')                                  AS start_ts,
+    ('{REDW_3B.VAR_End_ts}')                                    AS end_ts,
+    (TO_DATE('{REDW_3B.VAR_HDFS_Business_Date_STD}'))           AS start_date,
+    (TO_DATE('{REDW_3B.VAR_End_Date}'))                         AS end_date,
+    '0'                                                         AS record_deleted_flag,
+    NULL                                                        AS ctl_id,
+    'PKG_ENT_DLY_CUST_TXN_SUM'                                                  AS process_name,
+    '{SESS_NO}'                                                 AS process_id,
+    NULL                                                        AS update_process_name,
+    NULL                                                        AS update_process_id,
+    date_format('{REDW_3B.VAR_HDFS_Business_Date_STD}', 'yyyy') AS year, --DO NOT CHANGE
+    date_format('{REDW_3B.VAR_HDFS_Business_Date_STD}', 'MM')   AS month, --DO NOT CHANGE
+    date_format('{REDW_3B.VAR_HDFS_Business_Date_STD}', 'dd')   AS day --DO NOT CHANGE
+FROM cust_totals t
+LEFT JOIN cust_keywords k
+    ON t.cal_dt = k.cal_dt
+   AND t.txn_dt = k.txn_dt
+   AND t.gcif = k.gcif
+   AND t.ucif = k.ucif
+   AND t.wrkf_id = k.wrkf_id
+

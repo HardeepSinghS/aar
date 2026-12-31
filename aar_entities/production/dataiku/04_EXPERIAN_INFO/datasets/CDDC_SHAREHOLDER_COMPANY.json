@@ -1,0 +1,60 @@
+{
+    "name":  "CDDC_SHAREHOLDER_COMPANY",
+    "zone":  "EXPERIAN_INFO",
+    "original_file":  "aar_entities/production/datasets/CDDC_SHAREHOLDER_COMPANY.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_CDDC_SHAREHOLDER_COMPANY",
+    "path":  "/${projectKey}/CDDC_SHAREHOLDER_COMPANY",
+    "mode":  null,
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "V_UCIF_ID",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "REGISTRATION_NO",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "NEW_REG_NO",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "SHAREHOLDER_NAME",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "SHAREHOLDER_NRIC",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "SHAREHOLDER_OLD_IC",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "SHAREHOLDER_ID_TYPE",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "NO_OF_SHARE",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "PERC_OF_SHARES",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "SHAREHOLDER_ADDRESS",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "UPDATE_DATE",
+                       "type":  "string"
+                   }
+               ]
+}

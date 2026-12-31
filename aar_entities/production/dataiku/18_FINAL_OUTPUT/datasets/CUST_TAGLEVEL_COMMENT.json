@@ -1,0 +1,47 @@
+{
+    "name":  "CUST_TAGLEVEL_COMMENT",
+    "zone":  "FINAL_OUTPUT",
+    "original_file":  "aar_entities/production/datasets/CUST_TAGLEVEL_COMMENT.json",
+    "type":  "HDFS",
+    "managed":  true,
+    "format":  "parquet",
+    "connection":  "HDFS_WRITE",
+    "database":  "${db_hdfs_out}",
+    "table":  "${projectKey}_CUST_TAGLEVEL_COMMENT",
+    "path":  "/${projectKey}/CUST_TAGLEVEL_COMMENT",
+    "mode":  null,
+    "partitioning":  {
+                         "dimensions":  [
+                                            "year",
+                                            "month",
+                                            "day"
+                                        ],
+                         "pattern":  "/%{year}/%{month}/%{day}/.*"
+                     },
+    "schema":  [
+                   {
+                       "name":  "gcif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "ucif",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "wrkf_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "rview_prd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "prod_hldng",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "section_text",
+                       "type":  "string"
+                   }
+               ]
+}

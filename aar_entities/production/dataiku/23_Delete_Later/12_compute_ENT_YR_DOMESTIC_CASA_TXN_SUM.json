@@ -1,0 +1,26 @@
+{
+    "name":  "compute_ENT_YR_DOMESTIC_CASA_TXN_SUM",
+    "zone":  "Delete Later",
+    "execution_order_in_zone":  12,
+    "global_dag_level":  11,
+    "type":  "hive",
+    "engine":  "HIVESERVER2",
+    "inputs":  [
+                   "ENT_MO_DOMESTIC_CASA_TXN_SUM"
+               ],
+    "outputs":  [
+                    "ENT_YR_DOMESTIC_CASA_TXN_SUM"
+                ],
+    "upstream_recipes":  [
+                             "compute_ENT_MO_DOMESTIC_CASA_TXN_SUM"
+                         ],
+    "downstream_recipes":  [
+
+                           ],
+    "variables_referenced":  [
+
+                             ],
+    "code_file":  "12_compute_ENT_YR_DOMESTIC_CASA_TXN_SUM.sql",
+    "original_config_file":  "aar_entities/production/recipes/compute_ENT_YR_DOMESTIC_CASA_TXN_SUM.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_ENT_YR_DOMESTIC_CASA_TXN_SUM.hive"
+}

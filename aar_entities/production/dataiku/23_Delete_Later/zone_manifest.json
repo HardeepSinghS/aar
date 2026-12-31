@@ -1,0 +1,271 @@
+{
+    "zone_folder":  "23_Delete_Later",
+    "zone_name":  "Delete Later",
+    "category":  "Deprecated / Legacy Recipes",
+    "original_zone_file":  "aar_entities/production/zones/SOUYekS.json",
+    "dag_level_range":  "L3–L12",
+    "upstream_zones":  [
+                           "02_Source_Table_Manual",
+                           "05_ESTR_MANUAL_TMP",
+                           "08_CUST_PRFL_DLY_SNAP",
+                           "09_CUST_ACCT_REL_DLY_SNAP",
+                           "10_ENT_ACCT_REV_REF",
+                           "20_Consistency_Zone_KIV"
+                       ],
+    "downstream_zones":  [
+                             "14_TXN_Zone",
+                             "15_CNTPTY_TXN",
+                             "18_FINAL_OUTPUT",
+                             "20_Consistency_Zone_KIV"
+                         ],
+    "variables_referenced":  [
+                                 "fcc_txn_end_month",
+                                 "fcc_txn_end_year",
+                                 "fcc_txn_start_date",
+                                 "fcc_txn_start_month",
+                                 "fcc_txn_start_year",
+                                 "p12m_fcc_txn_start_month",
+                                 "p12m_fcc_txn_start_year",
+                                 "pipeline_run_day",
+                                 "pipeline_run_month",
+                                 "pipeline_run_year",
+                                 "projectKey"
+                             ],
+    "recipe_count":  14,
+    "dataset_count":  14,
+    "recipes":  [
+                    {
+                        "order":  1,
+                        "global_dag_level":  3,
+                        "name":  "compute_cust_prfl_sample",
+                        "type":  "hive",
+                        "code_file":  "01_compute_cust_prfl_sample.sql",
+                        "config_file":  "01_compute_cust_prfl_sample.json",
+                        "inputs":  [
+                                       "CUST_PRFL_DLY_SNAP"
+                                   ],
+                        "outputs":  [
+                                        "cust_prfl_sample"
+                                    ]
+                    },
+                    {
+                        "order":  2,
+                        "global_dag_level":  7,
+                        "name":  "compute_CUST_ACCT_REL_DLY_SNAP_SAMPLE",
+                        "type":  "hive",
+                        "code_file":  "02_compute_CUST_ACCT_REL_DLY_SNAP_SAMPLE.sql",
+                        "config_file":  "02_compute_CUST_ACCT_REL_DLY_SNAP_SAMPLE.json",
+                        "inputs":  [
+                                       "cust_prfl_sample",
+                                       "CUST_ACCT_REL_DLY_SNAP"
+                                   ],
+                        "outputs":  [
+                                        "CUST_ACCT_REL_DLY_SNAP_SAMPLE"
+                                    ]
+                    },
+                    {
+                        "order":  3,
+                        "global_dag_level":  7,
+                        "name":  "compute_ENT_DV_TXN_DTL_CA",
+                        "type":  "hive",
+                        "code_file":  "03_compute_ENT_DV_TXN_DTL_CA.sql",
+                        "config_file":  "03_compute_ENT_DV_TXN_DTL_CA.json",
+                        "inputs":  [
+                                       "si100001_cbs_medtl",
+                                       "tran_ref_core",
+                                       "si943001_ref_fcc_bank_origin_txn_code",
+                                       "CUST_ACCT_REL_DLY_SNAP",
+                                       "si943004_ref_fcc_sensitive_kw"
+                                   ],
+                        "outputs":  [
+                                        "ENT_DV_TXN_DTL_CA"
+                                    ]
+                    },
+                    {
+                        "order":  4,
+                        "global_dag_level":  7,
+                        "name":  "compute_ENT_DV_TXN_DTL_SA",
+                        "type":  "hive",
+                        "code_file":  "04_compute_ENT_DV_TXN_DTL_SA.sql",
+                        "config_file":  "04_compute_ENT_DV_TXN_DTL_SA.json",
+                        "inputs":  [
+                                       "si106006_svg_safjrn",
+                                       "si943001_ref_fcc_bank_origin_txn_code",
+                                       "Sensitive_Keywords_hive",
+                                       "CUST_ACCT_REL_DLY_SNAP",
+                                       "si943004_ref_fcc_sensitive_kw"
+                                   ],
+                        "outputs":  [
+                                        "ENT_DV_TXN_DTL_SA"
+                                    ]
+                    },
+                    {
+                        "order":  5,
+                        "global_dag_level":  8,
+                        "name":  "compute_ENT_DV_TXN_DTL",
+                        "type":  "hive",
+                        "code_file":  "05_compute_ENT_DV_TXN_DTL.sql",
+                        "config_file":  "05_compute_ENT_DV_TXN_DTL.json",
+                        "inputs":  [
+                                       "ENT_DV_TXN_DTL_CA",
+                                       "ENT_DV_TXN_DTL_SA",
+                                       "CUST_PRFL_DLY_SNAP"
+                                   ],
+                        "outputs":  [
+                                        "ENT_DV_TXN_DTL"
+                                    ]
+                    },
+                    {
+                        "order":  6,
+                        "global_dag_level":  8,
+                        "name":  "compute_ENT_MO_DOMESTIC_SA_TXN_SUM",
+                        "type":  "hive",
+                        "code_file":  "06_compute_ENT_MO_DOMESTIC_SA_TXN_SUM.sql",
+                        "config_file":  "06_compute_ENT_MO_DOMESTIC_SA_TXN_SUM.json",
+                        "inputs":  [
+                                       "ENT_REMT_TXN_DTL",
+                                       "si106006_svg_safjrn",
+                                       "CUST_ACCT_REL_DLY_SNAP"
+                                   ],
+                        "outputs":  [
+                                        "ENT_MO_DOMESTIC_SA_TXN_SUM"
+                                    ]
+                    },
+                    {
+                        "order":  7,
+                        "global_dag_level":  9,
+                        "name":  "compute_ENT_MO_DOMESTIC_CA_TXN_SUM",
+                        "type":  "hive",
+                        "code_file":  "07_compute_ENT_MO_DOMESTIC_CA_TXN_SUM.sql",
+                        "config_file":  "07_compute_ENT_MO_DOMESTIC_CA_TXN_SUM.json",
+                        "inputs":  [
+                                       "ENT_REMT_TXN_DTL",
+                                       "CUST_ACCT_REL_DLY_SNAP",
+                                       "ENT_DV_TXN_DTL"
+                                   ],
+                        "outputs":  [
+                                        "ENT_MO_DOMESTIC_CA_TXN_SUM"
+                                    ]
+                    },
+                    {
+                        "order":  8,
+                        "global_dag_level":  10,
+                        "name":  "compute_ENT_MO_DOMESTIC_CASA_TXN_SUM",
+                        "type":  "hive",
+                        "code_file":  "08_compute_ENT_MO_DOMESTIC_CASA_TXN_SUM.sql",
+                        "config_file":  "08_compute_ENT_MO_DOMESTIC_CASA_TXN_SUM.json",
+                        "inputs":  [
+                                       "ENT_MO_DOMESTIC_CA_TXN_SUM",
+                                       "ENT_MO_DOMESTIC_SA_TXN_SUM"
+                                   ],
+                        "outputs":  [
+                                        "ENT_MO_DOMESTIC_CASA_TXN_SUM"
+                                    ]
+                    },
+                    {
+                        "order":  9,
+                        "global_dag_level":  10,
+                        "name":  "compute_ENT_MO_DOMESTIC_TXN_SUM",
+                        "type":  "hive",
+                        "code_file":  "09_compute_ENT_MO_DOMESTIC_TXN_SUM.sql",
+                        "config_file":  "09_compute_ENT_MO_DOMESTIC_TXN_SUM.json",
+                        "inputs":  [
+                                       "ENT_MO_DOMESTIC_CA_TXN_SUM",
+                                       "ENT_MO_DOMESTIC_SA_TXN_SUM"
+                                   ],
+                        "outputs":  [
+                                        "ENT_MO_DOMESTIC_TXN_SUM"
+                                    ]
+                    },
+                    {
+                        "order":  10,
+                        "global_dag_level":  11,
+                        "name":  "compute_ENT_MO_DOMESTIC_CASA_TXN_THRESHOLD_ACCTLEVEL",
+                        "type":  "hive",
+                        "code_file":  "10_compute_ENT_MO_DOMESTIC_CASA_TXN_THRESHOLD_ACCTLEVEL.sql",
+                        "config_file":  "10_compute_ENT_MO_DOMESTIC_CASA_TXN_THRESHOLD_ACCTLEVEL.json",
+                        "inputs":  [
+                                       "ENT_MO_DOMESTIC_CASA_TXN_SUM"
+                                   ],
+                        "outputs":  [
+                                        "ENT_MO_DOMESTIC_CASA_TXN_THRESHOLD_ACCTLEVEL"
+                                    ]
+                    },
+                    {
+                        "order":  11,
+                        "global_dag_level":  11,
+                        "name":  "compute_ENT_MO_DOMESTIC_CNSTY",
+                        "type":  "hive",
+                        "code_file":  "11_compute_ENT_MO_DOMESTIC_CNSTY.sql",
+                        "config_file":  "11_compute_ENT_MO_DOMESTIC_CNSTY.json",
+                        "inputs":  [
+                                       "ENT_MO_DOMESTIC_TXN_SUM",
+                                       "ENT_ACCT_REV_REF",
+                                       "historical_estr_custlvl"
+                                   ],
+                        "outputs":  [
+                                        "ENT_MO_DOMESTIC_CNSTY"
+                                    ]
+                    },
+                    {
+                        "order":  12,
+                        "global_dag_level":  11,
+                        "name":  "compute_ENT_YR_DOMESTIC_CASA_TXN_SUM",
+                        "type":  "hive",
+                        "code_file":  "12_compute_ENT_YR_DOMESTIC_CASA_TXN_SUM.sql",
+                        "config_file":  "12_compute_ENT_YR_DOMESTIC_CASA_TXN_SUM.json",
+                        "inputs":  [
+                                       "ENT_MO_DOMESTIC_CASA_TXN_SUM"
+                                   ],
+                        "outputs":  [
+                                        "ENT_YR_DOMESTIC_CASA_TXN_SUM"
+                                    ]
+                    },
+                    {
+                        "order":  13,
+                        "global_dag_level":  11,
+                        "name":  "compute_ENT_YR_DOMESTIC_CNSTY",
+                        "type":  "hive",
+                        "code_file":  "13_compute_ENT_YR_DOMESTIC_CNSTY.sql",
+                        "config_file":  "13_compute_ENT_YR_DOMESTIC_CNSTY.json",
+                        "inputs":  [
+                                       "ENT_MO_DOMESTIC_TXN_SUM",
+                                       "historical_estr_custlvl"
+                                   ],
+                        "outputs":  [
+                                        "ENT_YR_DOMESTIC_CNSTY"
+                                    ]
+                    },
+                    {
+                        "order":  14,
+                        "global_dag_level":  12,
+                        "name":  "compute_domestic_monthly_consistent_ind_acctlevel",
+                        "type":  "hive",
+                        "code_file":  "14_compute_domestic_monthly_consistent_ind_acctlevel.sql",
+                        "config_file":  "14_compute_domestic_monthly_consistent_ind_acctlevel.json",
+                        "inputs":  [
+                                       "ENT_MO_DOMESTIC_CASA_TXN_THRESHOLD_ACCTLEVEL",
+                                       "ENT_MO_DOMESTIC_CASA_TXN_SUM"
+                                   ],
+                        "outputs":  [
+                                        "ENT_DOMESTIC_MO_CNSTY_INC_ACCTLEVEL"
+                                    ]
+                    }
+                ],
+    "datasets":  [
+                     "CUST_ACCT_REL_DLY_SNAP_SAMPLE.json",
+                     "cust_prfl_sample.json",
+                     "ENT_DOMESTIC_MO_CNSTY_INC_ACCTLEVEL.json",
+                     "ENT_DV_TXN_DTL.json",
+                     "ENT_DV_TXN_DTL_CA.json",
+                     "ENT_DV_TXN_DTL_SA.json",
+                     "ENT_MO_DOMESTIC_CA_TXN_SUM.json",
+                     "ENT_MO_DOMESTIC_CASA_TXN_SUM.json",
+                     "ENT_MO_DOMESTIC_CASA_TXN_THRESHOLD_ACCTLEVEL.json",
+                     "ENT_MO_DOMESTIC_CNSTY.json",
+                     "ENT_MO_DOMESTIC_SA_TXN_SUM.json",
+                     "ENT_MO_DOMESTIC_TXN_SUM.json",
+                     "ENT_YR_DOMESTIC_CASA_TXN_SUM.json",
+                     "ENT_YR_DOMESTIC_CNSTY.json"
+                 ]
+}

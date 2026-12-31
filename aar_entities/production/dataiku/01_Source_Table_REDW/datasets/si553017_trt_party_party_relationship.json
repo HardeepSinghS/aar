@@ -1,0 +1,140 @@
+{
+    "name":  "si553017_trt_party_party_relationship",
+    "zone":  "Source Table - REDW",
+    "original_file":  "aar_entities/production/datasets/si553017_trt_party_party_relationship.json",
+    "type":  "hiveserver2",
+    "managed":  false,
+    "format":  null,
+    "connection":  "@virtual(hive-jdbc):sg_eprd_tb_si",
+    "database":  "sg_eprd_tb_si",
+    "table":  "si553017_trt_party_party_relationship",
+    "path":  null,
+    "mode":  "table",
+    "partitioning":  null,
+    "schema":  [
+                   {
+                       "name":  "v_prim_pty_ucif_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_sec_pty_ucif_id",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_relation_type_cd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "n_number_of_shares",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "n_shareholding_percent",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "v_view_type_cd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "f_active_flag",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_created_by",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "d_created_dtm",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "v_updated_by",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "d_updated_dtm",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "f_update_flag",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "f_delete_flag",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "n_seq_num",
+                       "type":  "bigint"
+                   },
+                   {
+                       "name":  "v_shareholding_prct_range_cd",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "v_country_of_onboarding",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "n_joint_venture_percent",
+                       "type":  "double"
+                   },
+                   {
+                       "name":  "ctl_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "file_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "record_deleted_flag",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "start_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "end_ts",
+                       "type":  "date"
+                   },
+                   {
+                       "name":  "start_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "end_date",
+                       "type":  "dateonly"
+                   },
+                   {
+                       "name":  "process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "update_process_name",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "update_process_id",
+                       "type":  "int"
+                   },
+                   {
+                       "name":  "year",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "month",
+                       "type":  "string"
+                   },
+                   {
+                       "name":  "day",
+                       "type":  "string"
+                   }
+               ]
+}

@@ -1,0 +1,39 @@
+{
+    "name":  "compute_experian_info",
+    "zone":  "EXPERIAN_INFO",
+    "execution_order_in_zone":  8,
+    "global_dag_level":  1,
+    "type":  "hive",
+    "engine":  "HIVESERVER2",
+    "inputs":  [
+                   "CDDC_FINANCIAL_COMPANY",
+                   "CDDC_INFO_COMPANY",
+                   "CDDC_OFFICER_COMPANY",
+                   "CDDC_SHAREHOLDER_COMPANY",
+                   "CDDC_BRANCH_BUSINESS",
+                   "CDDC_INFO_BUSINESS",
+                   "CDDC_OWNER_BUSINESS"
+               ],
+    "outputs":  [
+                    "experian_info"
+                ],
+    "upstream_recipes":  [
+                             "compute_CDDC_BRANCH_BUSINESS",
+                             "compute_CDDC_FINANCIAL_COMPANY",
+                             "compute_CDDC_INFO_BUSINESS",
+                             "compute_CDDC_INFO_COMPANY",
+                             "compute_CDDC_OFFICER_COMPANY",
+                             "compute_CDDC_OWNER_BUSINESS",
+                             "compute_CDDC_SHAREHOLDER_COMPANY"
+                         ],
+    "downstream_recipes":  [
+                               "compute_CUST_PRFL_DLY_SNAP"
+                           ],
+    "variables_referenced":  [
+                                 "pipeline_run_dt",
+                                 "projectKey"
+                             ],
+    "code_file":  "08_compute_experian_info.sql",
+    "original_config_file":  "aar_entities/production/recipes/compute_experian_info.json",
+    "original_code_file":  "aar_entities/production/recipes/compute_experian_info.hive"
+}
